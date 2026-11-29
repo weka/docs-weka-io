@@ -153,7 +153,7 @@ Ensure that every backend in the cluster runs 5.1.50 or a later 5.1 release, and
 1. On each cluster, declare the driver target version.
 
 {% code overflow="wrap" %}
-```
+```bash
 weka cluster driver-target-version set <version>
 ```
 {% endcode %}
@@ -161,7 +161,7 @@ weka cluster driver-target-version set <version>
 2. Optional: Display the driver target version of the cluster.
 
 {% code overflow="wrap" %}
-```
+```bash
 weka cluster driver-target-version show
 ```
 {% endcode %}
@@ -169,7 +169,7 @@ weka cluster driver-target-version show
 3. Optional: Remove the declaration and return to the default.
 
 {% code overflow="wrap" %}
-```
+```bash
 weka cluster driver-target-version reset
 ```
 {% endcode %}
@@ -196,7 +196,7 @@ Resolve a mount that is refused because the server already runs a driver that th
 1. On the cluster whose client container loaded the driver, set the driver target version to the WEKA release of the cluster you want to mount.
 
 {% code overflow="wrap" %}
-```
+```bash
 weka cluster driver-target-version set <version>
 ```
 {% endcode %}
@@ -205,7 +205,7 @@ weka cluster driver-target-version set <version>
    All client containers on the server drain and restart.
 
 {% code overflow="wrap" %}
-```
+```bash
 weka local upgrade --all --force-driver
 ```
 {% endcode %}
