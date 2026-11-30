@@ -10,7 +10,7 @@ Access to the system is managed through user accounts, each uniquely identified 
 
 ### Role descriptions
 
-<table><thead><tr><th width="154">Role</th><th width="164">Purpose</th><th width="225">Key permissions</th><th>Restrictions</th></tr></thead><tbody><tr><td><strong>Cluster Admin</strong></td><td>Advanced administrative tasks for managing the cluster.</td><td>Full access to system configuration, user management, and performance tuning.</td><td>Cannot delete their own account or change their role to a regular user role.</td></tr><tr><td><strong>CSI</strong></td><td>Interfacing with the WEKA cluster through the <a data-mention href="../../appendices/weka-csi-plugin/">weka-csi-plugin</a> for Kubernetes.</td><td><ul><li>Provisioning, mounting, and unmounting file systems.</li><li>Storage management tasks through CLI and API.</li></ul></td><td><ul><li>Limited to storage management.</li><li>No access to broader administrative functions.</li></ul></td></tr><tr><td><strong>Tenant Admin</strong></td><td>Administrative tasks within a single tenant.</td><td>Privileges limited to managing the assigned tenant.</td><td>Cannot perform cluster-wide administrative tasks.<br>For details, see <a data-mention href="../weka-native-multi-tenancy-management/">weka-native-multi-tenancy-management</a></td></tr><tr><td><strong>Read-only</strong></td><td>Viewing system configurations and data without making changes.</td><td><ul><li>View system settings and data through GUI, CLI, and API.</li><li>Authenticate and write data to mounted locations (exception for authenticated mounts).</li></ul></td><td>Cannot modify system settings or create file systems, protocols, or user accounts.</td></tr><tr><td><strong>Regular</strong></td><td>Basic role for mounting filesystems.</td><td><ul><li>Sign in to obtain an access token.</li><li>Change own password.</li></ul></td><td><ul><li>No GUI access.</li><li>No CLI or API commands beyond mounting tasks.</li></ul></td></tr><tr><td><strong>S3</strong></td><td>Running S3 commands and APIs.</td><td><ul><li>Perform S3 operations within the limits of the assigned IAM policy.</li><li>Create S3 service accounts with specific policies.</li></ul></td><td>Limited to actions allowed by the attached S3 IAM policy.</td></tr></tbody></table>
+<table><thead><tr><th width="154">Role</th><th width="164">Purpose</th><th width="225">Key permissions</th><th>Restrictions</th></tr></thead><tbody><tr><td><strong>Cluster Admin</strong></td><td>Advanced administrative tasks for managing the cluster.</td><td>Full access to system configuration, user management, and performance tuning.</td><td>Cannot delete their own account or change their role to a regular user role.</td></tr><tr><td><strong>CSI</strong></td><td>Interfacing with the WEKA cluster through the <a data-mention href="../../appendices/weka-csi-plugin/">weka-csi-plugin</a> for Kubernetes.</td><td><ul><li>Provisioning, mounting, and unmounting file systems.</li><li>Storage management tasks through CLI and API.</li></ul></td><td><ul><li>Limited to storage management.</li><li>No access to broader administrative functions.</li></ul></td></tr><tr><td><strong>Tenant Admin</strong></td><td>Administrative tasks within a single tenant.</td><td>Privileges limited to managing the assigned tenant.</td><td>Cannot perform cluster-wide administrative tasks.<br>For details, see <a data-mention href="../weka-native-multi-tenancy-management/">weka-native-multi-tenancy-management</a></td></tr><tr><td><strong>Read-only</strong></td><td>Viewing system configurations and data without making changes.</td><td><ul><li>View system settings and data through GUI, CLI, and API.</li><li>Authenticate and write data to mounted locations (exception for authenticated mounts).</li></ul></td><td>Cannot modify system settings or create file systems, protocols, or user accounts.</td></tr><tr><td><strong>Regular</strong></td><td>Basic role for mounting filesystems.</td><td><ul><li>Sign in to obtain an access token.</li><li>Change own password.</li></ul></td><td><ul><li>No GUI access.</li><li>No CLI or API commands beyond mounting tasks.</li></ul></td></tr><tr><td><strong>S3</strong></td><td>Running S3 commands and APIs.</td><td><ul><li>Perform S3 operations within the limits of the assigned IAM policy.</li><li>Create S3 service accounts with specific policies.</li></ul></td><td>Limited to actions allowed by the attached S3 IAM policy.</td></tr><tr><td><strong>Quota Manager</strong></td><td>Managing quotas within a tenant.</td><td>View and manage directory, user, and group quotas in the assigned tenant, including the default quotas.<br>View own user details and change own password.</td><td>No other actions.</td></tr></tbody></table>
 
 ### **Special case: Cluster Admin (first user)**
 
@@ -31,6 +31,51 @@ You can create additional Cluster Admin accounts with unique usernames. You can 
 When multiple tenants exist, a Tenant Admin manages a specific tenant, while the Cluster Admin manages cluster-wide and infrastructure-level tasks.
 {% endhint %}
 
+### Custom roles (RBAC)
+
+Role-based access control (RBAC) lets you create custom roles that grant only the actions a user needs, in addition to the predefined roles.
+
+A custom role is a named set of actions, such as `filesystem.view` or `quota.manage`. A user who holds the role can perform only those actions. You build the role from a catalog of actions that the system provides.
+
+**When to use custom roles**
+
+Use a custom role when none of the predefined roles fits the job:
+
+* A Regular or Read-only role grants too little, and Cluster Admin or Tenant Admin grants too much.
+* Several people share a narrow responsibility, such as managing quotas or viewing filesystems, and you want to grant only that.
+* You want to separate duties, so that the person who manages data protection cannot manage users.
+
+**How custom roles work**
+
+* **Actions:** each action names one operation on one resource, in the form `resource.verb`. List the catalog with the CLI.
+* **Combining roles:** assign a predefined role, one or more custom roles, or a mix of both to a user. The user receives the actions of every role assigned.
+* **Tenants:** the tenant where you create a role decides which actions it can hold. A role in a tenant, or a shared role, can hold only tenant-scoped actions, even when a Cluster Admin creates it. A role in the root tenant can hold any action its creator holds. A role owned by the root tenant can be shared with every tenant.
+* **Assuming a tenant:** a local user in the root tenant whose role includes the`tenant.assume` action can act in other tenants, except private tenants.
+* **Limits:** a tenant can have up to 10 custom roles, and a user can hold up to 10 custom roles. A cluster supports up to 2,570 custom roles.
+* **Management:** you manage custom roles with the CLI.
+
+**Example**
+
+A storage operator needs to view filesystems and manage quotas, but must not create users or change the cluster configuration. Create a custom role with the actions `filesystem.view` and `quota.manage`, and assign it to the operator.
+
+{% hint style="danger" %}
+INTERNAL (for engineering, remove before publishing):
+
+(1) Confirm that tenant.assume is the only cross-tenant permission.
+
+(2) Is custom roles also available in the GUI?
+
+(3) Is the cluster limit of 2,570 the number to publish?
+{% endhint %}
+
+**Related topics**
+
+[manage-custom-roles-using-the-cli.md](manage-custom-roles-using-the-cli.md "mention")
+
+[user-management-1.md](user-management-1.md "mention")
+
+[WEKA native multi-tenancy management](https://app.gitbook.com/s/ZW262oqYA8pNNfGvXjHa/operation-guide/weka-native-multi-tenancy-management "mention")
+
 ### Roles and multi-tenancy
 
 Two changes affect what a Tenant Admin can do when multi-tenancy is in use.
@@ -43,7 +88,6 @@ Two changes affect what a Tenant Admin can do when multi-tenancy is in use.
 
 For what a Tenant Admin can and cannot do with NFS specifically, see [multi-tenancy-tenant-level-administration.md](../weka-native-multi-tenancy-management/multi-tenancy-tenant-level-administration.md "mention").
 
-{% hint style="info" %}
 **Role names in the CLI and API.** The role tokens accepted and returned by the CLI and API are `ClusterAdmin` and `TenantAdmin`. This documentation uses **Cluster Admin** and **Tenant Admin** in prose, and the exact tokens wherever a CLI or API value appears.
 
 `OrgAdmin` is the pre-5.1.2 name for `TenantAdmin`. It is still accepted as an input alias but is not a current role name. It does appear verbatim in one place a reader will encounter — the 403 message raised by the tightened endpoints:
@@ -51,7 +95,6 @@ For what a Tenant Admin can and cannot do with NFS specifically, see [multi-tena
 ```
 Current user role is "OrgAdmin" but a role of "ClusterAdmin" or above is required to perform this operation
 ```
-{% endhint %}
 
 ## Authentication and login process
 

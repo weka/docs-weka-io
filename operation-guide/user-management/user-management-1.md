@@ -19,12 +19,12 @@ weka user add <username> <role> [<password>] [--posix-gid <uint32>] [--posix-uid
 **Parameters**
 
 | Parameter               | Description                                                                                                                                                                                                                                  |
-| --- | --- |
-| `username`\* | Username for new user. The user must present this to login. |
-| `role`\* | Role for new user. Possible values: `clusteradmin`, `csi`, `tenantadmin`, `readonly`, `regular`, `s3` |
-| `password` | Password for new user. Must contain at least 8 characters, and have at least one uppercase letter, one lowercase letter, and one number or special character. Typing special characters as arguments to this command might require escaping. |
-| `--posix-gid` \<uint32> | POSIX group ID for user. Used for S3 only. |
-| `--posix-uid` \<uint32> | POSIX user ID for user. Used for S3 only. |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `username`\*            | Username for new user. The user must present this to login.                                                                                                                                                                                  |
+| `role`\*                | Role of the new user: a predefined role, one or more custom role names, or a comma-separated mix of both. Predefined roles: `clusteradmin`, `csi`, `quotamanager`, `tenantadmin`, `readonly`, `regular`, `s3`.                               |
+| `password`              | Password for new user. Must contain at least 8 characters, and have at least one uppercase letter, one lowercase letter, and one number or special character. Typing special characters as arguments to this command might require escaping. |
+| `--posix-gid` \<uint32> | POSIX group ID for user. Used for S3 only.                                                                                                                                                                                                   |
+| `--posix-uid` \<uint32> | POSIX user ID for user. Used for S3 only.                                                                                                                                                                                                    |
 
 {% hint style="success" %}
 **Example:**
@@ -36,7 +36,7 @@ This command line creates a user with a username of `my_new_user`, a password of
 
 ### Display list of users
 
-Run the `weka user` command to display the list of users defined in WEKA.
+Run the `weka user` command to display the list of users defined in WEKA. The **Role** column lists the custom roles of each user after the built-in role. With --verbose, the output also includes a separate **customRoles** column.
 
 ```
 $ weka user
@@ -71,15 +71,14 @@ weka user login [<username>] [<password>] [--path <string>] [--tenant <string>]
 
 **Parameters**
 
-| Parameter                  | Description                                                                                                                                                                                                                                                                                                                                                     |
-| --- | --- |
-| `username` | Username of user for authentication. Can be supplied in the envrionment as 'WEKA\_USERNAME'. Prompted for if not set. |
-| `password` | Password of the user to authenticate as. Can be supplied in the environment as 'WEKA\_PASSWORD'. Prompted for if not set. |
-| `-p`, `--path` \<string> | The path where the login token will be saved. This path can also be specified using the WEKA\_TOKEN environment variable. After logging in, use the WEKA\_TOKEN environment variable to specify where the login token is located. Deprecated: Use of profiles is a better solution, or use the weka user generate-token command to create a suitable API token. default: ~/.weka/auth-token.json). This path can also be specified using the WEKA_TOKEN environment variable. After logging-in, use the WEKA_TOKEN environment variable to specify where the login token is located |
-| `-g`, `--tenant` \<string> | Tenant where the user is located. |
+| Parameter                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `username`                 | Username of user for authentication. Can be supplied in the envrionment as 'WEKA\_USERNAME'. Prompted for if not set.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `password`                 | Password of the user to authenticate as. Can be supplied in the environment as 'WEKA\_PASSWORD'. Prompted for if not set.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `-p`, `--path` \<string>   | The path where the login token will be saved. This path can also be specified using the WEKA\_TOKEN environment variable. After logging in, use the WEKA\_TOKEN environment variable to specify where the login token is located. Deprecated: Use of profiles is a better solution, or use the weka user generate-token command to create a suitable API token. default: \~/.weka/auth-token.json). This path can also be specified using the WEKA\_TOKEN environment variable. After logging-in, use the WEKA\_TOKEN environment variable to specify where the login token is located |
+| `-g`, `--tenant` \<string> | Tenant where the user is located.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
-{% hint style="success" %}
-**Manage authentication tokens in WEKA**
+### Manage authentication tokens in WEKA
 
 The `--path` parameter is used to control the directory and file where the authentication token is written. The specified path, which includes the filename, can then be assigned to the `WEKA_TOKEN` environment variable.
 
@@ -100,7 +99,6 @@ Alternatively, you can set the `WEKA_TOKEN` environment variable first, which re
 export WEKA_TOKEN=/home/user1/.weka/user1-token.json
 weka user login user1 password1
 ```
-{% endhint %}
 
 **Related topic**
 
@@ -119,10 +117,10 @@ weka user passwd [<password>] [--current-password <string>] [--username <usernam
 **Parameters**
 
 | Parameter                      | Description                                                                                                                                                                                                                         |
-| --- | --- |
-| `password` | New password. Must contain at least 8 characters, and have at least one uppercase letter, one lowercase letter, and one number or special character. Typing special characters as arguments to this command might require escaping. |
-| `--current-password` \<string> | Current password. Only required when changing the current user's own password. |
-| `--username` \<username> | User to change the password for. Defaults to the currently logged-in user. |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `password`                     | New password. Must contain at least 8 characters, and have at least one uppercase letter, one lowercase letter, and one number or special character. Typing special characters as arguments to this command might require escaping. |
+| `--current-password` \<string> | Current password. Only required when changing the current user's own password.                                                                                                                                                      |
+| `--username` \<username>       | User to change the password for. Defaults to the currently logged-in user.                                                                                                                                                          |
 
 {% hint style="info" %}
 * If necessary, provide or set`WEKA_USERNAME` or `WEKA_PASSWORD.`
@@ -166,7 +164,7 @@ weka user revoke-tokens <username>
 **Parameters**
 
 | Parameter    | Description                                        |
-| --- | --- |
+| ------------ | -------------------------------------------------- |
 | `username`\* | Username of the user whose tokens will be revoked. |
 
 {% hint style="warning" %}
@@ -185,14 +183,42 @@ weka user update <username> [--posix-gid <uint32>] [--posix-uid <uint32>] [--rol
 
 **Parameters**
 
-| Parameter               | Description                                |
-| --- | --- |
-| `username`\* | Username of user to update. |
-| `--posix-gid` \<uint32> | POSIX group ID for user. Used for S3 only. |
-| `--posix-uid` \<uint32> | POSIX user ID for user. Used for S3 only. |
-| `--role` \<user-role> | New role to set for the user. Possible values: `clusteradmin`, `csi`, `tenantadmin`, `readonly`, `regular`, `s3` |
+| Parameter               | Description                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `username`\*            | Username of user to update.                                                                                                                                                                                                                                                                                                                                                                                    |
+| `--posix-gid` \<uint32> | POSIX group ID for user. Used for S3 only.                                                                                                                                                                                                                                                                                                                                                                     |
+| `--posix-uid` \<uint32> | POSIX user ID for user. Used for S3 only.                                                                                                                                                                                                                                                                                                                                                                      |
+| `--role` \<user-role>   | New roles for the user: a predefined role, custom role names, or a comma-separated mix of both. The new roles replace the custom roles of the user. If you name only a predefined role, the user loses every custom role. If you name only custom roles, the predefined role of the user stays unchanged. Predefined roles: `clusteradmin`, `csi`, `quotamanager`, `tenantadmin`, `readonly`, `regular`, `s3`. |
 
-## Delete a local user
+### Act in another tenant
+
+Acts in another tenant with your own identity, for the current session only.
+
+**Command:** `weka user assume-tenant`
+
+```sh
+eval "$(weka user assume-tenant <tenant>)"
+eval "$(weka user assume-tenant --revert)"
+```
+
+**Parameters**
+
+| Parameter  | Description                                                       |
+| ---------- | ----------------------------------------------------------------- |
+| `tenant`   | Name or ID of the tenant to act in.                               |
+| `--revert` | Ends the assumed tenant and returns the session to cluster scope. |
+
+The command prints the shell commands that set the `WEKA_SESSION_TOKEN` environment variable. The assumed session stays in the environment of the current shell, is not written to disk, and ends when the shell exits. To return the shell to cluster scope, run `eval "$(weka user assume-tenant --revert)"`.
+
+This command requires the `tenant.assume` action. You must be a local user in the root tenant, and the tenant must not be private.
+
+While you act in a tenant, these operations are refused: changing object stores and filesystem groups, all snapshot policy commands, changing passwords, changing tenant privacy, and assuming another tenant.
+
+{% hint style="danger" %}
+INTERNAL (for engineering, remove before publishing): is assume tenant in the 6.1.0 GA scope, and does the GUI support it? (Ben)
+{% endhint %}
+
+### Delete a local user
 
 Deletes a local user from the cluster.
 
@@ -205,7 +231,7 @@ weka user remove <username>
 **Parameters**
 
 | Parameter    | Description                 |
-| --- | --- |
+| ------------ | --------------------------- |
 | `username`\* | Username of user to delete. |
 
 {% hint style="success" %}
@@ -245,30 +271,31 @@ weka user ldap setup-ad <server-uri> <domain> <reader-username> [<reader-passwor
 
 **Parameters**
 
-| Parameter                               | Description                                                                                                               |
-| --- | --- |
-| `server-uri`\* | LDAP server URI. Format is either \[ldap://]hostname\[:port] or ldaps://hostname\[:port]. |
-| `base-dn`\* | Base DN. |
-| `user-object-class`\* | User object class. |
-| `user-id-attribute`\* | User ID attribute. |
-| `group-object-class`\* | Group object class. |
-| `group-membership-attribute`\* | Group membership attribute. |
-| `group-id-attribute`\* | Group ID attribute. |
-| `reader-username`\* | Reader username. |
-| `reader-password` | Reader password. If omitted, you will be prompted. |
-| `--cluster-admin-group` \<string> | ClusterAdmin LDAP group. Users in this group are assigned the ClusterAdmin role. Only available for the root tenant. |
-| `--csi-group` \<string> | CSI LDAP group. Users in this group are assigned the CSI role. |
-| `--ignore-start-tls-failure` | Ignore StartTLS failure. If StartTLS fails, the connection will not use encryption. Possible values: `yes` or `no` |
-| `--network-space-id` \<uint16> | Network space ID in which to run LDAP queries. Defaults to the host network namespace. |
-| `--protocol-version` \<uint> | LDAP protocol version. Possible values: `LDAP v2` or `LDAP v3` |
-| `--readonly-group` \<string> | ReadOnly LDAP group. Users in this group are assigned the ReadOnly role. |
-| `--regular-group` \<string> | Regular LDAP group. Users in this group are assigned the Regular role. |
-| `--server-timeout-secs` \<duration> | LDAP server connection timeout, specified in seconds. |
-| `--start-tls` | Issue StartTLS after connecting. URL should not be used with ldaps://. Possible values: `yes` or `no`Do not use with `ldaps://` |
-| `--tenant-admin-group` \<string> | TenantAdmin LDAP group. Users in this group are assigned the TenantAdmin role. |
-| `--user-revocation-attribute` \<string> | User revocation attribute. If provided, updating this attribute in the LDAP server automatically revokes all user tokens. |
-| `--user-uuid-attribute` \<string> | User UUID attribute. |
-| `domain`\* | Active Directory domain for principals. |
+| Parameter                               | Description                                                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `server-uri`\*                          | LDAP server URI. Format is either \[ldap://]hostname\[:port] or ldaps://hostname\[:port].                                       |
+| `base-dn`\*                             | Base DN.                                                                                                                        |
+| `user-object-class`\*                   | User object class.                                                                                                              |
+| `user-id-attribute`\*                   | User ID attribute.                                                                                                              |
+| `group-object-class`\*                  | Group object class.                                                                                                             |
+| `group-membership-attribute`\*          | Group membership attribute.                                                                                                     |
+| `group-id-attribute`\*                  | Group ID attribute.                                                                                                             |
+| `reader-username`\*                     | Reader username.                                                                                                                |
+| `reader-password`                       | Reader password. If omitted, you will be prompted.                                                                              |
+| `--cluster-admin-group` \<string>       | ClusterAdmin LDAP group. Users in this group are assigned the ClusterAdmin role. Only available for the root tenant.            |
+| `--csi-group` \<string>                 | CSI LDAP group. Users in this group are assigned the CSI role.                                                                  |
+| `--ignore-start-tls-failure`            | Ignore StartTLS failure. If StartTLS fails, the connection will not use encryption. Possible values: `yes` or `no`              |
+| `--network-space-id` \<uint16>          | Network space ID in which to run LDAP queries. Defaults to the host network namespace.                                          |
+| `--protocol-version` \<uint>            | LDAP protocol version. Possible values: `LDAP v2` or `LDAP v3`                                                                  |
+| `--quota-manager-group` \<string>       | QuotaManager LDAP group. Users in this group are assigned the QuotaManager role.                                                |
+| `--readonly-group` \<string>            | ReadOnly LDAP group. Users in this group are assigned the ReadOnly role.                                                        |
+| `--regular-group` \<string>             | Regular LDAP group. Users in this group are assigned the Regular role.                                                          |
+| `--server-timeout-secs` \<duration>     | LDAP server connection timeout, specified in seconds.                                                                           |
+| `--start-tls`                           | Issue StartTLS after connecting. URL should not be used with ldaps://. Possible values: `yes` or `no`Do not use with `ldaps://` |
+| `--tenant-admin-group` \<string>        | TenantAdmin LDAP group. Users in this group are assigned the TenantAdmin role.                                                  |
+| `--user-revocation-attribute` \<string> | User revocation attribute. If provided, updating this attribute in the LDAP server automatically revokes all user tokens.       |
+| `--user-uuid-attribute` \<string>       | User UUID attribute.                                                                                                            |
+| `domain`\*                              | Active Directory domain for principals.                                                                                         |
 
 {% hint style="info" %}
 The `sAMAccountName` (user logon name) for roles such as Cluster Admin, Tenant Admin, Regular User, and Read-only User is limited to 20 characters.
@@ -303,7 +330,7 @@ weka user ldap enable
 **Parameters**
 
 | Parameter       | Description                                                     |
-| --- | --- |
+| --------------- | --------------------------------------------------------------- |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 {% hint style="info" %}
