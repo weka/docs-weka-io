@@ -144,7 +144,6 @@ In a fan-in topology, where several clusters replicate to one target, the target
 
 **Deployment**
 
-* Replication is not supported on servers that run the NFS or SMB protocols, because the S3 protocol cannot be combined with NFS or SMB.
 * Selective copy - critical paths requires a Data Services container on the target cluster. Set the paths in **Paths to Pre-Copy** in the GUI, or with `--copy-path` in the CLI.
 * To replicate an encrypted filesystem, both clusters must use the same key management service (KMS).
 * Keep the clocks of the two clusters synchronized to within 5 minutes of each other, for example with NTP.
