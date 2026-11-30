@@ -140,11 +140,11 @@ Only reduce `gracefulDestroyDuration` to zero in non-production environments or 
 
 ### Choose the WekaClient upgrade policy
 
-The `upgradePolicy` type on a WekaClient CR controls how the operator replaces client pods when the WEKA image changes. With the `all-at-once`, `rolling`, and `manual` policies, the operator replaces a client pod only when its node reports zero active mounts, so mounted workloads keep running during the upgrade. A pod on a node that still has active mounts waits until the mounts reach zero; drain the workloads that use the mounts to let the upgrade proceed on that node.
+The `upgradePolicy.type` field on a WekaClient CR controls how the operator replaces client pods when the WEKA image changes. With the `all-at-once`, `rolling`, and `manual` policies, the operator replaces a client pod only when its node reports zero active mounts, so mounted workloads keep running during the upgrade. A pod on a node that still has active mounts waits until the mounts reach zero; drain the workloads that use the mounts to let the upgrade proceed on that node.
 
-* `all-at-once` (default): Upgrades all client pods in parallel, each as its node reaches zero active mounts. On a large client fleet, the upgrade completes in the time of the slowest node.
-* `rolling`: Upgrades one client pod at a time. The upgrade time grows with the number of clients.
-* `manual`: Replaces a pod only when you delete it.
+* `all-at-once` (default): Upgrades all client pods in parallel, each as its node reaches zero active mounts. On a large client fleet, the upgrade completes when the last node reaches zero active mounts.
+* `rolling`: Upgrades one client pod at a time and waits for it to complete before starting the next. A node that still has active mounts blocks all remaining clients. The upgrade time grows with the number of clients. Not recommended for large client fleets.
+* `manual`: The operator does not delete client pods. A pod moves to the new image when you delete it, and only if its node has zero active mounts. Otherwise, the pod restarts with the previous image.
 * `all-at-once-force`: Upgrades all client pods immediately, without waiting for nodes to reach zero active mounts. This skips the graceful stop of the client containers and disrupts active mounts. Use only when explicitly instructed by the WEKA Customer Success Team.
 
 ```yaml
@@ -152,6 +152,10 @@ spec:
   upgradePolicy:
     type: all-at-once
 ```
+
+{% hint style="warning" %}
+`allowHotUpgrade` is a separate field on the WekaClient CR and is not part of `upgradePolicy`. When set to `true`, the operator skips the zero-active-mounts check and replaces client pods while mounts are active, under any policy. This can disrupt running workloads. Do not enable it across a client fleet without first testing on one or two clients.
+{% endhint %}
 
 ### Never force-delete WEKA pods
 
