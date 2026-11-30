@@ -153,6 +153,6 @@ In a fan-in topology, where several clusters replicate to one target, the target
 ### Deployment
 
 * Replication management is available through the CLI only.
-* Replication is not supported on servers that run the NFS or SMB protocols, because the S3 protocol cannot be combined with NFS or SMB.
+* Each server runs a single protocol service: S3, NFS, or SMB. Replication transfers data through the S3 service of both the source and target clusters, so each cluster requires servers that run the S3 protocol. Because these servers cannot also run NFS or SMB, a cluster that serves NFS or SMB must run S3 on separate servers to use replication. See <a href="https://docs.weka.io/6.0/additional-protocols/additional-protocols-overview" target="_blank">Additional protocol containers</a>.
 * Selective copy - critical paths (`--copy-path` with specific directories) requires a Data Services container on the target cluster.
 * To replicate an encrypted filesystem, both clusters must use the same key management service (KMS).
