@@ -1,6 +1,6 @@
 ---
 description: >-
-  Manage the Kubernetes secrets created by the WEKA operator to store
+  Manage the Kubernetes secrets created by the WEKA Operator to store
   credentials and connection information required for cluster interaction. The
   operator automatically handles the lifecycle states.
 ---

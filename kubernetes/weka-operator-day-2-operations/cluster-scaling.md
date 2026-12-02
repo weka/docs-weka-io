@@ -16,7 +16,7 @@ Verify the following:
 
 * Ensure sufficient resources are available.
 * Ensure valid Quay.io credentials for WEKA container images.
-* Ensure access to the WEKA operator namespace.
+* Ensure access to the WEKA Operator namespace.
 * Check the number of available Kubernetes nodes using `kubectl get nodes`.
 * Ensure all existing WEKA containers are in Running state.
 * Confirm your cluster is healthy with `weka status`.
@@ -70,7 +70,7 @@ wekacontainer.weka.weka.io/weka-drivers-builder unchanged
 
 * If containers remain in Pending state, verify available node capacity.
 * Check for sufficient resources across Kubernetes nodes.
-* Review WEKA operator logs for expansion-related issues.
+* Review WEKA Operator logs for expansion-related issues.
 
 #### Considerations
 

@@ -1,6 +1,6 @@
 ---
 description: >-
-  Deploy the WEKA operator on a cloud-managed Kubernetes service to mount WEKA
+  Deploy the WEKA Operator on a cloud-managed Kubernetes service to mount WEKA
   filesystems from application pods running in a managed cluster.
 metaLinks:
   alternates:
@@ -23,7 +23,7 @@ Ensure the following conditions are met for all supported cloud environments:
 * A WEKA cluster is deployed and reachable from the managed Kubernetes nodes if deploying only `WekaClient`.
 * Network access to `https://drivers.weka.io` is available from all Kubernetes nodes.
 * Quay.io credentials (`QUAY_USERNAME` and `QUAY_PASSWORD`) are obtained from WEKA Customer Success.
-* Security groups and network ACLs align with the WEKA operator deployment requirements.
+* Security groups and network ACLs align with the WEKA Operator deployment requirements.
 
 ## Node configuration
 
