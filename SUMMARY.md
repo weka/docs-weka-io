@@ -310,6 +310,7 @@
   * [Quick installation](kubernetes/weka-operator-deployments/quick-installation.md)
   * [WEKA Operator full deployment workflow](kubernetes/weka-operator-deployments/weka-operator-full-deployment-workflow.md)
   * [Deploy WEKA Operator on OpenShift](kubernetes/weka-operator-deployments/weka-operator-on-openshift.md)
+  * [Deploy WEKA clients only on Kubernetes](kubernetes/weka-operator-deployments/deploy-weka-clients-only-on-kubernetes.md)
   * [Deploy WEKA on cloud-managed Kubernetes services](kubernetes/weka-operator-deployments/deploy-the-weka-client-on-amazon-eks.md)
   * [Deploy the WEKA Operator in an air-gapped environment](kubernetes/weka-operator-deployments/deploy-the-weka-operator-in-an-air-gapped-environment/README.md)
     * [WEKA Operator container images](kubernetes/weka-operator-deployments/deploy-the-weka-operator-in-an-air-gapped-environment/weka-operator-container-images.md)

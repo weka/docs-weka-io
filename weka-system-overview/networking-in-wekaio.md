@@ -133,7 +133,7 @@ Each server uses two network interfaces for redundancy and bandwidth enhancement
 
 **LACP configuration (Ethernet-only)**:
 
-*   **Ports of one NIC:** LACP provides link failover. It also balances traffic between the ports on CX-6 DX, CX-7-ETH dual-port and CX-8 adapters. On other adapters, throughput is that of a single link. See [Networking](https://app.gitbook.com/s/qDcZwR9zamxPsY03oTOq/planning-and-installation/prerequisites-and-compatibility#networking) in Prerequisites and compatibility for the full list of supported adapters.
+*   **Ports of one NIC:** LACP provides link failover. It also balances traffic between the ports on CX-6 DX, CX-7-ETH dual-port and CX-8 adapters. On other adapters, throughput is that of a single link. See [Networking](../planning-and-installation/prerequisites-and-compatibility.md#networking) in Prerequisites and compatibility for the full list of supported adapters.
 
     The following specifications and requirements apply to an LACP bond on a single NIC:
 
