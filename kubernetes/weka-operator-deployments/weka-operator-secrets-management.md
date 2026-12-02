@@ -31,7 +31,7 @@ kubectl create secret generic weka-client-<cluster-name> \
 
 The CSI plugin requires this secret to manage and provision storage resources. It includes backend connection details:
 
-* `endpoints`: A comma-separated list of Weka API endpoints in `<ip>:<port>` format.
+* `endpoints`: A comma-separated list of WEKA API endpoints in `<ip>:<port>` format.
 * `scheme`: The API access scheme, such as https.
 * `nfsTargetIps`: The IP addresses for NFS targets.
 
