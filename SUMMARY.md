@@ -253,7 +253,7 @@
   * [Migrate standalone CSI to WEKA Operator-embedded](kubernetes/weka-operator-deployments/migrate-standalone-csi-to-weka-operator-embedded.md)
   * [Networking with the WEKA Operator](kubernetes/weka-operator-deployments/networking-with-the-weka-operator.md)
   * [Encryption with the WEKA Operator](kubernetes/weka-operator-deployments/encryption-with-the-weka-operator.md)
-  * [Weka Operator secrets management](kubernetes/weka-operator-deployments/weka-operator-secrets-management.md)
+  * [WEKA Operator secrets management](kubernetes/weka-operator-deployments/weka-operator-secrets-management.md)
   * [Set up protocols on K8s with WEKA Operator](kubernetes/weka-operator-deployments/set-up-protocols-on-k8s-with-weka-operator.md)
   * [Set up audit logs on K8s with WEKA Operator](kubernetes/weka-operator-deployments/set-up-audit-logs-on-k8s-with-weka-operator.md)
   * [WekaCluster and WekaContainer lifecycle](kubernetes/weka-operator-deployments/wekacluster-and-wekacontainer-lifecycle.md)

@@ -5,7 +5,7 @@ description: >-
   operator automatically handles the lifecycle states.
 ---
 
-# Weka Operator secrets management
+# WEKA Operator secrets management
 
 ## Secret types and purposes
 
