@@ -329,6 +329,6 @@ kubectl apply -f storageclass.yaml
 
 [Deploy WEKA on cloud-managed Kubernetes services](deploy-the-weka-client-on-amazon-eks.md)
 
-[Weka Operator secrets management](weka-operator-secrets-management.md)
+[WEKA Operator secrets management](weka-operator-secrets-management.md)
 
 [Troubleshoot WEKA Operator deployments](troubleshoot-weka-operator-deployments.md)

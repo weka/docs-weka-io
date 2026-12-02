@@ -187,7 +187,7 @@ To upgrade the operator or the WEKA version, prepare, transfer, and push the ima
 
 [WEKA Operator container images](weka-operator-container-images.md)
 
-[Weka Operator secrets management](../weka-operator-secrets-management.md)
+[WEKA Operator secrets management](../weka-operator-secrets-management.md)
 
 [WEKA Operator upgrade and migration](../weka-operator-upgrade-and-migration.md)
 
