@@ -112,7 +112,7 @@ Treat `--enable-weka-delete` (non-root-only mode) as equivalent to granting ever
 
 ## Monitor async delete progress
 
-Use related signals to infer async delete progress. The entry is removed at rename time, and the queued work lives in a per-bucket on-disk trash bin that is not surfaced as a cluster-wide task. The following signals are available.
+Use related signals to infer async delete progress. The entry is removed at rename time, and the queued work lives in on-disk trash bin that is not surfaced as a cluster-wide task. The following signals are available.
 
 ### Events
 
@@ -122,11 +122,11 @@ Async delete does not emit entries in `weka events`. There are no started, progr
 
 If filesystem auditing is enabled, the audit log records the following entries:
 
-| Audit entry | When it is recorded |
-| --- | --- |
-| `AuditTraceAsyncDeleteInit` | The rename to `.weka-delete` occurs. One entry per request. |
-| `AuditTraceAsyncDeleteSubdir` | A subdirectory is unlinked during shredding. |
-| `AuditTraceAsyncDeleteFile` | A file or symlink is unlinked during shredding. |
+| Audit entry                   | When it is recorded                                         |
+| ----------------------------- | ----------------------------------------------------------- |
+| `AuditTraceAsyncDeleteInit`   | The rename to `.weka-delete` occurs. One entry per request. |
+| `AuditTraceAsyncDeleteSubdir` | A subdirectory is unlinked during shredding.                |
+| `AuditTraceAsyncDeleteFile`   | A file or symlink is unlinked during shredding.             |
 
 These entries appear in the audit destination configured for the filesystem, for example an S3 audit bucket. They do not appear in `weka events`. Without auditing enabled, there is no per-entry trail.
 
@@ -140,12 +140,12 @@ weka fs update <name> --audit-enabled
 
 Query async delete counters using `weka stats` under the `async_delete` category:
 
-| Stat | Meaning |
-| --- | --- |
-| `ASYNC_DELETE_DIRS_QUEUED` | Directories added to the trash bin, broken out by `DeletionSource`. The `WEKA_DEL` label corresponds to the rename-to-`.weka-delete` path. `XATTR_OVERFLOW` and `FSCK` are unrelated internal sources. |
-| `ASYNC_DELETE_DIRS_QUEUED_SUBDIRS` | Subdirectories the shredder discovers and enqueues while walking a queued tree. |
-| `ASYNC_DELETE_FILES_QUEUED` | Files the shredder discovers and enqueues for unlinking. |
-| `ASYNC_DELETE_SLICES_SHREDDED` | Directory slices the shredder has processed. Indicates forward progress through queued work. |
+| Stat                               | Meaning                                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ASYNC_DELETE_DIRS_QUEUED`         | Directories added to the trash bin, broken out by `DeletionSource`. The `WEKA_DEL` label corresponds to the rename-to-`.weka-delete` path. `XATTR_OVERFLOW` and `FSCK` are unrelated internal sources. |
+| `ASYNC_DELETE_DIRS_QUEUED_SUBDIRS` | Subdirectories the shredder discovers and enqueues while walking a queued tree.                                                                                                                        |
+| `ASYNC_DELETE_FILES_QUEUED`        | Files the shredder discovers and enqueues for unlinking.                                                                                                                                               |
+| `ASYNC_DELETE_SLICES_SHREDDED`     | Directory slices the shredder has processed. Indicates forward progress through queued work.                                                                                                           |
 
 Useful monitoring patterns:
 
@@ -175,12 +175,9 @@ Behavior during this phase:
 
 Set cluster-wide overrides using `weka debug override add --key <key> --value <value>`. These affect every filesystem that has async delete enabled.
 
-| Key | Default | Purpose |
-| --- | --- | --- |
-| `fs.dir.async_delete.delete_name` | `.weka-delete` | Changes the reserved trigger name cluster-wide. If changed, the literal string `.weka-delete` becomes an ordinary filename on every filesystem in the cluster. |
-| `fs.dir.async_delete.node_shred_parallelism` | Internal default | Sets per-process parallelism for the shredder worker. Increase for faster reclaim on idle clusters; decrease to reduce impact on foreground I/O. |
-| `fs.dir.async_delete.throttle_load_threshold` | Load-level metric default | Sets the metadata load level at which the shredder begins backing off to protect foreground I/O. |
-| `fs.dir.async_delete.choking_stop_level` | Load-level metric default | Sets the metadata load level at which the shredder stops issuing new work entirely until load subsides. |
-
-
-
+| Key                                           | Default                   | Purpose                                                                                                                                                        |
+| --------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fs.dir.async_delete.delete_name`             | `.weka-delete`            | Changes the reserved trigger name cluster-wide. If changed, the literal string `.weka-delete` becomes an ordinary filename on every filesystem in the cluster. |
+| `fs.dir.async_delete.node_shred_parallelism`  | Internal default          | Sets per-process parallelism for the shredder worker. Increase for faster reclaim on idle clusters; decrease to reduce impact on foreground I/O.               |
+| `fs.dir.async_delete.throttle_load_threshold` | Load-level metric default | Sets the metadata load level at which the shredder begins backing off to protect foreground I/O.                                                               |
+| `fs.dir.async_delete.choking_stop_level`      | Load-level metric default | Sets the metadata load level at which the shredder stops issuing new work entirely until load subsides.                                                        |
