@@ -30,11 +30,11 @@ The WEKA Operator is updated frequently. For the latest feature additions and ch
 
 Choose the model that matches your infrastructure and operating boundary.
 
-**Full deployment on Kubernetes:** Run WEKA backend and client processes in Kubernetes. Use this model when Kubernetes hosts both the WEKA data plane and application workloads.
+[**Full deployment on Kubernetes**](weka-operator-full-deployment-workflow.md)**:** Run WEKA backend and client processes in Kubernetes. Use this model when Kubernetes hosts both the WEKA data plane and application workloads.
 
-**Client-only deployment:** Run WEKA clients in Kubernetes and connect them to a WEKA cluster running outside Kubernetes. Use this model when the storage cluster already runs on dedicated servers.
+[**Client-only deployment**](deploy-weka-clients-only-on-kubernetes.md)**:** Run WEKA clients in Kubernetes and connect them to a WEKA cluster running outside Kubernetes. Use this model when the storage cluster already runs on dedicated servers.
 
-**Managed Kubernetes services:** Run supported WEKA components on Amazon EKS, Oracle OKE, Google GKE, or Azure AKS. Platform support and deployment limits vary by provider and instance type.
+[**Managed Kubernetes services**](deploy-the-weka-client-on-amazon-eks.md)**:** Run supported WEKA components on Amazon EKS, Oracle OKE, Google GKE, or Azure AKS. Platform support and deployment limits vary by provider and instance type.
 
 ## Version compatibility
 
@@ -76,6 +76,7 @@ Use this guide to choose the right starting point for deployment and operations 
 | Generate deployment artifacts with a guided wizard (recommended for common deployments) | [Cloud Deployment Manager Kubernetes deployment types](cloud-deployment-manager-kubernetes-deployment-types/) |
 | Minimal working cluster in five steps                                                   | [Quick installation](quick-installation.md)                                                                   |
 | Full deployment workflow end-to-end                                                     | [WEKA Operator full deployment workflow](weka-operator-full-deployment-workflow.md)                           |
+| Connect Kubernetes clients to a WEKA cluster outside Kubernetes                         | [Deploy WEKA clients only on Kubernetes](deploy-weka-clients-only-on-kubernetes.md)                           |
 | Deploy on a cloud-managed Kubernetes service                                            | [Deploy WEKA on cloud-managed Kubernetes services](deploy-the-weka-client-on-amazon-eks.md)                   |
 
 **Go to a specific task:** Use these topics for focused configuration and migration work.
