@@ -49,5 +49,3 @@ The workflow was validated on a DGX H100 server with IOMMU enabled:
 [deploy-the-weka-client-on-kvm-virtual-machines.md](../deploy-the-weka-client-on-kvm-virtual-machines.md "mention")
 
 [troubleshoot-kvm-integration-issues.md](../troubleshoot-kvm-integration-issues.md "mention")
-
-[gds-performance-results.md](gds-performance-results.md "mention")

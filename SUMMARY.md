@@ -377,7 +377,6 @@
     * [Install the GDS software in the VM](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/install-the-gds-software-in-the-vm.md)
     * [Mount a WEKA filesystem in the VM](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/mount-a-weka-filesystem-in-the-vm.md)
     * [Configure and verify GDS](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/configure-and-verify-gds.md)
-    * [GDS performance results](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/gds-performance-results.md)
 
 ## Support
 

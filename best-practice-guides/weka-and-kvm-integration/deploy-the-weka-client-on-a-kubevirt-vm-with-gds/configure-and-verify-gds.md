@@ -4,7 +4,7 @@ description: >-
   confirms data moves by the GDS path.
 ---
 
-# Configure and verify DGS
+# Configure and verify GDS
 
 Configure `cufile.json` to use the passthrough NIC, and then verify that GDS is supported and in use.
 
@@ -73,7 +73,5 @@ Run the steps in the VM.
     The `Mmap` counter increases during GDS runs. It does not increase in compatibility mode or in CPU-only runs.
 
 **Related topics**
-
-[gds-performance-results.md](gds-performance-results.md "mention")
 
 [.](./ "mention")
