@@ -763,7 +763,12 @@ When system demands increase, you may need to add more processing power by incre
 
 #### Prerequisites
 
-Sufficient hugepage memory (1500MiB per core).
+* Sufficient HugePages on each worker that runs a WEKA client.
+* With operator 1.11.0 or later, each client pod requests `coresNum × 1564` MiB of `hugepages-2Mi`: 1500 MiB per core plus 64 MiB per core of DPDK base memory.
+  * For example, 2 cores request 3,128 MiB, 4 cores request 6,256 MiB, and 8 cores request 12,512 MiB.
+  * Earlier operators request 1500 MiB per core.
+* Before you increase `coresNum`, make sure each worker has the new amount plus about 10% headroom.
+  * If the WekaClient sets `hugepages`, the pod requests that value instead.
 
 #### Procedure
 
