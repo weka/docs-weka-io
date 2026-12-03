@@ -495,12 +495,12 @@ Add a certificate. To replace the contents of an existing certificate, use 'weka
 weka s3 cert add <name> --cert <string> --type <cert-usage> [--key <string>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Certificate name. |
-| `--cert` &lt;string&gt;* | File containing the certificate, in PEM format. |
-| `--type` &lt;cert-usage&gt;* | Certificate usage: 'client' to present to a remote peer, 'ca' to trust one. Valid values: client, ca. |
-| `--key` &lt;string&gt; | File containing the private key, in PEM format. Required for a client certificate. |
+| Parameter                | Description                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `name`\*                 | Certificate name.                                                                                     |
+| `--cert` \<string>\*     | File containing the certificate, in PEM format.                                                       |
+| `--type` \<cert-usage>\* | Certificate usage: 'client' to present to a remote peer, 'ca' to trust one. Valid values: client, ca. |
+| `--key` \<string>        | File containing the private key, in PEM format. Required for a client certificate.                    |
 
 ### weka s3 cert list
 
@@ -520,9 +520,9 @@ Remove a certificate. A certificate still referenced by a notification target or
 weka s3 cert remove <name> [--force]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Certificate name to remove. |
+| Parameter       | Description                                                     |
+| --------------- | --------------------------------------------------------------- |
+| `name`\*        | Certificate name to remove.                                     |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 ### weka s3 cert update
@@ -533,12 +533,12 @@ Replace the contents of an existing certificate. This is how a certificate is ro
 weka s3 cert update <name> --cert <string> --type <cert-usage> [--key <string>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Certificate name. |
-| `--cert` &lt;string&gt;* | File containing the new certificate, in PEM format. |
-| `--type` &lt;cert-usage&gt;* | Certificate usage: 'client' to present to a remote peer, 'ca' to trust one. Valid values: client, ca. |
-| `--key` &lt;string&gt; | File containing the new private key, in PEM format. Required for a client certificate. |
+| Parameter                | Description                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `name`\*                 | Certificate name.                                                                                     |
+| `--cert` \<string>\*     | File containing the new certificate, in PEM format.                                                   |
+| `--type` \<cert-usage>\* | Certificate usage: 'client' to present to a remote peer, 'ca' to trust one. Valid values: client, ca. |
+| `--key` \<string>        | File containing the new private key, in PEM format. Required for a client certificate.                |
 
 ## weka s3 cluster
 
@@ -556,20 +556,20 @@ Create an S3 cluster.
 weka s3 cluster add <config-fs-name>… [--all-servers] [--allow-versioning] [--anonymous-posix-gid <uint>] [--anonymous-posix-uid <uint>] [--container <container-ids>…] [--default-fs-name <string>] [--domain <strings>…] [--force] [--max-buckets-limit <uint>] [--max-memory <capacity>] [--port <uint16>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `config-fs-name`*… | Filesystem name for S3 configuration storage. |
-| `--all-servers` | Install S3 on all servers. |
-| `--allow-versioning` | Enable S3 versioning (default off, cannot be disabled once enabled). |
-| `--anonymous-posix-gid` &lt;uint&gt; | POSIX GID for anonymous users. |
-| `--anonymous-posix-uid` &lt;uint&gt; | POSIX UID for anonymous users. |
-| `--container` &lt;container-ids&gt;… | Containers that will serve S3 protocol. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--default-fs-name` &lt;string&gt; | Default filesystem name for S3 buckets. |
-| `--domain` &lt;strings&gt;… | Virtual host-style domains. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--max-buckets-limit` &lt;uint&gt; | Maximum buckets that can be created. |
-| `--max-memory` &lt;capacity&gt; | Override the S3 container's memory ceiling, in whole GiB (e.g. 16GiB). Left unset, the compiled default applies. |
-| `--port` &lt;uint16&gt; | S3 service port. |
+| Parameter                       | Description                                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `config-fs-name`\*…             | Filesystem name for S3 configuration storage.                                                                               |
+| `--all-servers`                 | Install S3 on all servers.                                                                                                  |
+| `--allow-versioning`            | Enable S3 versioning (default off, cannot be disabled once enabled).                                                        |
+| `--anonymous-posix-gid` \<uint> | POSIX GID for anonymous users.                                                                                              |
+| `--anonymous-posix-uid` \<uint> | POSIX UID for anonymous users.                                                                                              |
+| `--container` \<container-ids>… | Containers that will serve S3 protocol. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| `--default-fs-name` \<string>   | Default filesystem name for S3 buckets.                                                                                     |
+| `--domain` \<strings>…          | Virtual host-style domains. Multiple values may be supplied separated by commas, or the option may be repeated.             |
+| `-f`, `--force`                 | Force action. Perform this action without further confirmation.                                                             |
+| `--max-buckets-limit` \<uint>   | Maximum buckets that can be created.                                                                                        |
+| `--max-memory` \<capacity>      | Override the S3 container's memory ceiling, in whole GiB (e.g. 16GiB). Left unset, the compiled default applies.            |
+| `--port` \<uint16>              | S3 service port.                                                                                                            |
 
 ### weka s3 cluster audit-webhook
 
@@ -746,7 +746,7 @@ Manage notification target certificates.
 weka s3 cluster notification-target cert
 ```
 
-##### weka s3 cluster notification-target cert add
+**weka s3 cluster notification-target cert add**
 
 Add a new certificate for a bucket notification target.
 
@@ -756,14 +756,14 @@ This command is deprecated. Use 'weka s3 cert add --type client' instead.
 weka s3 cluster notification-target cert add <cert-name> --client-tls-cert <string> --client-tls-key <string> --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `cert-name`* | Certificate name. |
-| `--client-tls-cert` &lt;string&gt;* | File containing the client certificate. |
-| `--client-tls-key` &lt;string&gt;* | File containing the client private key. |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `cert-name`\*                    | Certificate name.                             |
+| `--client-tls-cert` \<string>\*  | File containing the client certificate.       |
+| `--client-tls-key` \<string>\*   | File containing the client private key.       |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
-##### weka s3 cluster notification-target cert list
+**weka s3 cluster notification-target cert list**
 
 List all certificates for a bucket notification target.
 
@@ -773,13 +773,13 @@ This command is deprecated. Use 'weka s3 cert list' instead.
 weka s3 cluster notification-target cert list --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
 **Columns:** `name`
 
-##### weka s3 cluster notification-target cert remove
+**weka s3 cluster notification-target cert remove**
 
 Remove an existing certificate for a bucket notification target.
 
@@ -789,10 +789,10 @@ This command is deprecated. Use 'weka s3 cert remove' instead.
 weka s3 cluster notification-target cert remove <cert-name> --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `cert-name`* | Certificate name to remove. |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `cert-name`\*                    | Certificate name to remove.                   |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
 #### weka s3 cluster notification-target list
 
@@ -1301,8 +1301,8 @@ Abort the running S3 metadata conversion task. Starting the conversion again res
 weka s3 xattr-conversion abort [--force]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
+| Parameter | Description                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `--force` | Abort even when no conversion task is running, discarding the recorded error log so a later start begins from scratch. |
 
 ### weka s3 xattr-conversion complete
@@ -1313,11 +1313,11 @@ Force-complete the S3 metadata conversion, marking it done even though some obje
 weka s3 xattr-conversion complete --force --reason <string> [--acknowledged-errors <uint>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--force`* | Required: confirm force-completion. |
-| `--reason` &lt;string&gt;* | Justification for force-completing the conversion, recorded with it. |
-| `--acknowledged-errors` &lt;uint&gt; | Number of conversion errors being acknowledged. Required when the conversion has errors, and must match the count reported by `weka s3 xattr-conversion status`. |
+| Parameter                       | Description                                                                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--force`\*                     | Required: confirm force-completion.                                                                                                                              |
+| `--reason` \<string>\*          | Justification for force-completing the conversion, recorded with it.                                                                                             |
+| `--acknowledged-errors` \<uint> | Number of conversion errors being acknowledged. Required when the conversion has errors, and must match the count reported by `weka s3 xattr-conversion status`. |
 
 ### weka s3 xattr-conversion graveyard
 
@@ -1345,10 +1345,10 @@ Permanently delete quarantined legacy S3 metadata trees. A background delete tas
 weka s3 xattr-conversion graveyard purge [--bucket <string>] [--force]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--bucket` &lt;string&gt; | Only purge quarantined metadata for this bucket. Omit to purge every quarantined bucket. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
+| Parameter            | Description                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `--bucket` \<string> | Only purge quarantined metadata for this bucket. Omit to purge every quarantined bucket. |
+| `-f`, `--force`      | Force action. Perform this action without further confirmation.                          |
 
 ### weka s3 xattr-conversion start
 
@@ -1366,6 +1366,6 @@ Show the status of the S3 metadata conversion.
 weka s3 xattr-conversion status [--errors]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
+| Parameter  | Description                                         |
+| ---------- | --------------------------------------------------- |
 | `--errors` | Include the list of objects that failed conversion. |

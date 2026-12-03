@@ -49,4 +49,4 @@ GDS writes reached 1.27 times the throughput of mode B at 1M and 1.67 times at 1
 
 **Related topics**
 
-[configure-and-verify-dgs.md](configure-and-verify-dgs.md "mention")
+[configure-and-verify-gds.md](configure-and-verify-gds.md "mention")

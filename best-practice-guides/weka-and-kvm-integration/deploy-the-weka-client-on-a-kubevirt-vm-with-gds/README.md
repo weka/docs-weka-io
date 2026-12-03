@@ -40,7 +40,7 @@ The workflow was validated on a DGX H100 server with IOMMU enabled:
 3. [create-a-kubevirt-vm-with-the-gpu-and-nic.md](create-a-kubevirt-vm-with-the-gpu-and-nic.md "mention")
 4. [install-the-gds-software-in-the-vm.md](install-the-gds-software-in-the-vm.md "mention")
 5. [mount-a-weka-filesystem-in-the-vm.md](mount-a-weka-filesystem-in-the-vm.md "mention")
-6. [configure-and-verify-dgs.md](configure-and-verify-dgs.md "mention")
+6. [configure-and-verify-gds.md](configure-and-verify-gds.md "mention")
 
 ## Related topics
 

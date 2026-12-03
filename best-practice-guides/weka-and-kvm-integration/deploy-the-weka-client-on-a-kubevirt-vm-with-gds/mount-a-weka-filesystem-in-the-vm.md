@@ -62,7 +62,7 @@ As an alternative to the manual mount, use the WEKA Operator and the CSI driver.
 
 **What to do next**
 
-[configure-and-verify-dgs.md](configure-and-verify-dgs.md "mention")
+[configure-and-verify-gds.md](configure-and-verify-gds.md "mention")
 
 **Related topics**
 
