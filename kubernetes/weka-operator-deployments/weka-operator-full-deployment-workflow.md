@@ -75,9 +75,17 @@ Verify that every node in the cluster meets these specifications:
 
 WEKA processes require dedicated HugePages memory. Configure HugePages on every worker node before deploying the WekaCluster. Nodes without HugePages configured will fail to schedule WEKA pods.
 
+* The formula in Memory allocation requirements applies to servers that run WEKA backend containers.
+* On a worker that runs only a WEKA client, size HugePages from the client cores instead.
+  * With operator 1.11.0 or later, each WekaClient pod requests `coresNum × 1564` MiB of `hugepages-2Mi` (782 pages per core).
+  * Earlier operators request 1500 MiB per core.
+* Allocate at least that amount on each client worker, plus about 10% headroom.
+  * For example, 1,721 pages for 2 client cores.
+* For details, see Increase client cores in [Cluster scaling](../weka-operator-day-2-operations/cluster-scaling.md).
+
 #### Memory allocation requirements
 
-Use the following formula to calculate the required number of 2 MiB HugePages for your server:
+On a server that runs WEKA backend containers, use the following formula to calculate the required number of 2 MiB HugePages:
 
 ```
 Total GiB = (Server capacity GiB / Ratio + Cores for WEKA × 1.7) × 1.1
@@ -1110,23 +1118,23 @@ kubectl apply -f weka-client.yaml
 
 For the full list of configurable fields, see [WekaClient parameters](https://weka.github.io/weka-k8s-api/wekaclient/).
 
-| Name                      | Description                                                                                                                                                       | Default   |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `image`                   | The WEKA container image version to deploy.                                                                                                                       | —         |
-| `imagePullSecret`         | Secret name used to authenticate with the image registry.                                                                                                         | —         |
-| `port`                    | Defines a range of 100 ports for the container.                                                                                                                   | Dynamic   |
-| `agentPort`               | Specifies a single port used by the agent process.                                                                                                                | Dynamic   |
-| `portRange`               | Defines a `basePort` for automatic port allocation.                                                                                                               | —         |
-| `nodeSelector`            | Selects the nodes where WEKA containers are scheduled.                                                                                                            | —         |
-| `network`                 | Network configuration map. Sub-keys: `ethDevice` (single device), `ethDevices` (multiple devices), and `udpMode` (true/false). Defaults to UDP mode when not set. | UDP       |
-| `driversDistService`      | URL for the driver distribution service.                                                                                                                          | —         |
-| `targetCluster`           | Name and namespace of the WekaCluster CR to connect to. Applies when the WekaCluster runs in the same Kubernetes cluster.                                         | —         |
-| `joinIpPorts`             | IP addresses used to join a cluster outside the local environment.                                                                                                | —         |
-| `wekaSecretRef`           | Reference to the Kubernetes Secret containing cluster credentials.                                                                                                | —         |
-| `coresNum`                | Number of physical CPU cores to allocate to each container.                                                                                                       | 1         |
-| `cpuPolicy`               | Defines core allocation behavior: `auto`, `manual`, `shared`, `dedicated` or `dedicated_ht`                                                                       | `auto`    |
+| Name                      | Description                                                                                                                                                       | Default       |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `image`                   | The WEKA container image version to deploy.                                                                                                                       | —             |
+| `imagePullSecret`         | Secret name used to authenticate with the image registry.                                                                                                         | —             |
+| `port`                    | Defines a range of 100 ports for the container.                                                                                                                   | Dynamic       |
+| `agentPort`               | Specifies a single port used by the agent process.                                                                                                                | Dynamic       |
+| `portRange`               | Defines a `basePort` for automatic port allocation.                                                                                                               | —             |
+| `nodeSelector`            | Selects the nodes where WEKA containers are scheduled.                                                                                                            | —             |
+| `network`                 | Network configuration map. Sub-keys: `ethDevice` (single device), `ethDevices` (multiple devices), and `udpMode` (true/false). Defaults to UDP mode when not set. | UDP           |
+| `driversDistService`      | URL for the driver distribution service.                                                                                                                          | —             |
+| `targetCluster`           | Name and namespace of the WekaCluster CR to connect to. Applies when the WekaCluster runs in the same Kubernetes cluster.                                         | —             |
+| `joinIpPorts`             | IP addresses used to join a cluster outside the local environment.                                                                                                | —             |
+| `wekaSecretRef`           | Reference to the Kubernetes Secret containing cluster credentials.                                                                                                | —             |
+| `coresNum`                | Number of physical CPU cores to allocate to each container.                                                                                                       | 1             |
+| `cpuPolicy`               | Defines core allocation behavior: `auto`, `manual`, `shared`, `dedicated` or `dedicated_ht`                                                                       | `auto`        |
 | `upgradePolicy`           | Sets the upgrade strategy (`type`): `all-at-once`, `rolling`, `manual`, or `all-at-once-force`.                                                                   | `all-at-once` |
-| `gracefulDestroyDuration` | Pause duration for local data and drive allocations during pod deletion.                                                                                          | 24h       |
+| `gracefulDestroyDuration` | Pause duration for local data and drive allocations during pod deletion.                                                                                          | 24h           |
 
 </details>
 
