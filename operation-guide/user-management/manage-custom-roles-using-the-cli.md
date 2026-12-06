@@ -10,7 +10,8 @@ Create custom roles that grant specific actions, assign them to users, and keep 
 
 **Before you begin**
 
-Log in as a Cluster Admin, or as a Tenant Admin to manage the custom roles of your own tenant.
+* Opt in to the new WEKA CLI (wekactl) on the cluster server. The `weka rbac` commands run in wekactl. See [Opt in to wekactl on a cluster server](../../getting-started-with-weka/weka-cli-overview/manage-weka-with-new-cli.md#opt-in-to-wekactl-on-a-cluster-server).
+* Log in as a Cluster Admin, or as a Tenant Admin to manage the custom roles of your own tenant.
 
 ## List the available actions
 
@@ -152,3 +153,5 @@ The command is refused while any user holds the role. Remove the role from those
 [.](./ "mention")
 
 [user-management-1.md](user-management-1.md "mention")
+
+[manage-weka-with-new-cli.md](../../getting-started-with-weka/weka-cli-overview/manage-weka-with-new-cli.md "mention")
