@@ -353,6 +353,13 @@
   * [Deploy the WEKA client on a KVM server](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kvm-server.md)
   * [Deploy the WEKA client on KVM virtual machines](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-kvm-virtual-machines.md)
   * [Troubleshoot KVM integration issues](best-practice-guides/weka-and-kvm-integration/troubleshoot-kvm-integration-issues.md)
+  * [Deploy the WEKA client on a KubeVirt VM with GDS](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/README.md)
+    * [Prepare the server for GPU and NIC passthrough](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/prepare-the-server-for-gpu-and-nic-passthrough.md)
+    * [Deploy KubeVirt and allow the passthrough devices](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/deploy-kubevirt-and-allow-the-passthrough-devices.md)
+    * [Create a KubeVirt vm with the GPU and NIC](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/create-a-kubevirt-vm-with-the-gpu-and-nic.md)
+    * [Install the GDS software in the VM](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/install-the-gds-software-in-the-vm.md)
+    * [Mount a WEKA filesystem in the VM](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/mount-a-weka-filesystem-in-the-vm.md)
+    * [Configure and verify GDS](best-practice-guides/weka-and-kvm-integration/deploy-the-weka-client-on-a-kubevirt-vm-with-gds/configure-and-verify-gds.md)
 
 ## Support
 
