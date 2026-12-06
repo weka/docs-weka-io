@@ -24,6 +24,8 @@ Enable async delete per filesystem using `weka fs add` or `weka fs update`. Two 
 
 While async delete is enabled, creating a file, directory, or symlink literally named `.weka-delete` is rejected with `EPERM`. The name is reserved as a deletion trigger. Renaming away from `.weka-delete` is unaffected.
 
+An entry named `.weka-delete` that already exists when you enable async delete stays a regular entry, and renaming onto it overwrites it as a regular file. Before you enable async delete, rename or remove any such entry.
+
 **Before you begin**
 
 Ensure you have permission to update or create the target filesystem.
@@ -112,7 +114,7 @@ Treat `--enable-weka-delete` (non-root-only mode) as equivalent to granting ever
 
 ## Monitor async delete progress
 
-Use related signals to infer async delete progress. The entry is removed at rename time, and the queued work lives in on-disk trash bin that is not surfaced as a cluster-wide task. The following signals are available.
+Use related signals to infer async delete progress. The entry is removed at rename time, and the queued work lives in an on-disk trash bin that is not surfaced as a cluster-wide task. The following signals are available.
 
 ### Events
 
