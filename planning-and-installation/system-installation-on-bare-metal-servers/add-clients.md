@@ -38,6 +38,10 @@ The cgroups setting includes the following modes:
 * `force_v2`: WEKA uses cgroupsV2. If the OS does not support it, WEKA fails.
 * `none`: WEKA never uses cgroups, even if it runs on an OS with cgroupsV1.
 
+{% hint style="info" %}
+The `isolate_cpusets` parameter in the `/etc/wekaio/service.conf` file applies only when WEKA uses cgroupsV1. When WEKA uses cgroupsV2, this parameter has no effect.
+{% endhint %}
+
 ### Set the cgroups mode during the client or backend installation
 
 In the installation command line, specify the required cgroups mode (`WEKA_CGROUPS_MODE`).
