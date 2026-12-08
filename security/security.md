@@ -335,12 +335,14 @@ Encryption in transit protects data as it travels across networks, such as betwe
 
 **POSIX**
 
-The system provides transparent encryption for data accessed by POSIX clients using the XTS-AES-256 algorithm. An automatic layer encrypts data when it is written to disk and decrypts it when it is read, making the process invisible to POSIX programs.
+For encrypted filesystems, the WEKA client encrypts file data before sending it to the cluster, so the data is already encrypted in transit and at rest. The client uses the XTS-AES-256 algorithm, making the process transparent to POSIX programs.
 
 The key features of this encryption method include:
 
 * **512-bit key:** The system uses a 512-bit key that is split into two parts. One part performs the encryption, while the other ensures that each block of data is unique.
 * **Block-level encryption:** Each 512-byte (or larger) block is encrypted separately. This secures the data even if an application accesses parts of the disk out of order.
+
+Data that cannot be encrypted this way, such as partial blocks from unaligned writes, and the related request parameters are encrypted in transit by the cluster's internal RPC layer using ChaCha20-Poly1305 with per-node session keys. Filesystems that are not encrypted receive neither protection.
 
 #### **NFS**
 
@@ -357,4 +359,4 @@ By default, WEKA SMB-W follows the client’s message signing preference; the se
 
 #### **S3**
 
-The WEKA S3 service uses Transport Layer Security (TLS) to secure data in transit, ensuring confidentiality, integrity, and authentication between clients and the S3 service. It supports both TLS 1.2 and 1.3 and leverages modern cipher suites, including AES-256-GCM and ChaCha20-Poly1305. The implementation, built on OpenSSL 3.3, provides enhanced performance for HTTPS connections and adheres to strong cryptographic standards.
+The WEKA S3 service uses Transport Layer Security (TLS) to secure data in transit, ensuring confidentiality, integrity, and authentication between clients and the S3 service. It supports both TLS 1.2 and 1.3 and leverages modern cipher suites, including AES-256-GCM and ChaCha20-Poly1305. The implementation, built on OpenSSL, provides enhanced performance for HTTPS connections and adheres to strong cryptographic standards.
