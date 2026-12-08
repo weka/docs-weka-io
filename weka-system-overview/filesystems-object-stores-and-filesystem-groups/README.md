@@ -95,7 +95,7 @@ Key monitoring panels include:
 
 ### Encrypted filesystems in WEKA
 
-Filesystem encryption protects data at rest on SSDs and object stores. For clients that mount the filesystem with the WEKA client, it also encrypts user data in transit between the client and the cluster. For NFS, SMB, and S3 access, protocol-specific mechanisms protect data in transit. Enable filesystem encryption when you create the filesystem.
+Filesystem encryption protects data at rest on SSDs and object stores. For clients that mount the filesystem with the WEKA client, it also encrypts user data in transit between the client and the cluster. Enable filesystem encryption when you create the filesystem.
 
 To create encrypted filesystems, deploying a Key Management System (KMS) is imperative, reinforcing the protection of sensitive data.
 
