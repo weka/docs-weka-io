@@ -16,7 +16,7 @@ TLS certificates provide two functions:
 * **Authentication:** verifies the cluster's identity to prevent unauthorized access.
 
 {% hint style="info" %}
-**The TLS certificate does not encrypt user data in transit between clients and the cluster.** Configure encryption for the access protocol, such as NFS with Kerberos `krb5p`, SMB encryption, or HTTPS for S3. For details, see [Encryption in transit](../security.md#encryption-in-transit).
+**The TLS certificate does not encrypt user data in transit between clients and the cluster.** For clients that mount the filesystem with the WEKA client, filesystem encryption also encrypts user data in transit. For other access, configure encryption for the access protocol, such as NFS with Kerberos `krb5p`, SMB encryption, or HTTPS for S3. For details, see [Encryption in transit](../security.md#encryption-in-transit).
 {% endhint %}
 
 ### Default and custom certificates
