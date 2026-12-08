@@ -1,7 +1,7 @@
 ---
 description: >-
-  Manage TLS certificates to encrypt data in transit and verify system identity,
-  ensuring secure communication in the WEKA cluster.
+  Manage the TLS certificate that secures management access to the WEKA cluster
+  over HTTPS.
 metaLinks:
   alternates:
     - >-
@@ -10,16 +10,28 @@ metaLinks:
 
 # Manage TLS certificates
 
-The TLS implementation in a WEKA cluster secures communication between clients and the system, and between WEKA servers and clients. TLS certificates serve two key purposes:
+### What the TLS certificate protects
 
-* **Data Protection:** Encrypting data in transit to ensure confidentiality and integrity.
-* **Authentication:** Verifying the system’s identity to prevent unauthorized access.
+The TLS certificate encrypts management traffic and verifies the cluster's identity to management clients. It protects the NeuralMesh GUI, CLI, and REST API over HTTPS (port 14000).
 
-By default, the WEKA system deploys a self-signed TLS certificate to secure access to the Web UI, CLI, and API over HTTPS (port 14000) . Users can enhance security by deploying their own TLS certificates, which requires providing an unencrypted private key and certificate in PEM format.
+TLS certificates provide two functions:
 
-The system supports TLS 1.2 and higher, enforcing encrypted communication with a minimum of 128-bit ciphers.
+* **Encryption of management traffic:** protects credentials, commands, and API requests and responses in transit.
+* **Authentication:** verifies the cluster's identity to prevent unauthorized access.
 
-To establish trust with external services, such as a Key Management System (KMS), the system relies on well-known CA certificates. If a custom CA certificate is required for WEKA servers to authenticate external services, manually configure the custom CA certificate on the WEKA servers.
+{% hint style="info" %}
+**The TLS certificate does not encrypt user data in transit between clients and the cluster.** For clients that mount the filesystem with the WEKA client, filesystem encryption also encrypts user data in transit. For other access, configure encryption for the access protocol, such as NFS with Kerberos `krb5p`, SMB encryption, or HTTPS for S3. For details, see [Encryption in transit](../security.md#encryption-in-transit).
+{% endhint %}
+
+### Default and custom certificates
+
+By default, the cluster deploys a self-signed TLS certificate. To use your own certificate, provide an unencrypted private key and a certificate, both in PEM format.
+
+The cluster supports TLS 1.2 and later with at least 128-bit ciphers.
+
+### External services and custom CA certificates
+
+The cluster uses well-known CA certificates to establish trust with external services, such as a KMS. If an external service requires a different CA certificate, set a custom CA certificate on the WEKA servers.
 
 <div data-with-frame="true"><figure><img src="../../.gitbook/assets/Certificate_topolgy.png" alt="" width="563"><figcaption><p>TLS implementation</p></figcaption></figure></div>
 
