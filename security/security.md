@@ -340,7 +340,7 @@ For encrypted filesystems, the WEKA client encrypts file data before sending it 
 The key features of this encryption method include:
 
 * **512-bit key:** The system uses a 512-bit key that is split into two parts. One part performs the encryption, while the other ensures that each block of data is unique.
-* **Block-level encryption:** Each 512-byte (or larger) block is encrypted separately. This secures the data even if an application accesses parts of the disk out of order.
+* **Block-level encryption:** Each 4096-byte block is encrypted separately. This secures the data even if an application accesses parts of the disk out of order. Partial blocks, such as those from small or unaligned IO, are encrypted with RPC encryption in flight and with XTS-AES on the backends.
 
 Data that cannot be encrypted this way, such as partial blocks from unaligned writes, and the related request parameters are encrypted in transit by the cluster's internal RPC layer using ChaCha20-Poly1305 with per-node session keys. Filesystems that are not encrypted receive neither protection.
 
