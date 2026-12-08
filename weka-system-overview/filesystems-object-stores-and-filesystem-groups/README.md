@@ -95,7 +95,7 @@ Key monitoring panels include:
 
 ### Encrypted filesystems in WEKA
 
-WEKA ensures security by offering encryption for data at rest (residing on SSD and object store) and data in transit. This security feature is activated by enabling the filesystem encryption option. The decision on whether a filesystem should be encrypted is crucial during the filesystem creation process.
+Filesystem encryption protects data at rest on SSDs and object stores. Protocol-specific mechanisms protect data in transit. Enable filesystem encryption when you create the filesystem.
 
 To create encrypted filesystems, deploying a Key Management System (KMS) is imperative, reinforcing the protection of sensitive data.
 
