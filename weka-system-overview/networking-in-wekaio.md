@@ -210,31 +210,17 @@ Example:
 
 ```bash
 # weka cluster processes
-PROCESS ID  HOSTNAME  CONTAINER   IPS         STATUS  ROLES       NETWORK      CPU  MEMORY   UPTIME
-0           weka146   default     10.0.1.146  UP      MANAGEMENT  UDP                        16d 20:07:42h
-1           weka146   default     10.0.1.146  UP      FRONTEND    DPDK / RDMA  1    1.47 GB  16d 23:29:00h
-2           weka146   default     10.0.3.146  UP      COMPUTE     DPDK / RDMA  12   6.45 GB  16d 23:29:00h
-3           weka146   default     10.0.1.146  UP      COMPUTE     DPDK / RDMA  2    6.45 GB  16d 23:29:00h
-4           weka146   default     10.0.3.146  UP      COMPUTE     DPDK / RDMA  13   6.45 GB  16d 23:29:00h
-5           weka146   default     10.0.1.146  UP      COMPUTE     DPDK / RDMA  3    6.45 GB  16d 22:28:58h
-6           weka146   default     10.0.3.146  UP      COMPUTE     DPDK / RDMA  14   6.45 GB  16d 23:29:00h
-7           weka146   default     10.0.3.146  UP      DRIVES      DPDK / RDMA  18   1.49 GB  16d 23:29:00h
-8           weka146   default     10.0.1.146  UP      DRIVES      DPDK / RDMA  8    1.49 GB  16d 23:29:00h
-9           weka146   default     10.0.3.146  UP      DRIVES      DPDK / RDMA  19   1.49 GB  16d 23:29:00h
-10          weka146   default     10.0.1.146  UP      DRIVES      DPDK / RDMA  9    1.49 GB  16d 23:29:00h
-11          weka146   default     10.0.3.146  UP      DRIVES      DPDK / RDMA  20   1.49 GB  16d 23:29:07h
-12          weka147   default     10.0.1.147  UP      MANAGEMENT  UDP                        16d 22:29:02h
-13          weka147   default     10.0.1.147  UP      FRONTEND    DPDK / RDMA  1    1.47 GB  16d 23:29:00h
-14          weka147   default     10.0.3.147  UP      COMPUTE     DPDK / RDMA  12   6.45 GB  16d 23:29:00h
-15          weka147   default     10.0.1.147  UP      COMPUTE     DPDK / RDMA  2    6.45 GB  16d 23:29:00h
-16          weka147   default     10.0.3.147  UP      COMPUTE     DPDK / RDMA  13   6.45 GB  16d 23:29:00h
-17          weka147   default     10.0.1.147  UP      COMPUTE     DPDK / RDMA  3    6.45 GB  16d 23:29:00h
-18          weka147   default     10.0.3.147  UP      COMPUTE     DPDK / RDMA  14   6.45 GB  16d 23:29:00h
-19          weka147   default     10.0.3.147  UP      DRIVES      DPDK / RDMA  18   1.49 GB  16d 23:29:00h
-20          weka147   default     10.0.1.147  UP      DRIVES      DPDK / RDMA  8    1.49 GB  16d 23:29:00h
-21          weka147   default     10.0.3.147  UP      DRIVES      DPDK / RDMA  19   1.49 GB  16d 23:29:07h
-22          weka147   default     10.0.1.147  UP      DRIVES      DPDK / RDMA  9    1.49 GB  16d 23:29:00h
-23          weka147   default     10.0.3.147  UP      DRIVES      DPDK / RDMA  20   1.49 GB  16d 23:29:07h
+PROCESS ID  CONTAINER ID  SLOT IN HOST  HOSTNAME  CONTAINER  IPS         STATUS  RELEASE  ROLES       NETWORK            CPU  MEMORY   UPTIME
+0           0                        0  weka146   drives0    10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
+1           0                        1  weka146   drives0    10.0.1.146  UP      6.0.1    DRIVES      DPDK / GDS          8  1.57 GB   16d 23:29:00h
+2           0                        2  weka146   drives0    10.0.3.146  UP      6.0.1    DRIVES      DPDK / GDS          9  1.57 GB   16d 23:29:00h
+...
+20          1                        0  weka146   compute0   10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
+21          1                        1  weka146   compute0   10.0.1.146  UP      6.0.1    COMPUTE     DPDK / GDS          2  6.45 GB   16d 23:29:00h
+22          1                        2  weka146   compute0   10.0.3.146  UP      6.0.1    COMPUTE     DPDK / GDS         12  6.45 GB   16d 23:29:00h
+...
+40          2                        0  weka146   frontend0  10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
+41          2                        1  weka146   frontend0  10.0.1.146  UP      6.0.1    FRONTEND    DPDK / RDMA / GDS   1  1.47 GB   16d 23:29:00h
 . . .
 ```
 
