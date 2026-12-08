@@ -25,6 +25,6 @@ This behavior differs from non-multi-tenant deployments, where all buckets on th
 **Related topics**
 
 * [S3 users and authentication](../s3-users-and-authentication/)
-* [Naming limitations](../s3-limitations/)
+* [Naming limitations](../s3-limitations.md)
 * [Manage S3 buckets using the GUI](s3-buckets-management.md)
 * [Manage S3 buckets using the CLI](s3-buckets-management-1.md)

@@ -80,4 +80,4 @@ During a rolling upgrade, the cluster enforces each maximum at the lowest value 
 
 [manage-nfs-for-tenants.md](manage-nfs-for-tenants.md "mention")
 
-[s3-limitations](../../additional-protocols/s3/s3-limitations/ "mention")
+[s3-limitations.md](../../additional-protocols/s3/s3-limitations.md "mention")

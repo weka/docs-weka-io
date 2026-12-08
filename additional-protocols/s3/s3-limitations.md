@@ -38,7 +38,7 @@ The following standard S3 APIs are supported for bucket and object management:
   * [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html)
   * [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
   * [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
-  * [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) (For listing behavior on large prefixes when the filesystem or quota is full, see [list-objects-when-the-filesystem-or-quota-is-full.md](list-objects-when-the-filesystem-or-quota-is-full.md "mention").)
+  * [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) (For listing behavior on large prefixes when the filesystem or quota is full, see [list-objects-when-the-filesystem-or-quota-is-full.md](s3-limitations/list-objects-when-the-filesystem-or-quota-is-full.md "mention").)
   * [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
   * [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 * **Bucket Lifecycle APIs:**
@@ -84,6 +84,10 @@ The following standard S3 APIs are supported for bucket and object management:
   * [GetObjectRetention](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html)
   * [PutObjectLegalHold](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html)
   * [GetObjectLegalHold](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html)
+
+{% hint style="info" %}
+**Listing large folders on a full filesystem:** From 6.1.1, ListObjects, ListObjectsV2, and ListObjectVersions return `507 StorageFull` for a large folder (tens of thousands of entries) that has no up-to-date index. Free space on the filesystem and retry. For ListObjects and ListObjectsV2, you can also retry with the header `x-weka-list-order: unsorted`, which returns results in no particular key order.
+{% endhint %}
 
 ## Maximums
 

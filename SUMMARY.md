@@ -203,7 +203,7 @@
   * [Configure S3 Performance Buckets](additional-protocols/s3/configure-s3-performance-buckets.md)
   * [Configure and use AWS CLI with WEKA S3 storage](additional-protocols/s3/configure-and-use-aws-cli-with-weka-s3-storage.md)
   * [S3 examples using boto3](additional-protocols/s3/s3-examples-using-boto3.md)
-  * [S3 supported APIs and limitations](additional-protocols/s3/s3-limitations/README.md)
+  * [S3 supported APIs and limitations](additional-protocols/s3/s3-limitations.md)
     * [List objects when the filesystem or quota is full](additional-protocols/s3/s3-limitations/list-objects-when-the-filesystem-or-quota-is-full.md)
 * [Manage the SMB protocol](additional-protocols/smb-support/README.md)
   * [Manage SMB using the GUI](additional-protocols/smb-support/smb-management-using-the-gui.md)

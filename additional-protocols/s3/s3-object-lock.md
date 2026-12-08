@@ -121,4 +121,4 @@ Apply a legal hold to an individual object version by way of the S3 API. A legal
 
 **Related topic**
 
-Object Lock APIs in [Supported S3 APIs](s3-limitations/#supported-s3-apis)
+Object Lock APIs in [Supported S3 APIs](s3-limitations.md#supported-s3-apis)
