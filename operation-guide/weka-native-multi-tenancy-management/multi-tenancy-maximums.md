@@ -10,23 +10,23 @@ These maximums define how far a multi-tenant deployment scales. Some apply to ea
 
 ## Per-tenant maximums
 
-| Item                                  | Maximum                                                       | Details                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Tenants per cluster                   | 256, including the root tenant                                | Up to 255 tenants in addition to the root tenant.                                                                    |
-| Tenant name length                    | 64 bytes                                                      | The name must be unique.                                                                                             |
-| SSD capacity quota                    | Minimum 1 GiB, with no upper bound                            | See [multi-tenancy-cluster-level-administration.md](multi-tenancy-cluster-level-administration.md "mention").        |
-| Total capacity quota                  | Minimum 1 GiB, and at least the SSD quota                     | The quota is bounded by the cluster capacity that is not allocated to other tenants.                                 |
-| QoS                                   | No upper bound on the maximum throughput and IOPS values      | See [multi-tenancy-cluster-level-administration.md](multi-tenancy-cluster-level-administration.md "mention").        |
-| Security policies a tenant can create | 128                                                           | The root tenant is not bound by this maximum.                                                                        |
-| Security policies attached to a tenant | 16                                                           |                                                                                                                      |
-| Network spaces                        | 256 per cluster                                               | Sized 1:1 with the tenant maximum. A tenant can be assigned several network spaces.                                  |
-| Floating IP addresses per network space | 8                                                           | Serve NFS for the tenant. See [manage-nfs-for-tenants.md](manage-nfs-for-tenants.md "mention").                      |
-| NFS exports                           | 64 per tenant                                                 | The root tenant has its own maximum of 1,024.                                                                        |
-| NFS client groups                     | 8 per tenant                                                  | The root tenant has its own maximum of 50.                                                                           |
-| NFS client-group rules                | 64 per tenant, across all the tenant's client groups          | The root tenant has its own maximum of 512.                                                                          |
-| KMS configurations                    | 1 per tenant                                                  | Each tenant sets its own KMS configuration.                                                                          |
-| User directory (LDAP) configurations  | 1 per tenant                                                  | Each tenant sets its own user directory.                                                                             |
-| S3 configurations                     | 1 per tenant                                                  | Includes the tenant's default filesystem, anonymous UID and GID, admin credentials, and OIDC settings.               |
+| Item                                    | Maximum                                                  | Details                                                                                                       |
+| --------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Tenants per cluster                     | 256, including the root tenant                           | Up to 255 tenants in addition to the root tenant.                                                             |
+| Tenant name length                      | 64 bytes                                                 | The name must be unique.                                                                                      |
+| SSD capacity quota                      | Minimum 1 GiB, with no upper bound                       | See [multi-tenancy-cluster-level-administration.md](multi-tenancy-cluster-level-administration.md "mention"). |
+| Total capacity quota                    | Minimum 1 GiB, and at least the SSD quota                | The quota is bounded by the cluster capacity that is not allocated to other tenants.                          |
+| QoS                                     | No upper bound on the maximum throughput and IOPS values | See [multi-tenancy-cluster-level-administration.md](multi-tenancy-cluster-level-administration.md "mention"). |
+| Security policies a tenant can create   | 128                                                      | The root tenant is not bound by this maximum.                                                                 |
+| Security policies attached to a tenant  | 16                                                       |                                                                                                               |
+| Network spaces                          | 256 per cluster                                          | Sized 1:1 with the tenant maximum. A tenant can be assigned several network spaces.                           |
+| Floating IP addresses per network space | 8                                                        | Serve NFS for the tenant. See [manage-nfs-for-tenants.md](manage-nfs-for-tenants.md "mention").               |
+| NFS exports                             | 64 per tenant                                            | The root tenant has its own maximum of 1,024.                                                                 |
+| NFS client groups                       | 8 per tenant                                             | The root tenant has its own maximum of 50.                                                                    |
+| NFS client-group rules                  | 64 per tenant, across all the tenant's client groups     | The root tenant has its own maximum of 512.                                                                   |
+| KMS configurations                      | 1 per tenant                                             | Each tenant sets its own KMS configuration.                                                                   |
+| User directory (LDAP) configurations    | 1 per tenant                                             | Each tenant sets its own user directory.                                                                      |
+| S3 configurations                       | 1 per tenant                                             | Includes the tenant's default filesystem, anonymous UID and GID, admin credentials, and OIDC settings.        |
 
 The root tenant has no capacity quota. It implicitly owns the capacity that is not allocated to any tenant.
 
@@ -34,21 +34,21 @@ The root tenant has no capacity quota. It implicitly owns the capacity that is n
 
 The resources in this table are drawn from a single cluster-wide pool that all tenants share. There is no per-tenant reservation, so plan each pool across all tenants together.
 
-| Resource                                    | Cluster-wide maximum                                     |
-| ------------------------------------------- | -------------------------------------------------------- |
-| Filesystems                                 | 1,024                                                    |
-| Directory quotas                            | 51,200, nested up to four levels deep                    |
-| Filesystem groups                           | 8                                                        |
-| Snapshots (user-visible)                    | 24,576                                                   |
-| Snapshot policies                           | 1,025, with up to 10 per filesystem                      |
-| Users                                       | 150,000                                                  |
-| SMB shares                                  | 1,024                                                    |
-| S3 buckets                                  | 50,000 (a lower cluster-wide maximum can be configured)  |
-| Object store configurations                 | 8                                                        |
-| Object store buckets                        | 2,048                                                    |
+| Resource                                     | Cluster-wide maximum                                    |
+| -------------------------------------------- | ------------------------------------------------------- |
+| Filesystems                                  | 1,024                                                   |
+| Directory quotas                             | 51,200, nested up to four levels deep                   |
+| Filesystem groups                            | 8                                                       |
+| Snapshots (user-visible)                     | 24,576                                                  |
+| Snapshot policies                            | 1,025, with up to 10 per filesystem                     |
+| Users                                        | 150,000                                                 |
+| SMB shares                                   | 1,024                                                   |
+| S3 buckets                                   | 50,000 (a lower cluster-wide maximum can be configured) |
+| Object store configurations                  | 8                                                       |
+| Object store buckets                         | 2,048                                                   |
 | Floating IP addresses (NFS interface groups) | 200                                                     |
-| Subnets                                     | 10                                                       |
-| Servers in a cluster                        | 56,320                                                   |
+| Subnets                                      | 10                                                      |
+| Servers in a cluster                         | 56,320                                                  |
 
 Filesystem groups, snapshot policies, object stores, and SMB shares are managed by cluster administrators. For the operations available to tenant administrators, see [multi-tenancy-tenant-level-administration.md](multi-tenancy-tenant-level-administration.md "mention").
 
@@ -80,4 +80,4 @@ During a rolling upgrade, the cluster enforces each maximum at the lowest value 
 
 [manage-nfs-for-tenants.md](manage-nfs-for-tenants.md "mention")
 
-[s3-limitations.md](../../additional-protocols/s3/s3-limitations.md "mention")
+[s3-limitations](../../additional-protocols/s3/s3-limitations/ "mention")

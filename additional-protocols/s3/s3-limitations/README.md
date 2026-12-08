@@ -38,7 +38,7 @@ The following standard S3 APIs are supported for bucket and object management:
   * [HeadBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html)
   * [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
   * [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
-  * [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
+  * [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) (For listing behavior on large prefixes when the filesystem or quota is full, see [list-objects-when-the-filesystem-or-quota-is-full.md](list-objects-when-the-filesystem-or-quota-is-full.md "mention").)
   * [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
   * [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 * **Bucket Lifecycle APIs:**
@@ -87,26 +87,26 @@ The following standard S3 APIs are supported for bucket and object management:
 
 ## Maximums
 
-| Item                                                                             | Limits                                      |
-| -------------------------------------------------------------------------------- | ------------------------------------------- |
-| Maximum number of buckets                                                        | 10000                                       |
-| Maximum object size (single PUT)                                                 | 5 TiB                                       |
-| Maximum object size (multipart upload)                                           | 50 TB                                       |
-| Maximum number of parts per upload                                               | 10000                                       |
-| Part numbers                                                                     | 1 to 10000 (inclusive)                      |
+| Item                                                                             | Limits                                               |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Maximum number of buckets                                                        | 10000                                                |
+| Maximum object size (single PUT)                                                 | 5 TiB                                                |
+| Maximum object size (multipart upload)                                           | 50 TB                                                |
+| Maximum number of parts per upload                                               | 10000                                                |
+| Part numbers                                                                     | 1 to 10000 (inclusive)                               |
 | Part size                                                                        | 5 MiB to 5 GiB. The last part can be less than 5 MiB |
-| Maximum number of parts returned for a list parts request                        | 1000                                        |
-| Maximum number of multipart uploads returned in a list multipart uploads request | 1000                                        |
-| User-defined metadata per object                                                 | 2 KB                                        |
-| Maximum number of tags per object                                                | 10                                          |
-| Maximum length of an object tag key                                              | 128 characters                              |
-| Maximum length of an object tag value                                            | 256 characters                              |
-| Maximum connections per server                                                   | 2048                                        |
-| Maximum length of an S3 IAM user policy                                          | 2048                                        |
-| Maximum number of S3 IAM user policies                                           | 1024                                        |
-| Maximum number of S3 regular users                                               | 1024                                        |
-| Maximum number of S3 service accounts                                            | 5000                                        |
-| Maximum number of S3 STS credentials                                             | 5000                                        |
+| Maximum number of parts returned for a list parts request                        | 1000                                                 |
+| Maximum number of multipart uploads returned in a list multipart uploads request | 1000                                                 |
+| User-defined metadata per object                                                 | 2 KB                                                 |
+| Maximum number of tags per object                                                | 10                                                   |
+| Maximum length of an object tag key                                              | 128 characters                                       |
+| Maximum length of an object tag value                                            | 256 characters                                       |
+| Maximum connections per server                                                   | 2048                                                 |
+| Maximum length of an S3 IAM user policy                                          | 2048                                                 |
+| Maximum number of S3 IAM user policies                                           | 1024                                                 |
+| Maximum number of S3 regular users                                               | 1024                                                 |
+| Maximum number of S3 service accounts                                            | 5000                                                 |
+| Maximum number of S3 STS credentials                                             | 5000                                                 |
 
 ## Bucket naming limitations
 
@@ -213,3 +213,4 @@ In multipart uploads, the system generates an MD5 ETag for each part and ensures
 ## Lifecycle configuration
 
 WEKA supports the [Amazon S3 Lifecycle Configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) elements and definitions, with the limitation of only supporting the lifecycle `Expiration` action.
+

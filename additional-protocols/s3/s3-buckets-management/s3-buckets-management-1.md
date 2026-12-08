@@ -16,17 +16,17 @@ weka s3 bucket add <name> [--existing-path <string>] [--force] [--fs-id <fs-id>]
 
 **Parameters**
 
-| Parameter                   | Description                                                                                         |
-| --- | --- |
-| `name`\* | Name of the bucket to create. [Bucket Naming Limitations](../s3-limitations.md#bucket-naming-limitations) section |
+| Parameter                   | Description                                                                                                                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                    | Name of the bucket to create. [Bucket Naming Limitations](../s3-limitations/#bucket-naming-limitations) section                                                                                       |
 | `--existing-path` \<string> | Existing directory to expose as the bucket, relative to the filesystem root. To create the bucket on the filesystem root, set `.`. If omitted, the system creates a directory named after the bucket. |
-| `-f`, `--force` | Force when existing path has quota. |
-| `--fs-id` \<fs-id> | Filesystem ID for the bucket. |
-| `--fs-name` \<string> | Filesystem name for the bucket. |
-| `--hard-quota` \<capacity> | Hard limit for the directory. |
-| `--object-locking-on` | Enable S3 Object Lock on the bucket (creation-time only; requires cluster-wide versioning support). |
-| `--policy` \<bucket-policy> | Existing S3 IAM policy to assign to the bucket. Possible values: `none`, `download`, `upload`, `public`. Default: `none` |
-| `--policy-json` \<string> | Path to policy file. File must contain JSON definition of policy. |
+| `-f`, `--force`             | Force when existing path has quota.                                                                                                                                                                   |
+| `--fs-id` \<fs-id>          | Filesystem ID for the bucket.                                                                                                                                                                         |
+| `--fs-name` \<string>       | Filesystem name for the bucket.                                                                                                                                                                       |
+| `--hard-quota` \<capacity>  | Hard limit for the directory.                                                                                                                                                                         |
+| `--object-locking-on`       | Enable S3 Object Lock on the bucket (creation-time only; requires cluster-wide versioning support).                                                                                                   |
+| `--policy` \<bucket-policy> | Existing S3 IAM policy to assign to the bucket. Possible values: `none`, `download`, `upload`, `public`. Default: `none`                                                                              |
+| `--policy-json` \<string>   | Path to policy file. File must contain JSON definition of policy.                                                                                                                                     |
 
 {% hint style="info" %}
 S3 does not support creating buckets on filesystems with names containing the characters ' ', '`(`', '`)`', or '`&`'. Verify that the filesystem name excludes these characters. Rename the filesystem if needed before creating the S3 bucket.
@@ -59,8 +59,8 @@ weka s3 bucket quota set <name> <hard-quota>
 **Parameters**
 
 | Parameter      | Description                          |
-| --- | --- |
-| `name`\* | Name of the S3 bucket. |
+| -------------- | ------------------------------------ |
+| `name`\*       | Name of the S3 bucket.               |
 | `hard-quota`\* | Hard limit for directory disk usage. |
 
 ## Reset a bucket quota
@@ -76,8 +76,8 @@ weka s3 bucket quota reset <name>
 **Parameters**
 
 | Parameter | Description            |
-| --- | --- |
-| `name`\* | Name of the S3 bucket. |
+| --------- | ---------------------- |
+| `name`\*  | Name of the S3 bucket. |
 
 {% hint style="info" %}
 If the bucket point to a directory shared with other protocols, changing the quota affects all protocols (changes the associated directory quota).
@@ -96,10 +96,10 @@ weka s3 bucket remove <name> [--force] [--unlink]
 **Parameters**
 
 | Parameter       | Description                                                     |
-| --- | --- |
-| `name`\* | Name of the bucket to remove. |
+| --------------- | --------------------------------------------------------------- |
+| `name`\*        | Name of the bucket to remove.                                   |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--unlink` | Leave the data directory in place after removal. |
+| `--unlink`      | Leave the data directory in place after removal.                |
 
 ## Manage bucket policies
 
@@ -117,9 +117,9 @@ weka s3 bucket policy set <bucket-name> <bucket-policy>
 
 **Parameters**
 
-| Parameter         | Description                            |
-| --- | --- |
-| `bucket-name`\* | Name of the bucket. |
+| Parameter         | Description                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| `bucket-name`\*   | Name of the bucket.                                                                            |
 | `bucket-policy`\* | S3 IAM policy to assign to the bucket. Possible values: `none`, `download`, `upload`, `public` |
 
 ### Set a custom bucket policy
@@ -134,10 +134,10 @@ weka s3 bucket policy set-custom <bucket-name> <policy-file>
 
 **Parameters**
 
-| Parameter       | Description                                 |
-| --- | --- |
-| `bucket-name`\* | Name of the bucket. |
-| `policy-file`\* | Path to file containing custom JSON policy. [Supported Policy Actions](../s3-limitations.md#supported-s3-policy-actions) |
+| Parameter       | Description                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `bucket-name`\* | Name of the bucket.                                                                                                    |
+| `policy-file`\* | Path to file containing custom JSON policy. [Supported Policy Actions](../s3-limitations/#supported-s3-policy-actions) |
 
 ### View a bucket policy
 
@@ -158,7 +158,7 @@ weka s3 bucket policy get-json <bucket-name>
 **Parameters**
 
 | Parameter       | Description         |
-| --- | --- |
+| --------------- | ------------------- |
 | `bucket-name`\* | Name of the bucket. |
 
 ### Unset a bucket policy
@@ -174,5 +174,5 @@ weka s3 bucket policy reset <bucket-name>
 **Parameters**
 
 | Parameter       | Description         |
-| --- | --- |
+| --------------- | ------------------- |
 | `bucket-name`\* | Name of the bucket. |

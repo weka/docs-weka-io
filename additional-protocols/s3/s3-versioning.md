@@ -44,12 +44,12 @@ Identify how object operations behave when you access a versioned bucket through
 
 #### Behavior summary
 
-| Operation | Delete marker created | Standard S3 GET | Versions by version ID | File-protocol access |
-| --- | --- | --- | --- | --- |
-| Delete via S3 | Yes | 404 | Retained | Not accessible |
-| Delete via file protocol | No | 404 | Retained | Not accessible |
-| Rename or move via file protocol | No | 404 at original path | Retained | Accessible at new path |
-| Copy via file protocol | No | Source unchanged | Retained | Source and copy accessible |
+| Operation                        | Delete marker created | Standard S3 GET      | Versions by version ID | File-protocol access       |
+| -------------------------------- | --------------------- | -------------------- | ---------------------- | -------------------------- |
+| Delete via S3                    | Yes                   | 404                  | Retained               | Not accessible             |
+| Delete via file protocol         | No                    | 404                  | Retained               | Not accessible             |
+| Rename or move via file protocol | No                    | 404 at original path | Retained               | Accessible at new path     |
+| Copy via file protocol           | No                    | Source unchanged     | Retained               | Source and copy accessible |
 
 To keep version state consistent, manage versioned buckets through the S3 protocol.
 
@@ -60,7 +60,7 @@ Check, enable, or suspend versioning for an S3 bucket.
 **Before you begin**
 
 * Ensure the WEKA CLI is configured and you can manage the target bucket.
-* Enable versioning for the cluster. Versioning is off by default, and the bucket commands fail with `MethodNotAllowed: The feature is disabled in the global configuration` until you enable it.
+*   Enable versioning for the cluster. Versioning is off by default, and the bucket commands fail with `MethodNotAllowed: The feature is disabled in the global configuration` until you enable it.
 
     ```bash
     weka s3 cluster update --allow-versioning
@@ -88,7 +88,7 @@ You cannot disable cluster versioning after you enable it. To stop retaining new
     weka s3 bucket versioning suspend <bucket-name>
     ```
 
-For versioning API support, see [S3 supported APIs and limitations](s3-limitations.md#supported-s3-apis).
+For versioning API support, see [S3 supported APIs and limitations](s3-limitations/#supported-s3-apis).
 
 ## Suspending versioning
 

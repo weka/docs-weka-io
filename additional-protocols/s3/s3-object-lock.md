@@ -62,15 +62,15 @@ Confirm the following before you configure S3 Object Lock:
 
 Grant the following S3 permissions to control access to Object Lock, legal hold, and retention operations.
 
-| Permission | Description |
-| --- | --- |
-| `s3:GetBucketObjectLockConfiguration` | Get the Object Lock configuration of a bucket. |
-| `s3:PutBucketObjectLockConfiguration` | Set the Object Lock configuration of a bucket. |
-| `s3:GetObjectLegalHold` | Get the legal hold status of an object with a GET or HEAD request. |
-| `s3:PutObjectLegalHold` | Turn the legal hold of an object on or off. |
-| `s3:BypassGovernanceRetention` | Bypass the retention period of an object in Governance mode. |
-| `s3:GetObjectRetention` | Get the retention period of an object. |
-| `s3:PutObjectRetention` | Set the retention mode and retention date of an object. |
+| Permission                            | Description                                                        |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| `s3:GetBucketObjectLockConfiguration` | Get the Object Lock configuration of a bucket.                     |
+| `s3:PutBucketObjectLockConfiguration` | Set the Object Lock configuration of a bucket.                     |
+| `s3:GetObjectLegalHold`               | Get the legal hold status of an object with a GET or HEAD request. |
+| `s3:PutObjectLegalHold`               | Turn the legal hold of an object on or off.                        |
+| `s3:BypassGovernanceRetention`        | Bypass the retention period of an object in Governance mode.       |
+| `s3:GetObjectRetention`               | Get the retention period of an object.                             |
+| `s3:PutObjectRetention`               | Set the retention mode and retention date of an object.            |
 
 ### Enable Object Lock on a bucket
 
@@ -121,4 +121,4 @@ Apply a legal hold to an individual object version by way of the S3 API. A legal
 
 **Related topic**
 
-Object Lock APIs in [Supported S3 APIs](s3-limitations.md#supported-s3-apis)
+Object Lock APIs in [Supported S3 APIs](s3-limitations/#supported-s3-apis)

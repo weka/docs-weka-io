@@ -153,4 +153,4 @@ Service accounts are permanent child identities of a single S3 user.
 
 [User roles and permissions](../../../operation-guide/user-management/)
 
-[Supported S3 APIs](../s3-limitations.md)
+[Supported S3 APIs](../s3-limitations/)
