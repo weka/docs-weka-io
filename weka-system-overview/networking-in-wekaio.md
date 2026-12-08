@@ -211,16 +211,16 @@ Example:
 ```bash
 # weka cluster processes
 PROCESS ID  CONTAINER ID  SLOT IN HOST  HOSTNAME  CONTAINER  IPS         STATUS  RELEASE  ROLES       NETWORK            CPU  MEMORY   UPTIME
-0           0                        0  weka146   drives0    10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
-1           0                        1  weka146   drives0    10.0.1.146  UP      6.0.1    DRIVES      DPDK / GDS          8  1.57 GB   16d 23:29:00h
-2           0                        2  weka146   drives0    10.0.3.146  UP      6.0.1    DRIVES      DPDK / GDS          9  1.57 GB   16d 23:29:00h
+0           0                        0  weka146   drives0    10.0.1.146  UP      5.1.50   MANAGEMENT  UDP                N/A           16d 20:07:42h
+1           0                        1  weka146   drives0    10.0.1.146  UP      5.1.50   DRIVES      DPDK / GDS          8  1.57 GB   16d 23:29:00h
+2           0                        2  weka146   drives0    10.0.3.146  UP      5.1.50   DRIVES      DPDK / GDS          9  1.57 GB   16d 23:29:00h
 ...
-20          1                        0  weka146   compute0   10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
-21          1                        1  weka146   compute0   10.0.1.146  UP      6.0.1    COMPUTE     DPDK / GDS          2  6.45 GB   16d 23:29:00h
-22          1                        2  weka146   compute0   10.0.3.146  UP      6.0.1    COMPUTE     DPDK / GDS         12  6.45 GB   16d 23:29:00h
+20          1                        0  weka146   compute0   10.0.1.146  UP      5.1.50   MANAGEMENT  UDP                N/A           16d 20:07:42h
+21          1                        1  weka146   compute0   10.0.1.146  UP      5.1.50   COMPUTE     DPDK / GDS          2  6.45 GB   16d 23:29:00h
+22          1                        2  weka146   compute0   10.0.3.146  UP      5.1.50   COMPUTE     DPDK / GDS         12  6.45 GB   16d 23:29:00h
 ...
-40          2                        0  weka146   frontend0  10.0.1.146  UP      6.0.1    MANAGEMENT  UDP                N/A           16d 20:07:42h
-41          2                        1  weka146   frontend0  10.0.1.146  UP      6.0.1    FRONTEND    DPDK / RDMA / GDS   1  1.47 GB   16d 23:29:00h
+40          2                        0  weka146   frontend0  10.0.1.146  UP      5.1.50   MANAGEMENT  UDP                N/A           16d 20:07:42h
+41          2                        1  weka146   frontend0  10.0.1.146  UP      5.1.50   FRONTEND    DPDK / RDMA / GDS   1  1.47 GB   16d 23:29:00h
 . . .
 ```
 
