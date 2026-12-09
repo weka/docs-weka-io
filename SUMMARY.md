@@ -318,6 +318,17 @@
   * [Cluster scaling](kubernetes/weka-operator-day-2-operations/cluster-scaling.md)
   * [Cluster maintenance](kubernetes/weka-operator-day-2-operations/cluster-maintenance.md)
 
+***
+
+* [Advanced Kubernetes worker tuning for NeuralMesh](advanced-kubernetes-worker-tuning-for-neuralmesh/README.md)
+  * [Partition CPUs with the static CPU manager](advanced-kubernetes-worker-tuning-for-neuralmesh/partition-cpus-with-the-static-cpu-manager.md)
+  * [Set interrupt affinity to the system set](advanced-kubernetes-worker-tuning-for-neuralmesh/set-interrupt-affinity-to-the-system-set.md)
+  * [Prevent irqbalance from spreading interrupts](advanced-kubernetes-worker-tuning-for-neuralmesh/prevent-irqbalance-from-spreading-interrupts.md)
+  * [Set unbound workqueue affinity to the system set](advanced-kubernetes-worker-tuning-for-neuralmesh/set-unbound-workqueue-affinity-to-the-system-set.md)
+  * [Keep non-Kubernetes daemons in the system set](advanced-kubernetes-worker-tuning-for-neuralmesh/keep-non-kubernetes-daemons-in-the-system-set.md)
+  * [Align NVMe block-I/O completions to the submitter](advanced-kubernetes-worker-tuning-for-neuralmesh/align-nvme-block-i-o-completions-to-the-submitter.md)
+  * [NUMA alignment on Kubernetes](advanced-kubernetes-worker-tuning-for-neuralmesh/numa-alignment-on-kubernetes.md)
+
 ## OpenStack
 
 * [WekaFS plug-in for OpenStack Manila](openstack/wekafs-plug-in-for-openstack-manila/README.md)
