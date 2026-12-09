@@ -334,6 +334,12 @@ An output of `1` confirms WC is active and LLQ is functional.
 
 Manage client upgrades to ensure software alignment with the backend clusters. The client upgrade is an online process that does not require unmounting filesystems. You can trigger the client upgrade remotely from the backends while the clients remain active.
 
+{% hint style="warning" %}
+Do not use the local or remote client upgrade (clients stay mounted) on clients where applications use memory-mapped files (`mmap`) on a WEKA filesystem. On such clients, the upgrade does not complete, and I/O on the mount can stop responding. Recovery requires a client reboot.
+
+For these clients, use the remount-based upgrade. See [#upgrade-clients-that-use-memory-mapped-files](./#upgrade-clients-that-use-memory-mapped-files "mention").
+{% endhint %}
+
 #### Client upgrade types
 
 Learn the available methods for upgrading clients to the target version.
@@ -446,6 +452,47 @@ CONTAINER ID HOSTNAME     CONTAINER IPS            STATUS RELEASE FAILURE DOMAIN
 10:57:46.887661 ==== Finished upgrade of client containers ====
 ```
 {% endcode %}
+
+#### Upgrade clients that use memory-mapped files
+
+Memory-mapped files (`mmap`) let an application map a region of a file into memory. The application writes to that memory, and the operating system saves the changes to the file.
+
+Use this procedure when applications on the client use memory-mapped files on a WEKA filesystem. Clients with idle mounts, and clients that access files only with standard file I/O, are not affected.
+
+**Identify clients that use memory-mapped files**
+
+As the root user, run the following command on the client:
+
+{% code overflow="wrap" %}
+```bash
+awk 'FILENAME~/mountinfo$/{if($0~/ - wekafs /){split($3,d,":");w[sprintf("%02x:%02x",d[1],d[2])]}next} ($4 in w)&&$2~/s$/{split(FILENAME,p,"/");print p[3],$2,$6}' /proc/[0-9]*/mountinfo /proc/[0-9]*/maps 2>/dev/null | sort -u
+```
+{% endcode %}
+
+The command lists the process IDs and files that are memory-mapped from WEKA filesystems, including processes in containers. If the command returns no output, no applications on the client use memory-mapped files on a WEKA filesystem.
+
+**Before you begin**
+
+* Upgrade all backend components to the target version.
+
+**Procedure**
+
+1.  On the client, stop the applications that use memory-mapped files on the WEKA filesystem.
+2.  Unmount all WEKA filesystems mounted on the client.
+
+    ```bash
+    umount <mount-point>
+    ```
+3.  Mount the filesystems again. The client upgrades to the target version as part of the remount.
+
+    ```bash
+    mount -t wekafs <backend-hostname>/<filesystem-name> <mount-point>
+    ```
+4. Verify that the client runs the target version, and then restart the applications.
+
+**If an upgrade is already stuck**
+
+If an upgrade does not complete and I/O on the mount does not respond, reboot the client. This is the only way to recover the client.
 
 ### 7. Complete the cluster upgrade
 
