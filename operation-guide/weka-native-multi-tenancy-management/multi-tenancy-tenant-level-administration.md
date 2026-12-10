@@ -182,12 +182,12 @@ To securely mount a tenant filesystem, users must first authenticate to generate
 
 **Procedure**
 
-1.  **Log in to the system:** Use the CLI to create an authentication token, which the system saves on the client (default: `~/.weka/auth-token.json`).
+1.  **Log in to the system:** Use the CLI to create an authentication token.
 
     ```bash
     weka user login <username> <password> --tenant <tenant> --HOST <backend-host>
     ```
-2. **Mount the filesystem:** Once authenticated, the mount command automatically uses the token from the default location.
+2. **Mount the filesystem:** Once authenticated, the mount command automatically uses the saved token.
 
 * If the client has a single network interface:
 
@@ -235,3 +235,7 @@ Revoking access is a critical security measure when a user leaves the tenant or 
     ```bash
     weka user revoke-tokens <username>
     ```
+
+**Related topics**
+
+[obtain-authentication-tokens.md](../../security/obtain-authentication-tokens.md "mention")
