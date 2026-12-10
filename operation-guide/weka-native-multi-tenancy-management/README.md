@@ -15,7 +15,7 @@ The architecture delivers VPC-like networking flexibility within a single cluste
 
 The platform is designed to serve tenants of any scale, from small 1 TB workloads to very large multi-petabyte deployments, simultaneously on the same hardware footprint. Tenants share CPU, memory, and NVMe drives while receiving predictable, policy-enforced performance through per-tenant QoS caps and capacity quotas.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/mutli-tenancy-arch.png" alt=""><figcaption><p>Native multi-tenancy architecture</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/tenant-network-diagram.png" alt="Native multi-tenancy architecture: tenants with their network spaces on a single cluster"><figcaption><p>Native multi-tenancy architecture</p></figcaption></figure></div>
 
 ## Native multi-tenancy: key concepts
 
@@ -30,7 +30,7 @@ Native multi-tenancy supports the following features:
 * **Multi-tenant S3:** The system provides tenant-scoped S3 buckets with tenant-specific capacity accounting and security controls. S3 access is available through the cluster's default network and tenant-specific VLANs. S3 objects and buckets remain subject to each tenant's security policies and capacity limits.
 * **Quality of Service (QoS):** Cluster Administrators can set performance limits on per tenant basis, such as maximum throughput (MB/s) and IOPS, to prevent "noisy neighbor" behavior and ensure predictable performance for each tenant.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Tenant_supported_entities.png" alt="" width="563"><figcaption><p>Tenant-supported entities</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Tenant_supported_entities.png" alt="Tenant-supported entities" width="563"><figcaption><p>Tenant-supported entities</p></figcaption></figure></div>
 
 ### Network Isolation through network spaces
 
@@ -51,7 +51,7 @@ A network space serves as a cluster-level boundary defined by a Name, IP Range, 
     * Provide redundant network paths for high availability.
   * **Reserved backend IP range:** Network space IPs are reserved exclusively for backend containers. Configure client IPs outside the reserved range. Do not assign any client IP from that range.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/mt_networking.png" alt=""><figcaption><p>Multi-tenancy networking</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/mt_networking.png" alt="Multi-tenancy networking"><figcaption><p>Multi-tenancy networking</p></figcaption></figure></div>
 
 ### Policy enforcement
 
