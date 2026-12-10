@@ -34,8 +34,8 @@ List the cluster buckets, logical compute units used to divide the workload in t
 weka cluster bucket [<bucket-ids>…]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
+| Parameter     | Description                   |
+| ------------- | ----------------------------- |
 | `bucket-ids`… | Only return these bucket IDs. |
 
 **Columns:** `id`, `leader`, `leader_term`, `last_active_term`, `init_state`, `init_status`, `council`, `previous_leader`, `uptime`, `leader_version_sig`, `electable_mode`, `source_version_members`, `non_source_version_members`, `fill_level_percent`, `rebuild_todo`, `rebuild_total`, `fail_reason`, `activity`, `allocated_chunks`, `allocated_raw_capacity`
@@ -389,7 +389,7 @@ weka cluster container remove <container> [--no-unimprint] [--no-wait]
 
 ### weka cluster container requested-action
 
-Set the requested action of the supplied containers to one of: STOP, RESTART, APPLY_RESOURCES to gracefully stop, restart or apply resources to the containers.
+Set the requested action of the supplied containers to one of: STOP, RESTART, APPLY\_RESOURCES to gracefully stop, restart or apply resources to the containers.
 
 ```sh
 weka cluster container requested-action <action> <container-id>…
@@ -657,11 +657,11 @@ Set default mount options.
 weka cluster mount-defaults set [--qos-max-ops <uint>] [--qos-max-throughput <capacity>] [--qos-preferred-throughput <capacity>]
 ```
 
-| Parameter                                | Description                                                                          |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| `--qos-max-ops` \<uint>                  | Limits the number of operations of any kind for the client.                          |
+| Parameter                                | Description                                                                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `--qos-max-ops` \<uint>                  | Limits the number of operations of any kind for the client.                                                             |
 | `--qos-max-throughput` \<capacity>       | Limits the throughput allowed for the client for either receive or transmit traffic. A value with no units is in MiB/s. |
-| `--qos-preferred-throughput` \<capacity> | Throughput that gets preferred state (NORMAL instead of LOW) in QoS. A value with no units is in MiB/s. |
+| `--qos-preferred-throughput` \<capacity> | Throughput that gets preferred state (NORMAL instead of LOW) in QoS. A value with no units is in MiB/s.                 |
 
 ### weka cluster mount-defaults show
 
@@ -695,14 +695,14 @@ Add a new network space and corresponding VLAN and IP pool for backend cluster u
 weka cluster network-space add <name> --range <ip-range> --vlan <uint16> [--gateway <ip>] [--netmask <uint8>] [--wait]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Network space name. |
-| `--range` &lt;ip-range&gt;* | IP addresses in format IP1-IP2. |
-| `--vlan` &lt;uint16&gt;* | VLAN ID (1..4094). |
-| `--gateway` &lt;ip&gt; | Default gateway IP address for the network space. |
-| `--netmask` &lt;uint8&gt; | Subnet mask length in bits. |
-| `--wait` | Block until every backend applies and verifies the new network space, then exit. If any backend fails, the create is rolled back cluster-wide and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter               | Description                                                                                                                                                                                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                | Network space name.                                                                                                                                                                                                                                                        |
+| `--range` \<ip-range>\* | IP addresses in format IP1-IP2.                                                                                                                                                                                                                                            |
+| `--vlan` \<uint16>\*    | VLAN ID (1..4094).                                                                                                                                                                                                                                                         |
+| `--gateway` \<ip>       | Default gateway IP address for the network space.                                                                                                                                                                                                                          |
+| `--netmask` \<uint8>    | Subnet mask length in bits.                                                                                                                                                                                                                                                |
+| `--wait`                | Block until every backend applies and verifies the new network space, then exit. If any backend fails, the create is rolled back cluster-wide and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 **Columns:** `nid`, `name`, `tenant`, `ip_range`, `fip_range`, `vlan`, `gateway`, `netmask_bits`, `rdma_state`
 
@@ -746,7 +746,7 @@ Show the cluster's proxy base subnet.
 weka cluster network-space proxy subnet
 ```
 
-##### weka cluster network-space proxy subnet set
+**weka cluster network-space proxy subnet set**
 
 Set the proxy base subnet. Must be an IPv4 /16 base ending in .0.0. No container may be joined to any network space at the time of the change. Existing network-space definitions are preserved; their proxy IPs are recomputed from the new base when containers next join.
 
@@ -758,7 +758,7 @@ weka cluster network-space proxy subnet set <subnet>
 | ---------- | ----------------------------------------------------- |
 | `subnet`\* | Proxy base subnet (e.g. 198.18.0.0 or 198.18.0.0/16). |
 
-##### weka cluster network-space proxy subnet show
+**weka cluster network-space proxy subnet show**
 
 Show the cluster's proxy base subnet.
 
@@ -774,11 +774,11 @@ Remove a network space from the cluster.
 weka cluster network-space remove <name> [--force] [--wait]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Network space name. |
-| `-f`, `--force` | Force operation even when clients are present. |
-| `--wait` | Block until every backend confirms teardown of the network space, then exit. Removal does not roll back: if a backend fails teardown the operation stays in-flight (the network space remains as a tombstone and the NetworkSpaceApplyStuck alert is raised) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter       | Description                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*        | Network space name.                                                                                                                                                                                                                                                                                                                                                                       |
+| `-f`, `--force` | Force operation even when clients are present.                                                                                                                                                                                                                                                                                                                                            |
+| `--wait`        | Block until every backend confirms teardown of the network space, then exit. Removal does not roll back: if a backend fails teardown the operation stays in-flight (the network space remains as a tombstone and the NetworkSpaceApplyStuck alert is raised) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 ### weka cluster network-space show-usage
 
@@ -806,16 +806,16 @@ Update an existing network space's IP pool and VLAN configuration.
 weka cluster network-space update <netspace> [--force] [--gateway <ip>] [--name <string>] [--netmask <uint8>] [--range <ip-range>] [--vlan <uint16>] [--wait]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `netspace`* | Network space name or ID. |
-| `-f`, `--force` | Force operation even when clients are present. |
-| `--gateway` &lt;ip&gt; | Default gateway IP address for the network space. |
-| `--name` &lt;string&gt; | New name for the network space. |
-| `--netmask` &lt;uint8&gt; | Subnet mask length in bits. |
-| `--range` &lt;ip-range&gt; | IP addresses in format IP1-IP2. |
-| `--vlan` &lt;uint16&gt; | VLAN ID (1..4094). |
-| `--wait` | Block until every backend re-applies and verifies the updated network space, then exit. An update is a teardown-then-rebuild; if a backend fails it stays in-flight (no rollback) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter             | Description                                                                                                                                                                                                                                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `netspace`\*          | Network space name or ID.                                                                                                                                                                                                                                                                                      |
+| `-f`, `--force`       | Force operation even when clients are present.                                                                                                                                                                                                                                                                 |
+| `--gateway` \<ip>     | Default gateway IP address for the network space.                                                                                                                                                                                                                                                              |
+| `--name` \<string>    | New name for the network space.                                                                                                                                                                                                                                                                                |
+| `--netmask` \<uint8>  | Subnet mask length in bits.                                                                                                                                                                                                                                                                                    |
+| `--range` \<ip-range> | IP addresses in format IP1-IP2.                                                                                                                                                                                                                                                                                |
+| `--vlan` \<uint16>    | VLAN ID (1..4094).                                                                                                                                                                                                                                                                                             |
+| `--wait`              | Block until every backend re-applies and verifies the updated network space, then exit. An update is a teardown-then-rebuild; if a backend fails it stays in-flight (no rollback) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 ## weka cluster process
 
@@ -890,14 +890,14 @@ Show details for one cluster server.
 weka cluster server show <server> [--show-all] [--show-containers] [--show-drives] [--show-networks] [--show-processes]
 ```
 
-| Parameter           | Description                                                 |
-| ------------------- | ----------------------------------------------------------- |
-| `server`\* | Server to display: its machine UID, hostname, or IP address, or the ID of one of its containers. |
-| `--show-all` | Include containers, processes, drives, network devices, and hardware components. |
-| `--show-containers` | Show container details.                                     |
-| `--show-drives`     | Show drive details.                                         |
-| `--show-networks`   | Show network device details.                                |
-| `--show-processes`  | Show process details.                                       |
+| Parameter           | Description                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `server`\*          | Server to display: its machine UID, hostname, or IP address, or the ID of one of its containers. |
+| `--show-all`        | Include containers, processes, drives, network devices, and hardware components.                 |
+| `--show-containers` | Show container details.                                                                          |
+| `--show-drives`     | Show drive details.                                                                              |
+| `--show-networks`   | Show network device details.                                                                     |
+| `--show-processes`  | Show process details.                                                                            |
 
 **Columns:** `hostname`, `uid`, `status`, `up_since`, `uptime`, `ip`, `port`, `roles`, `deployment_mode`, `load`, `memory`, `cores`, `drives`, `processes`, `versions`, `operating_system`, `architecture`, `platform`, `processors`, `logical_cpus`, `nfs`, `s3`, `smb`, `ready_for_maintenance`, `requested_action`
 
@@ -921,8 +921,8 @@ Show overall status of the cluster.
 weka cluster status [--detailed-capacity]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
+| Parameter             | Description                                        |
+| --------------------- | -------------------------------------------------- |
 | `--detailed-capacity` | Include capacity details including data reduction. |
 
 **Columns:** `build_options`, `cluster`, `leader_process`, `leadership_processes`, `deployment_mode`, `status`, `rebuild`, `init_error`, `protection`, `hot_spare`, `drive_storage`, `data_reduction_ratio`, `data_reduction_saved`, `cloud`, `license`, `io_status`, `link_layer`, `clients`, `reads`, `writes`, `operations`, `upgrade`, `data_upgrade`, `alerts`, `denied`, `reason`

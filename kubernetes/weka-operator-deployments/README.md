@@ -3,6 +3,10 @@ description: >-
   Deploy WEKA on Kubernetes with the WEKA Operator. Choose the deployment model
   that fits your environment, verify version support, and continue to the right
   workflow.
+metaLinks:
+  alternates:
+    - >-
+      https://app.gitbook.com/s/0yXyIrnroN3zIG3qa4W3/kubernetes/weka-operator-deployments
 ---
 
 # WEKA Operator deployments

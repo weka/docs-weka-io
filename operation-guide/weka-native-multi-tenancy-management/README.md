@@ -15,7 +15,7 @@ The architecture delivers VPC-like networking flexibility within a single cluste
 
 The platform is designed to serve tenants of any scale, from small 1 TB workloads to very large multi-petabyte deployments, simultaneously on the same hardware footprint. Tenants share CPU, memory, and NVMe drives while receiving predictable, policy-enforced performance through per-tenant QoS caps and capacity quotas.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/mutli-tenancy-arch.png" alt=""><figcaption><p>WEKA native multi-tenancy architecture</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/tenant-network-diagram-v2.png" alt=""><figcaption><p>WEKA native multi-tenancy architecture</p></figcaption></figure></div>
 
 ## WEKA native multi-tenancy: key concepts
 

@@ -2,6 +2,10 @@
 description: >-
   Explore WEKA’s multi-tenancy with composable clusters, ensuring full resource
   isolation and optimal performance through Kubernetes-driven deployment.
+metaLinks:
+  alternates:
+    - >-
+      https://app.gitbook.com/s/0yXyIrnroN3zIG3qa4W3/kubernetes/composable-clusters-for-multi-tenancy-in-kubernetes
 ---
 
 # Composable clusters for multi-tenancy in Kubernetes

@@ -495,19 +495,19 @@ Create an S3 cluster.
 weka s3 cluster add <config-fs-name>… [--all-servers] [--allow-versioning] [--anonymous-posix-gid <uint>] [--anonymous-posix-uid <uint>] [--container <container-ids>…] [--default-fs-name <string>] [--domain <strings>…] [--force] [--max-buckets-limit <uint>] [--port <uint16>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `config-fs-name`*… | Filesystem name for S3 configuration storage. |
-| `--all-servers` | Install S3 on all servers. |
-| `--allow-versioning` | Enable S3 versioning (default off, cannot be disabled once enabled). |
-| `--anonymous-posix-gid` &lt;uint&gt; | POSIX GID for anonymous users. |
-| `--anonymous-posix-uid` &lt;uint&gt; | POSIX UID for anonymous users. |
-| `--container` &lt;container-ids&gt;… | Containers that will serve S3 protocol. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--default-fs-name` &lt;string&gt; | Default filesystem name for S3 buckets. |
-| `--domain` &lt;strings&gt;… | Virtual host-style domains. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--max-buckets-limit` &lt;uint&gt; | Maximum buckets that can be created. |
-| `--port` &lt;uint16&gt; | S3 service port. |
+| Parameter                       | Description                                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `config-fs-name`\*…             | Filesystem name for S3 configuration storage.                                                                               |
+| `--all-servers`                 | Install S3 on all servers.                                                                                                  |
+| `--allow-versioning`            | Enable S3 versioning (default off, cannot be disabled once enabled).                                                        |
+| `--anonymous-posix-gid` \<uint> | POSIX GID for anonymous users.                                                                                              |
+| `--anonymous-posix-uid` \<uint> | POSIX UID for anonymous users.                                                                                              |
+| `--container` \<container-ids>… | Containers that will serve S3 protocol. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| `--default-fs-name` \<string>   | Default filesystem name for S3 buckets.                                                                                     |
+| `--domain` \<strings>…          | Virtual host-style domains. Multiple values may be supplied separated by commas, or the option may be repeated.             |
+| `-f`, `--force`                 | Force action. Perform this action without further confirmation.                                                             |
+| `--max-buckets-limit` \<uint>   | Maximum buckets that can be created.                                                                                        |
+| `--port` \<uint16>              | S3 service port.                                                                                                            |
 
 ### weka s3 cluster audit-webhook
 
@@ -684,7 +684,7 @@ Manage notification target certificates.
 weka s3 cluster notification-target cert
 ```
 
-##### weka s3 cluster notification-target cert add
+**weka s3 cluster notification-target cert add**
 
 Add a new certificate for a bucket notification target.
 
@@ -694,14 +694,14 @@ This command is deprecated. Use 'weka s3 cert add --type client' instead.
 weka s3 cluster notification-target cert add <cert-name> --client-tls-cert <string> --client-tls-key <string> --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `cert-name`* | Certificate name. |
-| `--client-tls-cert` &lt;string&gt;* | File containing the client certificate. |
-| `--client-tls-key` &lt;string&gt;* | File containing the client private key. |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `cert-name`\*                    | Certificate name.                             |
+| `--client-tls-cert` \<string>\*  | File containing the client certificate.       |
+| `--client-tls-key` \<string>\*   | File containing the client private key.       |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
-##### weka s3 cluster notification-target cert list
+**weka s3 cluster notification-target cert list**
 
 List all certificates for a bucket notification target.
 
@@ -711,13 +711,13 @@ This command is deprecated. Use 'weka s3 cert list' instead.
 weka s3 cluster notification-target cert list --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
 **Columns:** `name`
 
-##### weka s3 cluster notification-target cert remove
+**weka s3 cluster notification-target cert remove**
 
 Remove an existing certificate for a bucket notification target.
 
@@ -727,10 +727,10 @@ This command is deprecated. Use 'weka s3 cert remove' instead.
 weka s3 cluster notification-target cert remove <cert-name> --target-type <target-type>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `cert-name`* | Certificate name to remove. |
-| `--target-type` &lt;target-type&gt;* | Notification target type. Valid value: kafka. |
+| Parameter                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `cert-name`\*                    | Certificate name to remove.                   |
+| `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
 #### weka s3 cluster notification-target list
 
@@ -1222,4 +1222,3 @@ weka s3 user keys-generate [--user <string>]
 | `--user` \<string> | Target S3 username for credential generation/rotation. Requires Tenant Admin or Cluster Admin role. |
 
 **Columns:** `access_key`, `secret_key`
-

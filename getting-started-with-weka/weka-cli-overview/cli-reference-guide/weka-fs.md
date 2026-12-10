@@ -10,11 +10,11 @@ List filesystems defined in this cluster.
 weka fs [--force-fresh] [--local] [--name <string>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--force-fresh` | Refresh capacities to make sure information is most current. |
-| `--local` | Serve the listing from the container this command connects to, without redirecting to the cluster leader. Capacity information may be stale. |
-| `--name` &lt;string&gt; | Show only the named filesystem. |
+| Parameter          | Description                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--force-fresh`    | Refresh capacities to make sure information is most current.                                                                                 |
+| `--local`          | Serve the listing from the container this command connects to, without redirecting to the cluster leader. Capacity information may be stale. |
+| `--name` \<string> | Show only the named filesystem.                                                                                                              |
 
 **Columns:** `uid`, `id`, `name`, `group`, `groupId`, `usedSSD`, `usedSSDD`, `usedSSDM`, `freeSSD`, `availableSSDM`, `availableSSD`, `usedTotal`, `usedTotalD`, `freeTotal`, `availableTotal`, `maxFiles`, `status`, `encrypted`, `stores`, `authRequired`, `thinProvisioned`, `thinProvisioningMinSSDBudget`, `thinProvisioningMaxSSDBudget`, `usedSSDWD`, `usedSSDRD`, `reductionRatio`, `pendingReduction`, `dataReduction`, `reducedProcessedSize`, `reducedSize`, `kmsKey`, `kmsNamespace`, `kmsRole`, `processedReductionRatio`, `audit`, `auditOpenClose`, `auditOperations`, `indexEnabled`, `permissions`, `ownerGuid`, `maxThroughput`, `maxIops`
 
@@ -26,27 +26,27 @@ Add a new filesystem with the specified parameters.
 weka fs add <name> <total-capacity> [--allow-no-kms] [--audit-enabled] [--auth-required] [--data-reduction] [--encrypted] [--fs-group <filesystem-group>] [--index-enabled] [--kms-key-identifier <string>] [--kms-namespace <string>] [--kms-role-id <string>] [--kms-secret-id <string>] [--max-iops <uint>] [--max-throughput <capacity>] [--obs-name <string>] [--ssd-capacity <capacity>] [--thin-provision-max-ssd <capacity>] [--thin-provision-min-ssd <capacity>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Name of filesystem for this operation. |
-| `total-capacity`* | Total filesystem capacity. |
-| `--allow-no-kms` | Allow creation of an encrypted filesystem without a KMS configured. This is insecure. |
-| `--audit-enabled` | Enable filesystem auditing. |
-| `--auth-required` | Require the mounting user to be authenticated. Effective only in the root tenant; non-root users must always authenticate. |
-| `--data-reduction` | Enable data reduction. |
-| `--encrypted` | Create an encrypted filesystem. |
-| `--fs-group` &lt;filesystem-group&gt; | Filesystem group to create the filesystem in. |
-| `--index-enabled` | Enable catalog indexing for the filesystem. |
-| `--kms-key-identifier` &lt;string&gt; | Customize KMS key identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-namespace` &lt;string&gt; | Customize KMS namespace for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-role-id` &lt;string&gt; | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-secret-id` &lt;string&gt; | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--max-iops` &lt;uint&gt; | Maximum filesystem IOPS. |
-| `--max-throughput` &lt;capacity&gt; | Maximum filesystem throughput per second. Requires capacity units, for example 1GiB or 500MB. |
-| `--obs-name` &lt;string&gt; | Object store bucket name. Mandatory for tiered filesystems. |
-| `--ssd-capacity` &lt;capacity&gt; | SSD capacity for the filesystem. |
-| `--thin-provision-max-ssd` &lt;capacity&gt; | Maximum SSD budget for thin provisioning. |
-| `--thin-provision-min-ssd` &lt;capacity&gt; | Minimum SSD budget for thin provisioning. |
+| Parameter                              | Description                                                                                                                |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                               | Name of filesystem for this operation.                                                                                     |
+| `total-capacity`\*                     | Total filesystem capacity.                                                                                                 |
+| `--allow-no-kms`                       | Allow creation of an encrypted filesystem without a KMS configured. This is insecure.                                      |
+| `--audit-enabled`                      | Enable filesystem auditing.                                                                                                |
+| `--auth-required`                      | Require the mounting user to be authenticated. Effective only in the root tenant; non-root users must always authenticate. |
+| `--data-reduction`                     | Enable data reduction.                                                                                                     |
+| `--encrypted`                          | Create an encrypted filesystem.                                                                                            |
+| `--fs-group` \<filesystem-group>       | Filesystem group to create the filesystem in.                                                                              |
+| `--index-enabled`                      | Enable catalog indexing for the filesystem.                                                                                |
+| `--kms-key-identifier` \<string>       | Customize KMS key identifier for this filesystem. Currently only for HashiCorp Vault.                                      |
+| `--kms-namespace` \<string>            | Customize KMS namespace for this filesystem. Currently only for HashiCorp Vault.                                           |
+| `--kms-role-id` \<string>              | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault.                                     |
+| `--kms-secret-id` \<string>            | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault.                                   |
+| `--max-iops` \<uint>                   | Maximum filesystem IOPS.                                                                                                   |
+| `--max-throughput` \<capacity>         | Maximum filesystem throughput per second. Requires capacity units, for example 1GiB or 500MB.                              |
+| `--obs-name` \<string>                 | Object store bucket name. Mandatory for tiered filesystems.                                                                |
+| `--ssd-capacity` \<capacity>           | SSD capacity for the filesystem.                                                                                           |
+| `--thin-provision-max-ssd` \<capacity> | Maximum SSD budget for thin provisioning.                                                                                  |
+| `--thin-provision-min-ssd` \<capacity> | Minimum SSD budget for thin provisioning.                                                                                  |
 
 ## weka fs download
 
@@ -467,18 +467,18 @@ Create a new replication pair between a local filesystem and a filesystem on a l
 weka fs replication add --interval <duration> --source-filesystem <filesystem> --target-filesystem <filesystem> [--access-strategy <access-strategy>] [--apply-strategy <apply-strategy>] [--copy-path <path>…] [--now] [--snapshots-to-keep <count>] [--target-cluster <string>] [--target-total-capacity <capacity>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--interval` &lt;duration&gt;* | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days. |
-| `--source-filesystem` &lt;filesystem&gt;* | Name of the local source filesystem. |
-| `--target-filesystem` &lt;filesystem&gt;* | Name of the filesystem on the remote cluster. |
-| `--access-strategy` &lt;access-strategy&gt; | When users see the target filesystem: INSTANT_ACCESS (default) exposes the snapshot immediately and fetches data lazily; COPY_FIRST blocks the apply until --copy-path data is local. Valid values: instant_access, copy_first. |
-| `--apply-strategy` &lt;apply-strategy&gt; | When the snapshot becomes visible on the target. AUTOMATIC (the default, and the only value supported in this release) applies it as soon as the prerequisite phase finishes. Valid value: automatic. |
-| `--copy-path` &lt;path&gt;… | Eager-copy path. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' for no eager copy. Default: no eager copy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--now` | Trigger the first replication cycle immediately instead of waiting one full interval. |
-| `--snapshots-to-keep` &lt;count&gt; | Number of snapshots to retain. Default: 3. Range: 2 to 25. |
-| `--target-cluster` &lt;string&gt; | Name of the configured cluster peer. |
-| `--target-total-capacity` &lt;capacity&gt; | Total capacity for the target filesystem (default: same as the source filesystem). A smaller target is allowed for partial or no eager copy (--copy-path); full copy requires at least the source size. |
+| Parameter                              | Description                                                                                                                                                                                                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--interval` \<duration>\*             | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days.                                                                                                                                                                    |
+| `--source-filesystem` \<filesystem>\*  | Name of the local source filesystem.                                                                                                                                                                                                |
+| `--target-filesystem` \<filesystem>\*  | Name of the filesystem on the remote cluster.                                                                                                                                                                                       |
+| `--access-strategy` \<access-strategy> | When users see the target filesystem: INSTANT\_ACCESS (default) exposes the snapshot immediately and fetches data lazily; COPY\_FIRST blocks the apply until --copy-path data is local. Valid values: instant\_access, copy\_first. |
+| `--apply-strategy` \<apply-strategy>   | When the snapshot becomes visible on the target. AUTOMATIC (the default, and the only value supported in this release) applies it as soon as the prerequisite phase finishes. Valid value: automatic.                               |
+| `--copy-path` \<path>…                 | Eager-copy path. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' for no eager copy. Default: no eager copy. Multiple values may be supplied separated by commas, or the option may be repeated.                      |
+| `--now`                                | Trigger the first replication cycle immediately instead of waiting one full interval.                                                                                                                                               |
+| `--snapshots-to-keep` \<count>         | Number of snapshots to retain. Default: 3. Range: 2 to 25.                                                                                                                                                                          |
+| `--target-cluster` \<string>           | Name of the configured cluster peer.                                                                                                                                                                                                |
+| `--target-total-capacity` \<capacity>  | Total capacity for the target filesystem (default: same as the source filesystem). A smaller target is allowed for partial or no eager copy (--copy-path); full copy requires at least the source size.                             |
 
 ### weka fs replication fetch
 
@@ -514,9 +514,9 @@ Remove an existing replication pair.
 weka fs replication remove <id> [--force]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `id`* | Replication pair ID. |
+| Parameter       | Description                                                     |
+| --------------- | --------------------------------------------------------------- |
+| `id`\*          | Replication pair ID.                                            |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 ### weka fs replication resume
@@ -539,16 +539,16 @@ Update an existing replication pair's configuration.
 weka fs replication update <id> [--access-strategy <access-strategy>] [--add-copy-path <path>…] [--apply-strategy <apply-strategy>] [--copy-path <path>…] [--interval <duration>] [--remove-copy-path <path>…] [--snapshots-to-keep <count>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `id`* | Replication pair ID. |
-| `--access-strategy` &lt;access-strategy&gt; | When users see the target filesystem: INSTANT_ACCESS or COPY_FIRST. Valid values: instant_access, copy_first. |
-| `--add-copy-path` &lt;path&gt;… | Add a path to a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--apply-strategy` &lt;apply-strategy&gt; | When the snapshot becomes visible on the target. AUTOMATIC is the only value supported in this release. Valid value: automatic. |
-| `--copy-path` &lt;path&gt;… | Replace the entire copy set. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' to clear. Mutually exclusive with --add-copy-path/--remove-copy-path. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--interval` &lt;duration&gt; | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days. |
-| `--remove-copy-path` &lt;path&gt;… | Remove a path from a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--snapshots-to-keep` &lt;count&gt; | Number of snapshots to retain. Default: 3. Range: 2 to 25. |
+| Parameter                              | Description                                                                                                                                                                                                                                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`\*                                 | Replication pair ID.                                                                                                                                                                                                                                  |
+| `--access-strategy` \<access-strategy> | When users see the target filesystem: INSTANT\_ACCESS or COPY\_FIRST. Valid values: instant\_access, copy\_first.                                                                                                                                     |
+| `--add-copy-path` \<path>…             | Add a path to a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated.                                                                                                                    |
+| `--apply-strategy` \<apply-strategy>   | When the snapshot becomes visible on the target. AUTOMATIC is the only value supported in this release. Valid value: automatic.                                                                                                                       |
+| `--copy-path` \<path>…                 | Replace the entire copy set. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' to clear. Mutually exclusive with --add-copy-path/--remove-copy-path. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| `--interval` \<duration>               | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days.                                                                                                                                                                                      |
+| `--remove-copy-path` \<path>…          | Remove a path from a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated.                                                                                                               |
+| `--snapshots-to-keep` \<count>         | Number of snapshots to retain. Default: 3. Range: 2 to 25.                                                                                                                                                                                            |
 
 ## weka fs reserve
 
@@ -916,32 +916,32 @@ Edit an existing object store.
 weka fs tier obs update <name> [--access-key-id <string>] [--auth-method <s3-auth-method>] [--bandwidth <uint>] [--download-bandwidth <uint>] [--enable-upload-tags] [--hostname <string>] [--max-concurrent-downloads <uint8>] [--max-concurrent-removals <uint8>] [--max-concurrent-uploads <uint8>] [--max-data-blob-size <capacity>] [--max-extents-in-data-blob <uint>] [--new-name <string>] [--obs-type <obs-type>] [--port <uint16>] [--protocol <obs-http-protocol>] [--region <string>] [--remove-bandwidth <uint>] [--secret-key <string>] [--sts-operation-type <sts-operation>] [--sts-role-arn <string>] [--sts-role-session-name <string>] [--sts-session-duration <duration>] [--upload-bandwidth <uint>] [--upload-memory-limit <capacity>]
 ```
 
-| Parameter                               | Description                                                                                                 |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `name`\*                                | Name of the object store.                                                                                   |
-| `--access-key-id` \<string>             | Access key used for AWS Signature authentications.                                                          |
-| `--auth-method` \<s3-auth-method>       | Authentication method. Valid values: none, awssignature2, awssignature4.                                    |
-| `--bandwidth` \<uint>                   | Bandwidth limitation. Value is per core (Mbps).                                                             |
-| `--download-bandwidth` \<uint>          | Download bandwidth limitation. Value is per core (Mbps).                                                    |
-| `--enable-upload-tags`                  | Enable tagging of uploaded objects.                                                                         |
-| `--hostname` \<string>                  | Hostname or IP address of object store.                                                                     |
-| `--max-concurrent-downloads` \<uint8>   | Limits how many downloads we concurrently perform on this object store in a single IO node.                 |
-| `--max-concurrent-removals` \<uint8>    | Limits the number of removals we concurrently perform on this object store in a single IO node.             |
-| `--max-concurrent-uploads` \<uint8>     | Limits the number of uploads we concurrently perform on this object store in a single IO node.              |
-| `--max-data-blob-size` \<capacity>      | Maximum size of a data object to upload to an object store data blob. Requires capacity units, for example 8KiB or 16MiB. |
-| `--max-extents-in-data-blob` \<uint>    | Limits the number of extents to upload to an object store data blob.                                        |
-| `--new-name` \<string>                  | New name for the object store.                                                                              |
-| `--obs-type` \<obs-type>                | Object store type. Valid values: other, aws, hcp, azure.                                                    |
-| `--port` \<uint16>                      | TCP port to use when connecting to object store (single Accessor or Load Balancer).                         |
-| `--protocol` \<obs-http-protocol>       | Transport protocol. Valid values: http, https, https\_unverified.                                           |
-| `--region` \<string>                    | Name of the region we are assigned to work with (usually empty).                                            |
-| `--remove-bandwidth` \<uint>            | Removal bandwidth limitation. Value is per core (Mbps).                                                     |
-| `--secret-key` \<string>                | Secret key used for AWS Signature authentications.                                                          |
-| `--sts-operation-type` \<sts-operation> | AWS STS operation type. Default is none. Valid values: none, assume\_role.                                  |
-| `--sts-role-arn` \<string>              | The Amazon Resource Name (ARN) of the role to assume. Mandatory when setting sts-operation to ASSUME\_ROLE. |
-| `--sts-role-session-name` \<string>     | An identifier for the assumed role session. Length constraints: Minimum length of 2, maximum length of 64.  |
-| `--sts-session-duration` \<duration>    | Duration of the temporary security credentials in seconds. Must be between 900 and 43200; default is 3600.  |
-| `--upload-bandwidth` \<uint>            | Upload bandwidth limitation. Value is per core (Mbps).                                                      |
+| Parameter                               | Description                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                                | Name of the object store.                                                                                                             |
+| `--access-key-id` \<string>             | Access key used for AWS Signature authentications.                                                                                    |
+| `--auth-method` \<s3-auth-method>       | Authentication method. Valid values: none, awssignature2, awssignature4.                                                              |
+| `--bandwidth` \<uint>                   | Bandwidth limitation. Value is per core (Mbps).                                                                                       |
+| `--download-bandwidth` \<uint>          | Download bandwidth limitation. Value is per core (Mbps).                                                                              |
+| `--enable-upload-tags`                  | Enable tagging of uploaded objects.                                                                                                   |
+| `--hostname` \<string>                  | Hostname or IP address of object store.                                                                                               |
+| `--max-concurrent-downloads` \<uint8>   | Limits how many downloads we concurrently perform on this object store in a single IO node.                                           |
+| `--max-concurrent-removals` \<uint8>    | Limits the number of removals we concurrently perform on this object store in a single IO node.                                       |
+| `--max-concurrent-uploads` \<uint8>     | Limits the number of uploads we concurrently perform on this object store in a single IO node.                                        |
+| `--max-data-blob-size` \<capacity>      | Maximum size of a data object to upload to an object store data blob. Requires capacity units, for example 8KiB or 16MiB.             |
+| `--max-extents-in-data-blob` \<uint>    | Limits the number of extents to upload to an object store data blob.                                                                  |
+| `--new-name` \<string>                  | New name for the object store.                                                                                                        |
+| `--obs-type` \<obs-type>                | Object store type. Valid values: other, aws, hcp, azure.                                                                              |
+| `--port` \<uint16>                      | TCP port to use when connecting to object store (single Accessor or Load Balancer).                                                   |
+| `--protocol` \<obs-http-protocol>       | Transport protocol. Valid values: http, https, https\_unverified.                                                                     |
+| `--region` \<string>                    | Name of the region we are assigned to work with (usually empty).                                                                      |
+| `--remove-bandwidth` \<uint>            | Removal bandwidth limitation. Value is per core (Mbps).                                                                               |
+| `--secret-key` \<string>                | Secret key used for AWS Signature authentications.                                                                                    |
+| `--sts-operation-type` \<sts-operation> | AWS STS operation type. Default is none. Valid values: none, assume\_role.                                                            |
+| `--sts-role-arn` \<string>              | The Amazon Resource Name (ARN) of the role to assume. Mandatory when setting sts-operation to ASSUME\_ROLE.                           |
+| `--sts-role-session-name` \<string>     | An identifier for the assumed role session. Length constraints: Minimum length of 2, maximum length of 64.                            |
+| `--sts-session-duration` \<duration>    | Duration of the temporary security credentials in seconds. Must be between 900 and 43200; default is 3600.                            |
+| `--upload-bandwidth` \<uint>            | Upload bandwidth limitation. Value is per core (Mbps).                                                                                |
 | `--upload-memory-limit` \<capacity>     | Maximum RAM to allocate for concurrent uploads to this object store (per node). Requires capacity units, for example 128MiB or 256MB. |
 
 ### weka fs tier ops
@@ -1068,9 +1068,9 @@ Remove an existing S3 object store connection.
 weka fs tier s3 remove <name> [--force]
 ```
 
-| Parameter | Description                      |
-| --------- | -------------------------------- |
-| `name`\*  | Name of the object store bucket. |
+| Parameter       | Description                                                     |
+| --------------- | --------------------------------------------------------------- |
+| `name`\*        | Name of the object store bucket.                                |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 #### weka fs tier s3 snapshot
@@ -1081,7 +1081,7 @@ Obtain information about uploaded snapshots.
 weka fs tier s3 snapshot
 ```
 
-##### weka fs tier s3 snapshot list
+**weka fs tier s3 snapshot list**
 
 List the uploaded snapshots.
 
@@ -1151,30 +1151,29 @@ Update a filesystem's configuration.
 weka fs update <name> [--access <access>] [--audit-enabled] [--auth-required] [--data-reduction] [--event-log-enabled] [--event-log-max-age-seconds <uint>] [--event-log-max-size-bytes-per-fs-shard <uint>] [--force] [--fs-group <filesystem-group>] [--index-enabled] [--kms-key-identifier <string>] [--kms-namespace <string>] [--kms-role-id <string>] [--kms-secret-id <string>] [--max-iops <uint>] [--max-throughput <capacity>] [--new-name <filesystem>] [--remove-fs-group] [--ssd-capacity <capacity>] [--thin-provision-max-ssd <capacity>] [--thin-provision-min-ssd <capacity>] [--total-capacity <capacity>] [--use-cluster-kms-key-identifier]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`* | Name of filesystem for this operation. |
-| `--access` &lt;access&gt; | Set the filesystem access mode: ro (read-only) or rw (read-write). A replication target cannot be set to rw while its pair is active; pause the pair on the source cluster first. Valid values: ro, rw. |
-| `--audit-enabled` | Enable filesystem auditing. |
-| `--auth-required` | Require the mounting user to be authenticated. Effective only in the root tenant; non-root users must always authenticate. |
-| `--data-reduction` | Enable data reduction. |
-| `--event-log-enabled` | Enable the reliable event-change log for the filesystem. |
-| `--event-log-max-age-seconds` &lt;uint&gt; | Set the maximum age in seconds before event-log records are trimmed (0 disables age trim). |
-| `--event-log-max-size-bytes-per-fs-shard` &lt;uint&gt; | Set the maximum on-disk event-log size in bytes per filesystem shard (minimum 1 MiB; smaller values, including 0, are rejected). |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--fs-group` &lt;filesystem-group&gt; | Move the filesystem into the specified filesystem group. |
-| `--index-enabled` | Enable catalog indexing for the filesystem. |
-| `--kms-key-identifier` &lt;string&gt; | Customize KMS key identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-namespace` &lt;string&gt; | Customize KMS namespace for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-role-id` &lt;string&gt; | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--kms-secret-id` &lt;string&gt; | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault. |
-| `--max-iops` &lt;uint&gt; | Limit I/O operations per second. This affects how much CPU is used by the filesystem on cluster servers. |
-| `--max-throughput` &lt;capacity&gt; | Limit throughput per second. This affects how much bandwidth is available to the filesystem. Requires capacity units, for example 1GiB or 500MB. |
-| `--new-name` &lt;filesystem&gt; | Rename the filesystem. |
-| `--remove-fs-group` | Reset the filesystem to have no group. |
-| `--ssd-capacity` &lt;capacity&gt; | New SSD capacity for the filesystem. |
-| `--thin-provision-max-ssd` &lt;capacity&gt; | Maximum SSD budget for thin provisioning. |
-| `--thin-provision-min-ssd` &lt;capacity&gt; | Minimum SSD budget for thin provisioning. |
-| `--total-capacity` &lt;capacity&gt; | New total capacity for the filesystem. |
-| `--use-cluster-kms-key-identifier` | Use the cluster KMS configuration for this filesystem, removing any custom KMS configuration. |
-
+| Parameter                                         | Description                                                                                                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                                          | Name of filesystem for this operation.                                                                                                                                                                  |
+| `--access` \<access>                              | Set the filesystem access mode: ro (read-only) or rw (read-write). A replication target cannot be set to rw while its pair is active; pause the pair on the source cluster first. Valid values: ro, rw. |
+| `--audit-enabled`                                 | Enable filesystem auditing.                                                                                                                                                                             |
+| `--auth-required`                                 | Require the mounting user to be authenticated. Effective only in the root tenant; non-root users must always authenticate.                                                                              |
+| `--data-reduction`                                | Enable data reduction.                                                                                                                                                                                  |
+| `--event-log-enabled`                             | Enable the reliable event-change log for the filesystem.                                                                                                                                                |
+| `--event-log-max-age-seconds` \<uint>             | Set the maximum age in seconds before event-log records are trimmed (0 disables age trim).                                                                                                              |
+| `--event-log-max-size-bytes-per-fs-shard` \<uint> | Set the maximum on-disk event-log size in bytes per filesystem shard (minimum 1 MiB; smaller values, including 0, are rejected).                                                                        |
+| `-f`, `--force`                                   | Force action. Perform this action without further confirmation.                                                                                                                                         |
+| `--fs-group` \<filesystem-group>                  | Move the filesystem into the specified filesystem group.                                                                                                                                                |
+| `--index-enabled`                                 | Enable catalog indexing for the filesystem.                                                                                                                                                             |
+| `--kms-key-identifier` \<string>                  | Customize KMS key identifier for this filesystem. Currently only for HashiCorp Vault.                                                                                                                   |
+| `--kms-namespace` \<string>                       | Customize KMS namespace for this filesystem. Currently only for HashiCorp Vault.                                                                                                                        |
+| `--kms-role-id` \<string>                         | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault.                                                                                                                  |
+| `--kms-secret-id` \<string>                       | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault.                                                                                                                |
+| `--max-iops` \<uint>                              | Limit I/O operations per second. This affects how much CPU is used by the filesystem on cluster servers.                                                                                                |
+| `--max-throughput` \<capacity>                    | Limit throughput per second. This affects how much bandwidth is available to the filesystem. Requires capacity units, for example 1GiB or 500MB.                                                        |
+| `--new-name` \<filesystem>                        | Rename the filesystem.                                                                                                                                                                                  |
+| `--remove-fs-group`                               | Reset the filesystem to have no group.                                                                                                                                                                  |
+| `--ssd-capacity` \<capacity>                      | New SSD capacity for the filesystem.                                                                                                                                                                    |
+| `--thin-provision-max-ssd` \<capacity>            | Maximum SSD budget for thin provisioning.                                                                                                                                                               |
+| `--thin-provision-min-ssd` \<capacity>            | Minimum SSD budget for thin provisioning.                                                                                                                                                               |
+| `--total-capacity` \<capacity>                    | New total capacity for the filesystem.                                                                                                                                                                  |
+| `--use-cluster-kms-key-identifier`                | Use the cluster KMS configuration for this filesystem, removing any custom KMS configuration.                                                                                                           |

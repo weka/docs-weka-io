@@ -2,6 +2,10 @@
 description: >-
   Manage hardware, scale clusters, and optimize resources to ensure system
   stability and performance.
+metaLinks:
+  alternates:
+    - >-
+      https://app.gitbook.com/s/0yXyIrnroN3zIG3qa4W3/kubernetes/weka-operator-day-2-operations
 ---
 
 # Monitor, scale, and maintain the cluster
@@ -26,4 +30,3 @@ The linked topics cover these day-2 workflows:
 [Cluster scaling](cluster-scaling.md)
 
 [Cluster maintenance](cluster-maintenance.md)
-

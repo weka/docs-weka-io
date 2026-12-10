@@ -2,6 +2,9 @@
 description: >-
   Deploy the WEKA Operator on a cloud-managed Kubernetes service to mount WEKA
   filesystems from application pods running in a managed cluster.
+metaLinks:
+  alternates:
+    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/dZmFiaT8TZM90iakOzJo
 ---
 
 # Deploy WEKA on cloud-managed Kubernetes services
