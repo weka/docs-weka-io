@@ -389,7 +389,7 @@ weka cluster container remove <container> [--no-unimprint] [--no-wait]
 
 ### weka cluster container requested-action
 
-Set the requested action of the supplied containers to one of: STOP, RESTART, APPLY_RESOURCES to gracefully stop, restart or apply resources to the containers.
+Set the requested action of the supplied containers to one of: STOP, RESTART, APPLY\_RESOURCES to gracefully stop, restart or apply resources to the containers.
 
 ```sh
 weka cluster container requested-action <action> <container-id>…
@@ -657,11 +657,11 @@ Set default mount options.
 weka cluster mount-defaults set [--qos-max-ops <uint>] [--qos-max-throughput <capacity>] [--qos-preferred-throughput <capacity>]
 ```
 
-| Parameter                                | Description                                                                          |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| `--qos-max-ops` \<uint>                  | Limits the number of operations of any kind for the client.                          |
+| Parameter                                | Description                                                                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `--qos-max-ops` \<uint>                  | Limits the number of operations of any kind for the client.                                                             |
 | `--qos-max-throughput` \<capacity>       | Limits the throughput allowed for the client for either receive or transmit traffic. A value with no units is in MiB/s. |
-| `--qos-preferred-throughput` \<capacity> | Throughput that gets preferred state (NORMAL instead of LOW) in QoS. A value with no units is in MiB/s. |
+| `--qos-preferred-throughput` \<capacity> | Throughput that gets preferred state (NORMAL instead of LOW) in QoS. A value with no units is in MiB/s.                 |
 
 ### weka cluster mount-defaults show
 
@@ -695,15 +695,15 @@ Add a new network space and corresponding VLAN and IP pool for backend cluster u
 weka cluster network-space add <name> --range <ip-range> --vlan <uint16> [--fip-range <ip-range>] [--gateway <ip>] [--netmask <uint8>] [--wait]
 ```
 
-| Parameter                 | Description                                                                  |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| `name`\*                  | Network space name.                                                          |
-| `--range` \<ip-range>\*   | IP addresses in format IP1-IP2.                                              |
-| `--vlan` \<uint16>\*      | VLAN ID (1..4094).                                                           |
-| `--fip-range` \<ip-range> | Floating IP address range for NFS multi-tenant assignment (format IP1-IP2).  |
-| `--gateway` \<ip>         | Default gateway IP address for the network space.                            |
-| `--netmask` \<uint8>      | Subnet mask length in bits.                                                  |
-| `--wait` | Block until every backend applies and verifies the new network space, then exit. If any backend fails, the create is rolled back cluster-wide and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter                 | Description                                                                                                                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                  | Network space name.                                                                                                                                                                                                                                                        |
+| `--range` \<ip-range>\*   | IP addresses in format IP1-IP2.                                                                                                                                                                                                                                            |
+| `--vlan` \<uint16>\*      | VLAN ID (1..4094).                                                                                                                                                                                                                                                         |
+| `--fip-range` \<ip-range> | Floating IP address range for NFS multi-tenant assignment (format IP1-IP2).                                                                                                                                                                                                |
+| `--gateway` \<ip>         | Default gateway IP address for the network space.                                                                                                                                                                                                                          |
+| `--netmask` \<uint8>      | Subnet mask length in bits.                                                                                                                                                                                                                                                |
+| `--wait`                  | Block until every backend applies and verifies the new network space, then exit. If any backend fails, the create is rolled back cluster-wide and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 **Columns:** `nid`, `name`, `tenant`, `ip_range`, `fip_range`, `vlan`, `gateway`, `netmask_bits`, `rdma_state`
 
@@ -747,7 +747,7 @@ Show the cluster's proxy base subnet.
 weka cluster network-space proxy subnet
 ```
 
-##### weka cluster network-space proxy subnet set
+**weka cluster network-space proxy subnet set**
 
 Set the proxy base subnet. Must be an IPv4 /16 base ending in .0.0. No container may be joined to any network space at the time of the change. Existing network-space definitions are preserved; their proxy IPs are recomputed from the new base when containers next join.
 
@@ -759,7 +759,7 @@ weka cluster network-space proxy subnet set <subnet>
 | ---------- | ----------------------------------------------------- |
 | `subnet`\* | Proxy base subnet (e.g. 198.18.0.0 or 198.18.0.0/16). |
 
-##### weka cluster network-space proxy subnet show
+**weka cluster network-space proxy subnet show**
 
 Show the cluster's proxy base subnet.
 
@@ -775,11 +775,11 @@ Remove a network space from the cluster.
 weka cluster network-space remove <name> [--force] [--wait]
 ```
 
-| Parameter       | Description                                                                  |
-| --------------- | ---------------------------------------------------------------------------- |
-| `name`\*        | Network space name.                                                          |
-| `-f`, `--force` | Force operation even when clients are present.                               |
-| `--wait` | Block until every backend confirms teardown of the network space, then exit. Removal does not roll back: if a backend fails teardown the operation stays in-flight (the network space remains as a tombstone and the NetworkSpaceApplyStuck alert is raised) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter       | Description                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*        | Network space name.                                                                                                                                                                                                                                                                                                                                                                       |
+| `-f`, `--force` | Force operation even when clients are present.                                                                                                                                                                                                                                                                                                                                            |
+| `--wait`        | Block until every backend confirms teardown of the network space, then exit. Removal does not roll back: if a backend fails teardown the operation stays in-flight (the network space remains as a tombstone and the NetworkSpaceApplyStuck alert is raised) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 ### weka cluster network-space show-usage
 
@@ -807,17 +807,17 @@ Update an existing network space's IP pool and VLAN configuration.
 weka cluster network-space update <netspace> [--fip-range <ip-range>] [--force] [--gateway <ip>] [--name <string>] [--netmask <uint8>] [--range <ip-range>] [--vlan <uint16>] [--wait]
 ```
 
-| Parameter                 | Description                                                                  |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| `netspace`\*              | Network space name or ID.                                                    |
-| `--fip-range` \<ip-range> | Floating IP address range for NFS multi-tenant assignment (format IP1-IP2).  |
-| `-f`, `--force`           | Force operation even when clients are present.                               |
-| `--gateway` \<ip>         | Default gateway IP address for the network space.                            |
-| `--name` \<string>        | New name for the network space.                                              |
-| `--netmask` \<uint8>      | Subnet mask length in bits.                                                  |
-| `--range` \<ip-range>     | IP addresses in format IP1-IP2.                                              |
-| `--vlan` \<uint16>        | VLAN ID (1..4094).                                                           |
-| `--wait` | Block until every backend re-applies and verifies the updated network space, then exit. An update is a teardown-then-rebuild; if a backend fails it stays in-flight (no rollback) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
+| Parameter                 | Description                                                                                                                                                                                                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `netspace`\*              | Network space name or ID.                                                                                                                                                                                                                                                                                      |
+| `--fip-range` \<ip-range> | Floating IP address range for NFS multi-tenant assignment (format IP1-IP2).                                                                                                                                                                                                                                    |
+| `-f`, `--force`           | Force operation even when clients are present.                                                                                                                                                                                                                                                                 |
+| `--gateway` \<ip>         | Default gateway IP address for the network space.                                                                                                                                                                                                                                                              |
+| `--name` \<string>        | New name for the network space.                                                                                                                                                                                                                                                                                |
+| `--netmask` \<uint8>      | Subnet mask length in bits.                                                                                                                                                                                                                                                                                    |
+| `--range` \<ip-range>     | IP addresses in format IP1-IP2.                                                                                                                                                                                                                                                                                |
+| `--vlan` \<uint16>        | VLAN ID (1..4094).                                                                                                                                                                                                                                                                                             |
+| `--wait`                  | Block until every backend re-applies and verifies the updated network space, then exit. An update is a teardown-then-rebuild; if a backend fails it stays in-flight (no rollback) and the command exits non-zero. Waits as long as the cluster waits for its backends (no timeout; interruptible with Ctrl-C). |
 
 ## weka cluster link
 
@@ -827,10 +827,10 @@ List and manage links to remote clusters for cross-cluster replication. Both clu
 weka cluster link [--link-id <cluster-link-id>] [--name <cluster-link>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--link-id` &lt;cluster-link-id&gt; | Show only the cluster link with this ID. |
-| `--name` &lt;cluster-link&gt; | Show only cluster links with this name. Names can repeat, so more than one link may match. |
+| Parameter                      | Description                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `--link-id` \<cluster-link-id> | Show only the cluster link with this ID.                                                   |
+| `--name` \<cluster-link>       | Show only cluster links with this name. Names can repeat, so more than one link may match. |
 
 **Columns:** `id`, `uid`, `name`, `peer_guid`, `connection_status`, `pairing_status`, `mgmtIps`, `data_ips`, `data_port`
 
@@ -842,14 +842,14 @@ Link this cluster to a remote one for cross-cluster replication. Creates the lin
 weka cluster link add --peer-host <hostname> --username <string> [--auto-accept-peer-cert] [--fingerprint <string>] [--password <string>] [--peer-port <port>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--peer-host` &lt;hostname&gt;* | Management hostname or IP of the cluster to link to. |
-| `--username` &lt;string&gt;* | Cluster admin username on the peer cluster. |
-| `--auto-accept-peer-cert` | Accept whatever TLS certificate the peer presents, without confirming its fingerprint. The certificate is still pinned and checked on every later connection. |
-| `--fingerprint` &lt;string&gt; | Expected SHA256 fingerprint of the peer's TLS certificate (64 hex digits), shown by 'weka security tls status' on the peer cluster. |
-| `--password` &lt;string&gt; | Password for --username. Alternatively use the WEKA_PEER_PASSWORD env variable or the interactive prompt. |
-| `--peer-port` &lt;port&gt; | Management API port of the peer cluster (default 14000). |
+| Parameter                   | Description                                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--peer-host` \<hostname>\* | Management hostname or IP of the cluster to link to.                                                                                                          |
+| `--username` \<string>\*    | Cluster admin username on the peer cluster.                                                                                                                   |
+| `--auto-accept-peer-cert`   | Accept whatever TLS certificate the peer presents, without confirming its fingerprint. The certificate is still pinned and checked on every later connection. |
+| `--fingerprint` \<string>   | Expected SHA256 fingerprint of the peer's TLS certificate (64 hex digits), shown by 'weka security tls status' on the peer cluster.                           |
+| `--password` \<string>      | Password for --username. Alternatively use the WEKA\_PEER\_PASSWORD env variable or the interactive prompt.                                                   |
+| `--peer-port` \<port>       | Management API port of the peer cluster (default 14000).                                                                                                      |
 
 ### weka cluster link refresh
 
@@ -859,11 +859,11 @@ Refresh a cluster link: both clusters re-read each other's replication configura
 weka cluster link refresh <link-id> [--peer-host <hostname>] [--peer-port <port>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `link-id`* | ID of the cluster link to refresh. |
-| `--peer-host` &lt;hostname&gt; | Management hostname or IP to reach the peer on for this run, when its recorded addresses no longer do. Not stored. |
-| `--peer-port` &lt;port&gt; | Management API port to reach the peer on for this run, when its recorded port no longer does. Not stored. |
+| Parameter                 | Description                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `link-id`\*               | ID of the cluster link to refresh.                                                                                 |
+| `--peer-host` \<hostname> | Management hostname or IP to reach the peer on for this run, when its recorded addresses no longer do. Not stored. |
+| `--peer-port` \<port>     | Management API port to reach the peer on for this run, when its recorded port no longer does. Not stored.          |
 
 ### weka cluster link remove
 
@@ -873,11 +873,11 @@ Remove a cluster link. Both clusters drop the link, so it need only be run from 
 weka cluster link remove <link-id> [--force] [--local-only]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `link-id`* | ID of the cluster link to remove. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--local-only` | Remove only this cluster's link, leaving the peer's in place. Use it to clear a link left on one side by a failed add, or when the peer is unreachable. |
+| Parameter       | Description                                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `link-id`\*     | ID of the cluster link to remove.                                                                                                                       |
+| `-f`, `--force` | Force action. Perform this action without further confirmation.                                                                                         |
+| `--local-only`  | Remove only this cluster's link, leaving the peer's in place. Use it to clear a link left on one side by a failed add, or when the peer is unreachable. |
 
 ## weka cluster process
 

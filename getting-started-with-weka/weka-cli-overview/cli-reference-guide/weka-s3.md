@@ -684,7 +684,7 @@ Manage notification target certificates.
 weka s3 cluster notification-target cert
 ```
 
-##### weka s3 cluster notification-target cert add
+**weka s3 cluster notification-target cert add**
 
 Add a new certificate for a bucket notification target.
 
@@ -699,7 +699,7 @@ weka s3 cluster notification-target cert add <cert-name> --client-tls-cert <stri
 | `--client-tls-key` \<string>\*   | File containing the client private key.       |
 | `--target-type` \<target-type>\* | Notification target type. Valid value: kafka. |
 
-##### weka s3 cluster notification-target cert list
+**weka s3 cluster notification-target cert list**
 
 List all certificates for a bucket notification target.
 
@@ -713,7 +713,7 @@ weka s3 cluster notification-target cert list --target-type <target-type>
 
 **Columns:** `name`
 
-##### weka s3 cluster notification-target cert remove
+**weka s3 cluster notification-target cert remove**
 
 Remove an existing certificate for a bucket notification target.
 

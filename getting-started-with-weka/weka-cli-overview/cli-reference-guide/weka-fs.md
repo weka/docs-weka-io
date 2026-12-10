@@ -42,7 +42,7 @@ weka fs add <name> <total-capacity> [--allow-no-kms] [--audit-enabled] [--auth-r
 | `--kms-role-id` \<string>              | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault.                                     |
 | `--kms-secret-id` \<string>            | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault.                                   |
 | `--max-iops` \<uint>                   | Maximum filesystem IOPS.                                                                                                   |
-| `--max-throughput` \<capacity>         | Maximum filesystem throughput per second. Requires capacity units, for example 1GiB or 500MB. |
+| `--max-throughput` \<capacity>         | Maximum filesystem throughput per second. Requires capacity units, for example 1GiB or 500MB.                              |
 | `--obs-name` \<string>                 | Object store bucket name. Mandatory for tiered filesystems.                                                                |
 | `--ssd-capacity` \<capacity>           | SSD capacity for the filesystem.                                                                                           |
 | `--thin-provision-max-ssd` \<capacity> | Maximum SSD budget for thin provisioning.                                                                                  |
@@ -467,18 +467,18 @@ Create a new replication pair between a local filesystem and a filesystem on a l
 weka fs replication add --interval <duration> --source-filesystem <filesystem> --target-filesystem <filesystem> [--access-strategy <access-strategy>] [--apply-strategy <apply-strategy>] [--copy-path <path>…] [--link-id <cluster-link-id>] [--now] [--snapshots-to-keep <count>] [--target-total-capacity <capacity>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `--interval` &lt;duration&gt;* | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days. |
-| `--source-filesystem` &lt;filesystem&gt;* | Name of the local source filesystem. |
-| `--target-filesystem` &lt;filesystem&gt;* | Name of the filesystem on the remote cluster. |
-| `--access-strategy` &lt;access-strategy&gt; | When users see the target filesystem: INSTANT_ACCESS (default) exposes the snapshot immediately and fetches data lazily; COPY_FIRST blocks the apply until --copy-path data is local. Valid values: instant_access, copy_first. |
-| `--apply-strategy` &lt;apply-strategy&gt; | When the snapshot becomes visible on the target. AUTOMATIC (the default, and the only value supported in this release) applies it as soon as the prerequisite phase finishes. Valid value: automatic. |
-| `--copy-path` &lt;path&gt;… | Eager-copy path. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' for no eager copy. Default: no eager copy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--link-id` &lt;cluster-link-id&gt; | ID of the cluster link to replicate over, as shown by 'weka cluster link'. |
-| `--now` | Trigger the first replication cycle immediately instead of waiting one full interval. |
-| `--snapshots-to-keep` &lt;count&gt; | Number of snapshots to retain. Default: 3. Range: 2 to 25. |
-| `--target-total-capacity` &lt;capacity&gt; | Total capacity for the target filesystem (default: same as the source filesystem). A smaller target is allowed for partial or no eager copy (--copy-path); full copy requires at least the source size. |
+| Parameter                              | Description                                                                                                                                                                                                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--interval` \<duration>\*             | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days.                                                                                                                                                                    |
+| `--source-filesystem` \<filesystem>\*  | Name of the local source filesystem.                                                                                                                                                                                                |
+| `--target-filesystem` \<filesystem>\*  | Name of the filesystem on the remote cluster.                                                                                                                                                                                       |
+| `--access-strategy` \<access-strategy> | When users see the target filesystem: INSTANT\_ACCESS (default) exposes the snapshot immediately and fetches data lazily; COPY\_FIRST blocks the apply until --copy-path data is local. Valid values: instant\_access, copy\_first. |
+| `--apply-strategy` \<apply-strategy>   | When the snapshot becomes visible on the target. AUTOMATIC (the default, and the only value supported in this release) applies it as soon as the prerequisite phase finishes. Valid value: automatic.                               |
+| `--copy-path` \<path>…                 | Eager-copy path. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' for no eager copy. Default: no eager copy. Multiple values may be supplied separated by commas, or the option may be repeated.                      |
+| `--link-id` \<cluster-link-id>         | ID of the cluster link to replicate over, as shown by 'weka cluster link'.                                                                                                                                                          |
+| `--now`                                | Trigger the first replication cycle immediately instead of waiting one full interval.                                                                                                                                               |
+| `--snapshots-to-keep` \<count>         | Number of snapshots to retain. Default: 3. Range: 2 to 25.                                                                                                                                                                          |
+| `--target-total-capacity` \<capacity>  | Total capacity for the target filesystem (default: same as the source filesystem). A smaller target is allowed for partial or no eager copy (--copy-path); full copy requires at least the source size.                             |
 
 ### weka fs replication fetch
 
@@ -546,11 +546,11 @@ Remove an existing replication pair.
 weka fs replication remove <id> [--force] [--local-only]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `id`* | Replication pair ID. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--local-only` | Remove the pair on this cluster only, leaving the remote cluster untouched. Use when the remote cluster is unreachable or gone; it is also the only way to remove an incoming pair. |
+| Parameter       | Description                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`\*          | Replication pair ID.                                                                                                                                                                |
+| `-f`, `--force` | Force action. Perform this action without further confirmation.                                                                                                                     |
+| `--local-only`  | Remove the pair on this cluster only, leaving the remote cluster untouched. Use when the remote cluster is unreachable or gone; it is also the only way to remove an incoming pair. |
 
 ### weka fs replication resume
 
@@ -575,9 +575,9 @@ weka fs replication update <id> [--access-strategy <access-strategy>] [--add-cop
 | Parameter                              | Description                                                                                                                                                                                                                                           |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`\*                                 | Replication pair ID.                                                                                                                                                                                                                                  |
-| `--access-strategy` \<access-strategy> | When users see the target filesystem: INSTANT\_ACCESS or COPY\_FIRST. Valid values: instant\_access, copy\_first. |
+| `--access-strategy` \<access-strategy> | When users see the target filesystem: INSTANT\_ACCESS or COPY\_FIRST. Valid values: instant\_access, copy\_first.                                                                                                                                     |
 | `--add-copy-path` \<path>…             | Add a path to a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated.                                                                                                                    |
-| `--apply-strategy` \<apply-strategy>   | When the snapshot becomes visible on the target. AUTOMATIC is the only value supported in this release. Valid value: automatic. |
+| `--apply-strategy` \<apply-strategy>   | When the snapshot becomes visible on the target. AUTOMATIC is the only value supported in this release. Valid value: automatic.                                                                                                                       |
 | `--copy-path` \<path>…                 | Replace the entire copy set. Keywords: 'full', 'all' or '/' for full copy; 'none' or 'null' to clear. Mutually exclusive with --add-copy-path/--remove-copy-path. Multiple values may be supplied separated by commas, or the option may be repeated. |
 | `--interval` \<duration>               | Replication interval (e.g. 5m, 1h). Range: 5 minutes to 30 days.                                                                                                                                                                                      |
 | `--remove-copy-path` \<path>…          | Remove a path from a PARTIAL copy set (repeatable). Multiple values may be supplied separated by commas, or the option may be repeated.                                                                                                               |
@@ -949,32 +949,32 @@ Edit an existing object store.
 weka fs tier obs update <name> [--access-key-id <string>] [--auth-method <s3-auth-method>] [--bandwidth <uint>] [--download-bandwidth <uint>] [--enable-upload-tags] [--hostname <string>] [--max-concurrent-downloads <uint8>] [--max-concurrent-removals <uint8>] [--max-concurrent-uploads <uint8>] [--max-data-blob-size <capacity>] [--max-extents-in-data-blob <uint>] [--new-name <string>] [--obs-type <obs-type>] [--port <uint16>] [--protocol <obs-http-protocol>] [--region <string>] [--remove-bandwidth <uint>] [--secret-key <string>] [--sts-operation-type <sts-operation>] [--sts-role-arn <string>] [--sts-role-session-name <string>] [--sts-session-duration <duration>] [--upload-bandwidth <uint>] [--upload-memory-limit <capacity>]
 ```
 
-| Parameter                               | Description                                                                                                 |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `name`\*                                | Name of the object store.                                                                                   |
-| `--access-key-id` \<string>             | Access key used for AWS Signature authentications.                                                          |
-| `--auth-method` \<s3-auth-method>       | Authentication method. Valid values: none, awssignature2, awssignature4.                                    |
-| `--bandwidth` \<uint>                   | Bandwidth limitation. Value is per core (Mbps).                                                             |
-| `--download-bandwidth` \<uint>          | Download bandwidth limitation. Value is per core (Mbps).                                                    |
-| `--enable-upload-tags`                  | Enable tagging of uploaded objects.                                                                         |
-| `--hostname` \<string>                  | Hostname or IP address of object store.                                                                     |
-| `--max-concurrent-downloads` \<uint8>   | Limits how many downloads we concurrently perform on this object store in a single IO node.                 |
-| `--max-concurrent-removals` \<uint8>    | Limits the number of removals we concurrently perform on this object store in a single IO node.             |
-| `--max-concurrent-uploads` \<uint8>     | Limits the number of uploads we concurrently perform on this object store in a single IO node.              |
-| `--max-data-blob-size` \<capacity>      | Maximum size of a data object to upload to an object store data blob. Requires capacity units, for example 8KiB or 16MiB. |
-| `--max-extents-in-data-blob` \<uint>    | Limits the number of extents to upload to an object store data blob.                                        |
-| `--new-name` \<string>                  | New name for the object store.                                                                              |
-| `--obs-type` \<obs-type>                | Object store type. Valid values: other, aws, hcp, azure.                                                    |
-| `--port` \<uint16>                      | TCP port to use when connecting to object store (single Accessor or Load Balancer).                         |
-| `--protocol` \<obs-http-protocol>       | Transport protocol. Valid values: http, https, https\_unverified.                                           |
-| `--region` \<string>                    | Name of the region we are assigned to work with (usually empty).                                            |
-| `--remove-bandwidth` \<uint>            | Removal bandwidth limitation. Value is per core (Mbps).                                                     |
-| `--secret-key` \<string>                | Secret key used for AWS Signature authentications.                                                          |
-| `--sts-operation-type` \<sts-operation> | AWS STS operation type. Default is none. Valid values: none, assume\_role.                                  |
-| `--sts-role-arn` \<string>              | The Amazon Resource Name (ARN) of the role to assume. Mandatory when setting sts-operation to ASSUME\_ROLE. |
-| `--sts-role-session-name` \<string>     | An identifier for the assumed role session. Length constraints: Minimum length of 2, maximum length of 64.  |
-| `--sts-session-duration` \<duration>    | Duration of the temporary security credentials in seconds. Must be between 900 and 43200; default is 3600.  |
-| `--upload-bandwidth` \<uint>            | Upload bandwidth limitation. Value is per core (Mbps).                                                      |
+| Parameter                               | Description                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                                | Name of the object store.                                                                                                             |
+| `--access-key-id` \<string>             | Access key used for AWS Signature authentications.                                                                                    |
+| `--auth-method` \<s3-auth-method>       | Authentication method. Valid values: none, awssignature2, awssignature4.                                                              |
+| `--bandwidth` \<uint>                   | Bandwidth limitation. Value is per core (Mbps).                                                                                       |
+| `--download-bandwidth` \<uint>          | Download bandwidth limitation. Value is per core (Mbps).                                                                              |
+| `--enable-upload-tags`                  | Enable tagging of uploaded objects.                                                                                                   |
+| `--hostname` \<string>                  | Hostname or IP address of object store.                                                                                               |
+| `--max-concurrent-downloads` \<uint8>   | Limits how many downloads we concurrently perform on this object store in a single IO node.                                           |
+| `--max-concurrent-removals` \<uint8>    | Limits the number of removals we concurrently perform on this object store in a single IO node.                                       |
+| `--max-concurrent-uploads` \<uint8>     | Limits the number of uploads we concurrently perform on this object store in a single IO node.                                        |
+| `--max-data-blob-size` \<capacity>      | Maximum size of a data object to upload to an object store data blob. Requires capacity units, for example 8KiB or 16MiB.             |
+| `--max-extents-in-data-blob` \<uint>    | Limits the number of extents to upload to an object store data blob.                                                                  |
+| `--new-name` \<string>                  | New name for the object store.                                                                                                        |
+| `--obs-type` \<obs-type>                | Object store type. Valid values: other, aws, hcp, azure.                                                                              |
+| `--port` \<uint16>                      | TCP port to use when connecting to object store (single Accessor or Load Balancer).                                                   |
+| `--protocol` \<obs-http-protocol>       | Transport protocol. Valid values: http, https, https\_unverified.                                                                     |
+| `--region` \<string>                    | Name of the region we are assigned to work with (usually empty).                                                                      |
+| `--remove-bandwidth` \<uint>            | Removal bandwidth limitation. Value is per core (Mbps).                                                                               |
+| `--secret-key` \<string>                | Secret key used for AWS Signature authentications.                                                                                    |
+| `--sts-operation-type` \<sts-operation> | AWS STS operation type. Default is none. Valid values: none, assume\_role.                                                            |
+| `--sts-role-arn` \<string>              | The Amazon Resource Name (ARN) of the role to assume. Mandatory when setting sts-operation to ASSUME\_ROLE.                           |
+| `--sts-role-session-name` \<string>     | An identifier for the assumed role session. Length constraints: Minimum length of 2, maximum length of 64.                            |
+| `--sts-session-duration` \<duration>    | Duration of the temporary security credentials in seconds. Must be between 900 and 43200; default is 3600.                            |
+| `--upload-bandwidth` \<uint>            | Upload bandwidth limitation. Value is per core (Mbps).                                                                                |
 | `--upload-memory-limit` \<capacity>     | Maximum RAM to allocate for concurrent uploads to this object store (per node). Requires capacity units, for example 128MiB or 256MB. |
 
 ### weka fs tier ops
@@ -1101,9 +1101,9 @@ Remove an existing S3 object store connection.
 weka fs tier s3 remove <name> [--force]
 ```
 
-| Parameter | Description                      |
-| --------- | -------------------------------- |
-| `name`\*  | Name of the object store bucket. |
+| Parameter       | Description                                                     |
+| --------------- | --------------------------------------------------------------- |
+| `name`\*        | Name of the object store bucket.                                |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 #### weka fs tier s3 snapshot
@@ -1114,7 +1114,7 @@ Obtain information about uploaded snapshots.
 weka fs tier s3 snapshot
 ```
 
-##### weka fs tier s3 snapshot list
+**weka fs tier s3 snapshot list**
 
 List the uploaded snapshots.
 
@@ -1202,7 +1202,7 @@ weka fs update <name> [--access <access>] [--audit-enabled] [--auth-required] [-
 | `--kms-role-id` \<string>                         | Customize KMS role identifier for this filesystem. Currently only for HashiCorp Vault.                                                                                                                  |
 | `--kms-secret-id` \<string>                       | Customize KMS secret identifier for this filesystem. Currently only for HashiCorp Vault.                                                                                                                |
 | `--max-iops` \<uint>                              | Limit I/O operations per second. This affects how much CPU is used by the filesystem on cluster servers.                                                                                                |
-| `--max-throughput` \<capacity>                    | Limit throughput per second. This affects how much bandwidth is available to the filesystem. Requires capacity units, for example 1GiB or 500MB. |
+| `--max-throughput` \<capacity>                    | Limit throughput per second. This affects how much bandwidth is available to the filesystem. Requires capacity units, for example 1GiB or 500MB.                                                        |
 | `--new-name` \<filesystem>                        | Rename the filesystem.                                                                                                                                                                                  |
 | `--remove-fs-group`                               | Reset the filesystem to have no group.                                                                                                                                                                  |
 | `--ssd-capacity` \<capacity>                      | New SSD capacity for the filesystem.                                                                                                                                                                    |
