@@ -59,7 +59,7 @@ When a cluster administrator links one or more network spaces to a tenant, WEKA 
 
 * **VLAN validation:** Mount operations succeed only when they originate from one of the tenant's assigned network spaces.
 * **Access blocking:** WEKA blocks any connection attempt from outside the assigned VLANs, even if the user provides valid credentials.
-* **Protocol endpoints:** The system provides S3 protocol endpoints that are available cluster-wide. Unlike datapath isolation for other protocols, these S3 endpoints do not reside within a specific network space.
+* **Protocol endpoints:** S3 is available on the cluster's default network and on each tenant network space. Tenant users reach S3 through their tenant's network spaces.
 
 ## Cluster-level vs tenant-level responsibilities
 
