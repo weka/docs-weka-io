@@ -15,7 +15,11 @@ Do one of the following:
 
 *   **Using the CLI**: To obtain the refresh token and access token through the **CLI**, log in to the system using the command: `weka user login`. For details, see [#log-in-to-the-weka-cluster](../operation-guide/user-management/user-management-1.md#log-in-to-the-weka-cluster "mention").
 
-    The system creates an authentication token file and saves it in `~/.weka/auth-token.json`. The token file contains both the access token and the refresh token.
+    The system creates an authentication token file that contains both the access token and the refresh token. It saves the file in the first of these locations that applies:
+
+    1. The path in the `WEKA_TOKEN` environment variable, if you set it.
+    2. The directory of the selected profile: `~/.config/wekactl/<profile-name>/auth-token.json`.
+    3. `~/.weka/auth-token.json`, when no profile is selected.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/wmng_auth_token_example.png" alt="Auth-token file content example"></div>
 

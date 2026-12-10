@@ -63,7 +63,7 @@ The WEKA user login process involves authenticating users and managing access. T
   * **Successful login**: Triggers a `UserLoggedIn` event, logging the username, role, and user type (local or LDAP).
   * **Failed login**: Prompts an "Invalid username or password" message and triggers a `UserLoginFailed` event with details of the failure.
 * **GUI login**: Users log in by entering their username and password in the GUI. The `WEKA_USERNAME` and `WEKA_PASSWORD` environment variables can pass this information to the CLI.
-* **CLI login**: Users authenticate through the CLI using the `weka user login <username> <password>` command. This generates an authentication token file, defaulting to `~/.weka/auth-token.json`.
+* **CLI login**: Users authenticate through the CLI using the `weka user login <username> <password>` command. This generates an authentication token file.
   * Use `weka user whoami` to verify the currently logged-in CLI user.
   * Adjust the token file path with the `--path` option or the `WEKA_TOKEN` environment variable.
 * **Persistence and defaults**:
@@ -77,3 +77,5 @@ The WEKA user login process involves authenticating users and managing access. T
 [user-management.md](user-management.md "mention")
 
 [user-management-1.md](user-management-1.md "mention")
+
+[obtain-authentication-tokens.md](../../security/obtain-authentication-tokens.md "mention")

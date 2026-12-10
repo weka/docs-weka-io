@@ -8,7 +8,7 @@ description: >-
 
 ## Overview
 
-Managing authentication across multiple clusters in the WEKA CLI is streamlined with connection profiles. By default, when you run the `weka user login` command, it creates a profile stored as `.weka/auth-token.json`. This is sufficient for single-cluster environments. However, in a multi-cluster environment, use the `--profile` parameter to create and manage separate profiles for each cluster. This allows you to switch between clusters without needing to re-authenticate each time, enhancing efficiency and usability.
+Managing authentication across multiple clusters in the WEKA CLI is streamlined with connection profiles. By default, when you run the `weka user login` command, it saves the login token in the selected profile. This is sufficient for single-cluster environments. However, in a multi-cluster environment, use the `--profile` parameter to create and manage separate profiles for each cluster. This allows you to switch between clusters without needing to re-authenticate each time, enhancing efficiency and usability.
 
 **Profile naming conventions**
 
@@ -20,10 +20,7 @@ When creating a connection profile, follow these guidelines:
   * Underscores (\_)
   * Hyphens (-)
 
-Profile names dictate where authentication details are stored in the `.weka` directory:
-
-* **Default profile:** `.weka/auth-token.json`
-* **Named profiles:** `.weka/auth-token-<profile-name>.json`
+Each profile stores its authentication details in its own directory: `~/.config/wekactl/<profile-name>/auth-token.json`.
 
 ## **Log in with profiles**
 
