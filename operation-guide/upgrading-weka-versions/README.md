@@ -477,7 +477,7 @@ The command lists the process IDs and files that are memory-mapped from WEKA fil
 
 **Procedure**
 
-1.  On the client, stop the applications that use memory-mapped files on the WEKA filesystem.
+1. On the client, stop the applications that use memory-mapped files on the WEKA filesystem.
 2.  Unmount all WEKA filesystems mounted on the client.
 
     ```bash
@@ -503,4 +503,40 @@ Verify the upgraded cluster and restore Data Catalog services when required.
     ```bash
     weka status
     ```
-2. For clusters deployed with Data Catalog, create the catalog cluster and index filesystem. Follow [Deploy the catalog services](../../weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md#deploy-the-catalog-services).
+2.  For clusters deployed with Data Catalog, create the catalog cluster and index filesystem. Follow [Deploy the catalog services](../../weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md#deploy-the-catalog-services).
+
+    After the cluster runs stably on the new version, you can free disk space by removing older versions.
+
+#### Remove older WEKA versions (optional)
+
+Free disk space in `/opt/weka` by removing versions that remain on the servers after an upgrade.
+
+The upgrade does not remove the previous version from the servers. On clusters that you upgrade regularly, older versions accumulate. Remove a version only when you no longer need it.
+
+{% hint style="warning" %}
+After you remove a version, you cannot roll back to it without downloading it again.
+{% endhint %}
+
+**Before you begin**
+
+* Verify that the cluster has run stably on the new version for long enough to rule out a rollback.
+* Verify that all clients run the new version.
+
+**Procedure**
+
+1.  On a backend server, list the installed versions:
+
+    ```
+    weka version
+    ```
+
+    The current version is marked in the output.
+2.  Remove the old version:
+
+    ```
+    weka version rm <old-version>
+    ```
+3. Repeat steps 1 and 2 on each backend server.
+4. Repeat steps 1 and 2 on each client.
+
+The command applies to the local server only. It does not run cluster-wide.
