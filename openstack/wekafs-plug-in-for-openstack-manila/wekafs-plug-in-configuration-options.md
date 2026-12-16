@@ -14,6 +14,7 @@ description: >-
 | `weka_username`            | String          | `admin`     | API username.                                              |
 | `weka_password`            | String (secret) | Required    | API password.                                              |
 | `weka_organization`        | String          | `Root`      | Organization to authenticate against.                      |
+| `weka_org_admin_secret`    | String (secret) | Required    | Secret from which the plug-in derives each tenant organization's password. Keep it stable. |
 | `weka_filesystem_group`    | String          | `default`   | Filesystem group for new shares.                           |
 | `weka_mount_point_base`    | String          | `/mnt/weka` | Base directory for WekaFS mounts on the Manila server.     |
 | `weka_num_cores`           | Int (1–19)      | `1`         | CPU cores for the WekaFS client.                           |
