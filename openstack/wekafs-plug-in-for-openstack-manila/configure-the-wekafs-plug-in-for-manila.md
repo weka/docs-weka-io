@@ -20,10 +20,10 @@ Prepare the Manila server and add the WEKA backend to the Manila configuration. 
 1. On the Manila server, confirm that the cluster REST API responds. Replace `<weka-ip>` with the cluster management IP address.
 
 ```bash
-   curl -k https://<weka-ip>:14000/api/v2/status
+   curl -k https://<weka-ip>:14000/api/v2/healthcheck
 ```
 
-The response returns the cluster status as JSON. If the command reports a connection error, open TCP port 14000 between the Manila server and the cluster, and then retry. Do not continue until this command succeeds.
+The response is `ok`. If the command reports a connection error, open TCP port 14000 between the Manila server and the cluster, and then retry. Do not continue until this command succeeds.
 
 ### Install the WekaFS client (WekaFS shares only)
 
@@ -110,6 +110,9 @@ The response contains an `access_token`.
    weka_password = <manila-user-password>
    weka_organization = Root
 
+   # Per-tenant isolation (required for WekaFS shares)
+   weka_org_admin_secret = <long-random-secret>
+
    # Filesystem settings
    weka_filesystem_group = default
    weka_share_name_prefix = manila_
@@ -122,6 +125,8 @@ The response contains an `access_token`.
    weka_nfs_server = <weka-nfs-interface-group-ip>
 ```
 {% endcode %}
+
+Set `weka_org_admin_secret` to a long random string. The plug-in derives the password of each tenant organization from it, so keep it stable: changing it invalidates the logins of organizations the plug-in already created. WekaFS shares require a cluster configured for multi-tenancy, and the plug-in does not start without this option.
 
 Set `weka_nfs_server` to the NFS interface group IP address, not the API server IP address. To find it, run `weka nfs interface-group`.
 
