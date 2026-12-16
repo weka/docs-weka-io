@@ -340,12 +340,32 @@
   * [WekaFS plug-in configuration options](openstack/wekafs-plug-in-for-openstack-manila/wekafs-plug-in-configuration-options.md)
   * [Troubleshoot the WekaFS plug-in](openstack/wekafs-plug-in-for-openstack-manila/troubleshoot-the-wekafs-plug-in.md)
 
-## WEKApod
+## WEKApod 3
 
-* [WEKApod Data Platform Appliance overview](wekapod/overview.md)
-* [WEKApod servers overview](wekapod/server-overview.md)
-* [Rack installation](wekapod/rack-installation.md)
-* [WEKApod support process](wekapod/support.md)
+* [WEKApod 3 overview](wekapod-3/usermanual.md)
+* [Specifications](wekapod-3/specifications.md)
+* [Install the hardware](wekapod-3/install-the-hardware/README.md)
+  * [Remove the chassis from the rack](wekapod-3/install-the-hardware/remove-the-chassis-from-the-rack.md)
+* [Set up the BMC](wekapod-3/set-up-the-bmc/README.md)
+  * [Use the BMC web interface](wekapod-3/set-up-the-bmc/use-the-bmc-web-interface.md)
+* [Customer-replaceable parts](wekapod-3/customer-replaceable-parts.md)
+* [Hardware monitoring on WEKApod 3](wekapod-3/hardware-monitoring-on-wekapod-3/README.md)
+  * [Manage hardware monitoring](wekapod-3/hardware-monitoring-on-wekapod-3/manage-hardware-monitoring.md)
+* [WEKApod 3 hardware service](wekapod-3/wekapod-3-hardware-service/README.md)
+  * [Prepare a server for maintenance](wekapod-3/wekapod-3-hardware-service/prepare-a-server-for-maintenance.md)
+  * [Replace a sled](wekapod-3/wekapod-3-hardware-service/replace-a-sled.md)
+  * [Replace a DIMM](wekapod-3/wekapod-3-hardware-service/replace-a-dimm.md)
+  * [Replace a fan](wekapod-3/wekapod-3-hardware-service/replace-a-fan.md)
+  * [Replace a power supply](wekapod-3/wekapod-3-hardware-service/replace-a-power-supply.md)
+  * [Replace a network adapter](wekapod-3/wekapod-3-hardware-service/replace-a-network-adapter.md)
+  * [Replace internal parts](wekapod-3/wekapod-3-hardware-service/replace-internal-parts.md)
+
+## WEKApod 2.X
+
+* [WEKApod Data Platform Appliance overview](wekapod-2.x/overview.md)
+* [WEKApod servers overview](wekapod-2.x/server-overview.md)
+* [Rack installation](wekapod-2.x/rack-installation.md)
+* [WEKApod support process](wekapod-2.x/support.md)
 
 ## AWS Solutions
 
