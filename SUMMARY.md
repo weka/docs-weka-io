@@ -351,7 +351,7 @@
   * [Replace a fan](wekapod-3/wekapod-3-hardware-service/replace-a-fan.md)
   * [Replace a power supply](wekapod-3/wekapod-3-hardware-service/replace-a-power-supply.md)
   * [Replace a network adapter](wekapod-3/wekapod-3-hardware-service/replace-a-network-adapter.md)
-  * [Replace internal parts](wekapod-3/wekapod-3-hardware-service/replace-internal-parts.md)
+  * [Replace M.2 drives](wekapod-3/wekapod-3-hardware-service/replace-m-2-drives.md)
 
 ## WEKApod 2.X
 

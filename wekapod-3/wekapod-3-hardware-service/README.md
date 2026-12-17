@@ -20,4 +20,4 @@ Most hardware work needs NeuralMesh software steps before and after the physical
 * [replace-a-fan.md](replace-a-fan.md "mention")
 * [replace-a-power-supply.md](replace-a-power-supply.md "mention")
 * [replace-a-network-adapter.md](replace-a-network-adapter.md "mention")
-* [replace-internal-parts.md](replace-internal-parts.md "mention")
+* [replace-m-2-drives.md](replace-m-2-drives.md "mention")

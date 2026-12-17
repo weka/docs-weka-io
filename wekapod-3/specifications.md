@@ -32,7 +32,7 @@ description: >-
 | Item            | Nitro                                         | Prime                                                                                             | Protocol                                      |
 | --------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Processor       | 1 x Intel Xeon 6710E, 64 cores                | 1 x Intel Xeon 6710E, 64 cores                                                                    | 1 x Intel Xeon 6710E, 64 cores                |
-| Memory          | 512 GB DDR5 (8 x 64 GB)                       | 512 GB DDR5 (8 x 64 GB), or 1 TB DDR5 (8 x 128 GB). Prime servers with 122 TB drives require 1 TB | 256 GB DDR5 (4 x 64 GB)                       |
+| Memory          | 512 GB DDR5 (8 x 64 GB)                       | 512 GB DDR5 (8 x 64 GB), or 1 TB DDR5 (8 x 128 GB). Prime servers with 122.88 TB drives require 1 TB | 256 GB DDR5 (4 x 64 GB)                       |
 | Network adapter | 1 x NVIDIA ConnectX-8 (CX8), dual-port 400G   | 1 x NVIDIA ConnectX-8 (CX8), dual-port 400G                                                       | 2 x NVIDIA ConnectX-8 (CX8), dual-port 400G   |
 | Drive bays      | 14 NVMe                                       | 14 NVMe                                                                                           | None (diskless)                               |
 | Drive type      | E3.S or E3.L, all TLC                         | E3.S or E3.L, mixed QLC and TLC, managed by AlloyFlash                                            | Not applicable                                |
@@ -47,14 +47,14 @@ Do not mix x4 and x8 DIMMs in a server. Do not mix DIMM densities or frequencies
 
 The front drive trays are E3.L trays. An adapter in each tray holds an E3.S drive. To convert a tray, see Customer-replaceable parts.
 
-| Model       | Drives in each server                   |
-| ----------- | --------------------------------------- |
-| Nitro 8TB   | 7 or 14 x 8 TB TLC                      |
-| Nitro 15TB  | 7 or 14 x 15 TB TLC                     |
-| Nitro 30TB  | 7 or 14 x 30 TB TLC                     |
-| Prime 30TB  | 6 to 13 x 30 TB QLC and 1 x 6.4 TB TLC  |
-| Prime 61TB  | 6 to 13 x 61 TB QLC and 1 x 6.4 TB TLC  |
-| Prime 122TB | 6 to 13 x 122 TB QLC and 1 x 6.4 TB TLC |
+| Model       | Drives in each server                      |
+| ----------- | ------------------------------------------ |
+| Nitro 8TB   | 7 or 14 x 7.68 TB TLC                      |
+| Nitro 15TB  | 7 or 14 x 15.36 TB TLC                     |
+| Nitro 30TB  | 7 or 14 x 30.72 TB TLC                     |
+| Prime 30TB  | 6 to 13 x 30.72 TB QLC and 1 x 6.4 TB TLC  |
+| Prime 61TB  | 6 to 13 x 61.44 TB QLC and 1 x 6.4 TB TLC  |
+| Prime 122TB | 6 to 13 x 122.88 TB QLC and 1 x 6.4 TB TLC |
 
 ## Packaging
 
