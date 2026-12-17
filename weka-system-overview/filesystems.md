@@ -107,7 +107,7 @@ In addition to the capacity constraints, each filesystem in WEKA has specific li
 
 WEKA carefully tracks metadata units in RAM. If the metadata units approach the RAM limit, they are intelligently paged to the SSD, triggering alerts. This proactive measure allows administrators sufficient time to increase system resources while sustaining IO operations with minimal performance impact.
 
-By default, the metadata limit linked to a filesystem correlates with the filesystem's SSD size. However, users have the flexibility to override this default by defining a filesystem-specific `max-files` parameter. This logical limit empowers administrators to regulate filesystem usage, providing the flexibility to update it as needed.
+By default, the metadata limit linked to a filesystem correlates with the filesystem's SSD size.
 
 The cumulative metadata memory requirements across all filesystems can surpass the server’s RAM capacity. In potential impact scenarios, the system optimizes by paging the least recently used units to disk, ensuring operational continuity with minimal disruption.
 
@@ -115,7 +115,7 @@ The cumulative metadata memory requirements across all filesystems can surpass t
 
 Every metadata unit within the WEKA system demands 4 KB of SSD space (excluding tiered storage) and occupies 20 bytes of RAM.
 
-Throughout this documentation, the restriction on metadata per filesystem is denoted as the `max-files` parameter. This parameter includes the files' count and respective sizes.
+The metadata limit of a filesystem includes the files' count and their respective sizes.
 
 The following table outlines the requisite metadata units based on file size. These specifications apply to files stored on SSDs or tiered to object stores.
 
