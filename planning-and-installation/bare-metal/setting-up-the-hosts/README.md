@@ -296,7 +296,7 @@ The following is an example of configuring `ignore-carrier` on systems that use 
 
 1. Open the `/etc/NetworkManager/NetworkManager.conf` file to edit it.
 2. Under the `[main]` section, add one of the following lines depending on the operating system:
-   * For some versions of Rocky Linux, RHEL, and CentOS: `ignore-carrier=*`
+   * For some versions of Rocky Linux and RHEL: `ignore-carrier=*`
    * For some other versions: `ignore-carrier=<device-name1>,<device-name2>`.\
      Replace `<device-name1>,<device-name2>` with the actual device names you want to apply this setting to.
 
@@ -348,7 +348,7 @@ After configuration, verify the network as described in step 7.
 
 The following steps provide guidance for configuring dual-network links with policy-based routing on Linux systems. Adjust IP addresses and interface names according to your environment.
 
-### **RHEL/Rocky/CentOS routing configuration using the network scripts**
+### **RHEL/Rocky routing configuration using the network scripts**
 
 {% hint style="info" %}
 Network scripts are deprecated in RHEL/Rocky 8. For RHEL/Rocky 8 and onwards, use the Network Manager.
