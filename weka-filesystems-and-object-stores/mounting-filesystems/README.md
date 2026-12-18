@@ -695,7 +695,7 @@ Providing multiple IPs in the \<mgmt-ip> in UDP mode uses their network interfac
 
 ## Mount a filesystem using fstab
 
-Using the fstab (filesystem table) enables automatic remount after a reboot. This applies to stateless clients running on an OS that supports systemd, such as RHEL/CentOS 7.2 and up, Ubuntu 16.04 and up, and Amazon Linux 2 LTS.
+Using the fstab (filesystem table) enables automatic remount after a reboot. This applies to stateless clients running on an OS that supports systemd, such as RHEL, Rocky Linux, and Ubuntu.
 
 #### Before you begin
 
@@ -748,7 +748,7 @@ Autofs allows filesystems to be mounted dynamically when accessed and unmounted 
 #### Procedure
 
 1. **Install autofs on the server:** Install the autofs package based on your operating system:
-   *   **For Red Hat or CentOS**:
+   *   **For RHEL or Rocky Linux**:
 
        ```
        yum install -y autofs
