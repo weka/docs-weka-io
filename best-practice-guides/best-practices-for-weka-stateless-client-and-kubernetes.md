@@ -69,6 +69,8 @@ cpuManagerPolicyOptions:
 
 This is a high-priority setting. You must configure the WEKA agent to avoid modifying Kubernetes cgroup settings. This allows Kubernetes to manage its own cgroups without interference.
 
+This setting applies only when WEKA uses cgroups v1. When WEKA uses cgroups v2, the `isolate_cpusets` parameter has no effect, and you can skip this procedure.
+
 **Procedure**
 
 1. Open the `/etc/wekaio/service.conf` file.
