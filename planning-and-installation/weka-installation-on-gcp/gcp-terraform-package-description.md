@@ -110,7 +110,6 @@ To deploy a private network, the parameter `private_network = true` on the `setu
 Depending on the required network topology, the following parameters are optional for private networking:
 
 * To download the WEKA release from a local bucket, set the local bucket location in the `install_weka_url` parameter on the `deploy_weka` module level.
-* For Centos7 only, a distributive repository is required to download kernel headers and additional build software. To auto-configure yum to use a distributive repository, run `yum_repo_server`.
 * If a custom image is required, use `source_image_id`.
 
 ## Object store integration
