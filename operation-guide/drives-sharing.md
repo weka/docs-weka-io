@@ -212,7 +212,7 @@ The following provides guidelines for planning SSD Proxy resources and ensures v
 Example configuration:
 
 * 10 physical drives × 30 TB each → 300 TB raw capacity
-* 5 VIDs per drive × 5 TB each → 250 TB allocated
+* 5 TB per VID × 5 VIDs per drive × 10 drives → 250 TB allocated
 * Remaining: 50 TB reserved for future growth
 
 Memory requirements:
