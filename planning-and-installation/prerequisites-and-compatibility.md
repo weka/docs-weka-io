@@ -290,32 +290,32 @@ The following NVIDIA BlueField adapters are supported in NIC mode for clients on
 * NVIDIA BlueField-3
 * NVIDIA BlueField-4
 
-### OFED drivers
+### DOCA and OFED drivers <a href="#ofed-drivers" id="ofed-drivers"></a>
 
-OFED is not required for standard Ethernet deployments. OFED is required only when using LACP on a single NIC with dual ports to enable load balancing between the ports, on adapters that support LACP load balancing (CX-6 DX, CX-7-ETH dual-port, CX-8, and BlueField-4). This requirement is driven by the NIC networking stack, not by WEKA.
+DOCA-OFED, the OFED drivers in NVIDIA DOCA, is not required for standard Ethernet deployments. It is required only when using LACP on a single NIC with dual ports to enable load balancing between the ports, on adapters that support LACP load balancing (CX-6 DX, CX-7-ETH dual-port, CX-8, and BlueField-4). This requirement is driven by the NIC networking stack, not by WEKA.
 
 {% hint style="info" %}
-OFED is not a WEKA dependency. When required, it is due to NIC driver behavior needed to support LACP load balancing.
+DOCA-OFED is not a WEKA dependency. When required, it is due to NIC driver behavior needed to support LACP load balancing.
 {% endhint %}
 
 ### Ethernet drivers and configurations
 
 {% tabs %}
 {% tab title="Ethernet drivers" %}
-**Supported Mellanox OFED versions for the Ethernet NICs:**
+**Supported NVIDIA DOCA versions, including their OFED drivers:**
+
+* 3.5.0
+* 3.2.3
+
+**Earlier Mellanox OFED versions supported for the Ethernet NICs:**
 
 * 24.10
 * 24.04
 * 23.10
 * 23.04
 
-**Supported NVIDIA DOCA versions, including their OFED drivers:**
-
-* 3.5.0
-* 3.2.3
-
 {% hint style="info" %}
-Qualify a newer OFED version before you deploy it. NVIDIA maintains backward compatibility for its hardware, and a version later than those listed becomes supported once it is qualified with a WEKA release.
+Qualify a newer DOCA or OFED version before you deploy it. NVIDIA maintains backward compatibility for its hardware, and a version later than those listed becomes supported once it is qualified with a WEKA release.
 {% endhint %}
 
 **Supported ENA drivers:**
@@ -368,20 +368,20 @@ When assigning a network device to the WEKA system, no other application can cre
 
 {% tabs %}
 {% tab title="InfiniBand drivers" %}
-WEKA supports the following NVIDIA major OFED versions for the InfiniBand adapters:
+**Supported NVIDIA DOCA versions, including their OFED drivers:**
+
+* 3.5.0
+* 3.2.3
+
+**Earlier NVIDIA major OFED versions supported for the InfiniBand adapters:**
 
 * 24.10
 * 24.04
 * 23.10
 * 23.04
 
-**Supported NVIDIA DOCA versions, including their OFED drivers:**
-
-* 3.5.0
-* 3.2.3
-
 {% hint style="info" %}
-Qualify a newer OFED version before you deploy it. NVIDIA maintains backward compatibility for its hardware, and a version later than those listed becomes supported once it is qualified with a WEKA release.
+Qualify a newer DOCA or OFED version before you deploy it. NVIDIA maintains backward compatibility for its hardware, and a version later than those listed becomes supported once it is qualified with a WEKA release.
 {% endhint %}
 {% endtab %}
 
