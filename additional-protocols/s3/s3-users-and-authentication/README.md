@@ -59,6 +59,7 @@ Access to the S3 API requires an attached IAM policy. Local users also require t
 * **Policy types:** Attach a predefined policy or a custom policy created with the [AWS Policy Generator](https://awspolicygen.s3.amazonaws.com/policygen.html).
 * **Policy size:** Each IAM policy is limited to 2,048 bytes, including spaces and line breaks. If you need more, split the rules across several policies and attach them together. The user or group gets the combined permissions of all attached policies.
 * **Identity mapping:** Use `--posix-uid` and `--posix-gid` to control the POSIX ownership of objects created by local S3 users.
+* **Directory ownership:** By default, directories that an S3 upload creates are owned by `root:root`, while the uploaded object gets the user's UID and GID. To assign the user's UID and GID to these directories too, contact the [Customer Success Team](../../../support/getting-support-for-your-weka-system.md).
 
 ## Manage S3 credentials
 
