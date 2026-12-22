@@ -140,6 +140,10 @@ For custom kernel certification, contact the [Customer Success Team](../support/
 - To set the SELinux security context for files, use the `-o acl` in the mount command, and define the `wekafs` to use extended attributes in the SELinux policy configuration (`fs_use_xattr`).
 - The maximum size for the Extended Attributes (xattr) is limited to 1024. This attribute is crucial in supporting Access Control Lists (ACL) and Alternate Data Streams (ADS) in SMB. Given its finite capacity, exercise caution when using ACLs and ADS on a filesystem using SELinux.
 {% endhint %}
+
+**Kernel live patching**
+
+* Supported on backends and clients, for live patches that your Linux vendor supplies for the installed kernel.
 {% endtab %}
 {% endtabs %}
 
