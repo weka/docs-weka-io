@@ -36,7 +36,7 @@ The Cluster Admin can attach to an S3 user one of the following:
 To create a custom policy, you can use _AWS Policy Generator_ and select `IAM Policy` as the policy type and `Amazon S3` as the AWS service.&#x20;
 
 {% hint style="info" %}
-The IAM policy size is limited to 2KB. If a larger policy is required, contact the [Customer Success Team](../../../support/getting-support-for-your-weka-system.md).
+Each IAM policy is limited to 2,048 bytes, including spaces and line breaks. If you need more, split the rules across several policies and attach them together. The user gets the combined permissions of all attached policies.
 {% endhint %}
 
 **Related information**

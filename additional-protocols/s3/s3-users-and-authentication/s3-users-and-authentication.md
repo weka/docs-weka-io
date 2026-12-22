@@ -129,7 +129,15 @@ Use the following command line to attach an IAM policy to an S3 user:‌
 
 **Parameters**
 
-<table><thead><tr><th width="248">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>policy</code>*</td><td>Name of an existing IAM policy.</td></tr><tr><td><code>user</code>*</td><td>Name of a local WEKA S3 user.</td></tr></tbody></table>
+<table><thead><tr><th width="248">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>policy</code>*</td><td>Name of an existing IAM policy. To attach several policies, enter a comma-separated list without spaces, up to 128 characters in total.</td></tr><tr><td><code>user</code>*</td><td>Name of a local WEKA S3 user.</td></tr></tbody></table>
+
+Attaching replaces all policies already attached to the user. To add a policy, enter the existing policies and the new one.
+
+**Example**
+
+```bash
+weka s3 policy attach policy-rw,policy-ro alice
+```
 
 ## Detach a policy from an S3 user <a href="#creating-a-new-iam-policies-1" id="creating-a-new-iam-policies-1"></a>
 
@@ -142,6 +150,8 @@ Use the following command line to detach an IAM policy from an S3 user:‌‌
 **Parameters**
 
 <table><thead><tr><th width="247">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>user</code>*</td><td>Name of a local WEKA S3 user.</td></tr></tbody></table>
+
+Detaching removes all policies attached to the user. To remove only one, attach the list again without it.
 
 ## Generate a temporary security token
 
