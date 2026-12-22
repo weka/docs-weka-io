@@ -107,6 +107,7 @@ The following standard S3 APIs are supported for bucket and object management:
 | Maximum length of an object tag value                                            | 256 characters                                       |
 | Maximum connections per server                                                   | 2048                                                 |
 | Maximum length of an S3 IAM user policy                                          | 2048                                                 |
+| Maximum length of the list of policy names attached to a user or group           | 128 characters                                       |
 | Maximum number of S3 IAM user policies                                           | 1024                                                 |
 | Maximum number of S3 regular users                                               | 1024                                                 |
 | Maximum number of S3 service accounts                                            | 5000                                                 |
