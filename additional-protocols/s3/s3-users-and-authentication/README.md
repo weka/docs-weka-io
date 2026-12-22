@@ -61,7 +61,7 @@ Access to the S3 API requires an attached IAM policy. Local users also require t
 * **Local users:** A local user needs the **S3** role and an attached S3 IAM policy before using the S3 API.
 * **LDAP users:** An LDAP user needs an attached S3 IAM policy before using the S3 API.
 * **Policy types:** Attach a predefined policy or a custom policy created with the [AWS Policy Generator](https://awspolicygen.s3.amazonaws.com/policygen.html).
-* **Policy size:** IAM policies are limited to 2 KB. Contact the [Customer Success Team](../../../support/getting-support-for-your-weka-system.md) if you need a larger policy.
+* **Policy size:** Each IAM policy is limited to 2,048 bytes, including spaces and line breaks. If you need more, split the rules across several policies and attach them together. The user or group gets the combined permissions of all attached policies.
 * **Identity mapping:** Use `--posix-uid` and `--posix-gid` to control the POSIX ownership of objects created by local S3 users.
 
 ## Manage S3 credentials
@@ -104,7 +104,7 @@ Run the appropriate command based on the required credential action:
 *   Detach an S3 policy and preserve credentials:
 
     ```bash
-    weka s3 policy detach <policy> <user>
+    weka s3 policy detach <user>
     ```
 
 ## Admin behavior
