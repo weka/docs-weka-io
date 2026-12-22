@@ -97,16 +97,22 @@ weka s3 policy attach <policy-name> [<user>] [--group <string>] [--user <string>
 
 | Parameter           | Description                                                          |
 | ------------------- | -------------------------------------------------------------------- |
-| `policy-name`\*     | Name of the policy to attach.                                        |
+| `policy-name`\*     | Name of the policy to attach. To attach several policies, enter a comma-separated list without spaces, up to 128 characters in total. |
 | `user`              | User name to attach the policy to (alternative to --user).           |
 | `--group` \<string> | Group name to attach the policy to (mutually exclusive with --user). |
 
 If the user does not already have S3 credentials, the system creates them automatically when the policy is attached. The secret key is displayed once and must be saved immediately.
 
-**Example**
+Attaching replaces all policies already attached to the user or group. To add a policy, enter the existing policies and the new one.
+
+**Examples**
 
 ```bash
 weka s3 policy attach readwrite alice
+```
+
+```bash
+weka s3 policy attach policy-rw,policy-ro alice
 ```
 
 ## Detach a policy from an S3 user
@@ -125,6 +131,8 @@ weka s3 policy detach [<user>] [--group <string>] [--user <string>]
 | ------------------- | ---------------------------------------------------------------------- |
 | `user`              | User name to detach the policy from (alternative to --user).           |
 | `--group` \<string> | Group name to detach the policy from (mutually exclusive with --user). |
+
+Detaching removes all policies attached to the user or group. To remove only one, attach the list again without it.
 
 Detaching a policy removes S3 data access, but keeps the existing S3 access key and secret key. If you later attach any S3 policy again, the same key pair is used.
 
