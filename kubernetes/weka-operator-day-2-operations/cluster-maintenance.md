@@ -1,7 +1,8 @@
 ---
 description: >-
-  Perform day-2 configuration updates, token rotation, trace management, and
-  planned maintenance operations on a running WEKA Operator deployment.
+  Perform day-2 configuration updates, token and password rotation, trace
+  management, and planned maintenance operations on a running WEKA Operator
+  deployment.
 ---
 
 # Cluster maintenance
@@ -12,16 +13,17 @@ Version upgrades for the WEKA Operator, WekaCluster, and WekaClient are covered 
 
 **Tasks**
 
-| Task                                                                                                            | Description                                                                                  |
-| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [Update WekaCluster configuration](cluster-maintenance.md#update-wekacluster-configuration)                     | Modify memory, tolerations, driver service, and image pull secret settings.                  |
-| [Update WekaClient configuration](cluster-maintenance.md#update-wekaclient-configuration)                       | Modify client-side memory, ports, cores, tolerations, and authentication settings.           |
-| [Enable automatic pod rotation](cluster-maintenance.md#enable-automatic-pod-rotation)                           | Let the operator replace outdated backend pods automatically after a configuration change.   |
-| [Rotate pods manually](cluster-maintenance.md#rotate-pods-manually)                                             | Restart outdated WekaContainer pods when automatic pod rotation is disabled.                 |
-| [Rotate the WekaClient join token](cluster-maintenance.md#rotate-the-wekaclient-join-token)                     | Generate a new join token and update the Kubernetes secret before the current token expires. |
-| [Configure trace retention](cluster-maintenance.md#configure-trace-retention)                                   | Set trace retention limits on a Kubernetes-managed WEKA cluster.                             |
-| [Pause and resume a cluster for maintenance](cluster-maintenance.md#pause-and-resume-a-cluster-for-maintenance) | Halt all cluster I/O gracefully for a planned maintenance window.                            |
-| [Cancel a cluster deletion](cluster-maintenance.md#cancel-a-cluster-deletion)                                   | Recover a cluster before the graceful destroy period expires.                                |
+| Task                                                                                                                | Description                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [Update WekaCluster configuration](cluster-maintenance.md#update-wekacluster-configuration)                         | Modify memory, tolerations, driver service, and image pull secret settings.                  |
+| [Update WekaClient configuration](cluster-maintenance.md#update-wekaclient-configuration)                           | Modify client-side memory, ports, cores, tolerations, and authentication settings.           |
+| [Enable automatic pod rotation](cluster-maintenance.md#enable-automatic-pod-rotation)                               | Let the operator replace outdated backend pods automatically after a configuration change.   |
+| [Rotate pods manually](cluster-maintenance.md#rotate-pods-manually)                                                 | Restart outdated WekaContainer pods when automatic pod rotation is disabled.                 |
+| [Rotate the WekaClient join token](cluster-maintenance.md#rotate-the-wekaclient-join-token)                         | Generate a new join token and update the Kubernetes secret before the current token expires. |
+| [Rotate the admin and operator user passwords](cluster-maintenance.md#rotate-the-admin-and-operator-user-passwords) | Change the cluster administrator passwords and update their Kubernetes Secrets.              |
+| [Configure trace retention](cluster-maintenance.md#configure-trace-retention)                                       | Set trace retention limits on a Kubernetes-managed WEKA cluster.                             |
+| [Pause and resume a cluster for maintenance](cluster-maintenance.md#pause-and-resume-a-cluster-for-maintenance)     | Halt all cluster I/O gracefully for a planned maintenance window.                            |
+| [Cancel a cluster deletion](cluster-maintenance.md#cancel-a-cluster-deletion)                                       | Recover a cluster before the graceful destroy period expires.                                |
 
 ***
 
@@ -604,6 +606,125 @@ kubectl delete pod -n csi-wekafs <csi-pod-name>
 * Limit access to token generation commands to authorized personnel.
 * Rotate tokens regularly as part of your security policy.
 * Monitor and audit secret access and modifications.
+
+***
+
+## Rotate the admin and operator user passwords
+
+Change the passwords of the two cluster administrator users, and update their Kubernetes Secrets.
+
+| User                 | Secret                        | Used by                                 |
+| -------------------- | ----------------------------- | --------------------------------------- |
+| `weka<id>`           | `weka-cluster-<cluster-name>` | You, to administer the cluster          |
+| `weka-operator-<id>` | `weka-operator-<cluster-uid>` | The operator and the cluster containers |
+
+`<id>` is the last segment of the cluster UID. These procedures do not change the client user (Secret `weka-client-<cluster-name>`) or the CSI user (Secret `weka-csi-<cluster-name>`).
+
+Rotate the admin user password first. It gives you an administrator sign-in for recovery if the operator user rotation fails.
+
+**Before you begin**
+
+* WEKA Operator v1.17.0 or later.
+* `kubectl` access to the namespace of the WekaCluster.
+* A different new password for each user. Each has at least 8 characters, one uppercase letter, one lowercase letter, and one number or special character. Do not use `"` or `\`.
+* If the WekaCluster sets `spec.adminCredentialsSecretRef`, use the name of that Secret instead of `weka-cluster-<cluster-name>`.
+
+#### Rotate the admin user password
+
+Set the new password in the admin Secret. The operator applies it to the cluster.
+
+**Procedure**
+
+1.  Enter the new admin password. The input is hidden.
+
+    ```bash
+    read -rs PW
+    ```
+2.  Write the password to the admin Secret:
+
+    ```bash
+    kubectl patch secret weka-cluster-<cluster-name> -n <namespace> --type merge -p "{\"stringData\":{\"password\":\"$PW\"}}"
+    ```
+3.  Get the version of the admin Secret:
+
+    ```bash
+    kubectl get secret weka-cluster-<cluster-name> -n <namespace> -o jsonpath='{.metadata.uid}/{.metadata.resourceVersion}'
+    ```
+4.  Get the version that the operator applied:
+
+    ```bash
+    kubectl get wekacluster <cluster-name> -n <namespace> -o jsonpath='{.status.conditions[?(@.type=="AdminCredentialsSynced")].message}'
+    ```
+
+    The value matches the one from step 3, typically within a minute. If it does not match, repeat this step. If the output is an error message, correct the error that it describes.
+5. Sign in to the NeuralMesh GUI with the admin username and the new password.
+
+#### Rotate the operator user password
+
+Change the password in the cluster, and then update the operator Secret.
+
+**Procedure**
+
+1.  Get the cluster UID:
+
+    ```bash
+    kubectl get wekacluster <cluster-name> -n <namespace> -o jsonpath='{.metadata.uid}'
+    ```
+2.  Get the operator username. The command decodes the value from the Secret.
+
+    ```bash
+    kubectl get secret weka-operator-<cluster-uid> -n <namespace> -o jsonpath='{.data.username}' | base64 -d; echo
+    ```
+
+    Example output: `weka-operator-3f9c********`
+3.  Get the current operator password. The command decodes the value from the Secret.
+
+    ```bash
+    kubectl get secret weka-operator-<cluster-uid> -n <namespace> -o jsonpath='{.data.password}' | base64 -d; echo
+    ```
+
+    Example output: `Xk7p****************`
+4.  List the pods, and note the name of a backend pod:
+
+    ```bash
+    kubectl get pods -n <namespace>
+    ```
+5.  In a second terminal, enter the new operator password. The input is hidden.
+
+    ```bash
+    read -rs PW
+    ```
+6.  In the second terminal, paste the following command, but do not press **Enter**:
+
+    ```bash
+    kubectl patch secret weka-operator-<cluster-uid> -n <namespace> --type merge -p "{\"stringData\":{\"password\":\"$PW\"}}"
+    ```
+7.  In the first terminal, open a shell in the backend pod:
+
+    ```bash
+    kubectl exec -it <backend-pod> -n <namespace> -- bash
+    ```
+8.  In the pod shell, change the operator password, and then continue to step 9 immediately:
+
+    ```bash
+    weka user passwd
+    ```
+
+    At the prompts, enter the password from step 3, and then the password from step 5 twice.
+
+    <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p>Until the pods read the new password from the Secret, sign-ins with the old password fail. After five failed sign-ins (default), the operator user is locked for two minutes (default).</p></div>
+9.  In the second terminal, press **Enter** to update the Secret.
+
+    The passwords that you enter in steps 5 and 8 must be identical. If they differ, repeat steps 5, 6, and 9 with the password from step 8.
+
+    The pods read the new password from the Secret, typically within a minute, without a restart.
+10. In the pod shell, verify that the command authenticates:
+
+    ```bash
+    weka status
+    ```
+
+    If authentication fails or the user is locked, wait, and then repeat this step.
 
 ***
 
