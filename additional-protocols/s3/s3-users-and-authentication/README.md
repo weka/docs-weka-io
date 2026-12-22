@@ -14,6 +14,8 @@ When accessing data with S3 and other protocols (such as POSIX), you can control
 
 Use `--posix-uid` and `--posix-gid` flags for a local user with an S3 user role.
 
+By default, directories that an S3 upload creates are owned by `root:root`, while the uploaded object gets the user's UID and GID. To assign the user's UID and GID to these directories too, contact the [Customer Success Team](../../../support/getting-support-for-your-weka-system.md).
+
 {% hint style="info" %}
 The S3 user name and password serve as the S3 access key and secret key, respectively.&#x20;
 {% endhint %}
