@@ -130,6 +130,13 @@ For custom kernel certification, contact the [Customer Success Team](https://doc
 - The maximum size for the Extended Attributes (xattr) is limited to 1024. This attribute is crucial in supporting Access Control Lists (ACL) and Alternate Data Streams (ADS) in SMB. Given its finite capacity, exercise caution when using ACLs and ADS on a filesystem using SELinux.
 {% endhint %}
 
+#### Kernel live patching
+
+* Supported on backends and clients, for live patches that your Linux vendor supplies for the installed kernel.
+* A live patch applies a security fix to the running kernel without a reboot.
+* You can apply a patch while the server is serving IO. In WEKA tests, bandwidth on the server being patched dropped by up to 20% for a few seconds.
+* For the procedure, see the documentation from [Red Hat](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_monitoring_and_updating_the_kernel/applying-patches-with-kernel-live-patching), [Canonical](https://ubuntu.com/security/livepatch), and [SUSE](https://www.suse.com/products/live-patching/).
+
 #### cgroups
 
 * WEKA backends and clients that serve protocols must be deployed on a supported OS with **cgroupsV1**.
