@@ -140,3 +140,4 @@ Ensure `auditd` is installed and active. Configure rules to capture the followin
 
 * **Software updates:** Ensure updates and patches are installed.
 * **Compatibility check:** Before applying OS updates (Kernel, OS, OFED packages), explicitly verify they remain compatible with the installed version of WEKA.
+* **Kernel live patching:** A live patch applies a security fix to the running kernel without a reboot. Use the patches that your Linux vendor supplies for the installed kernel. You can apply a patch while the server is serving IO. In WEKA tests, bandwidth on the server being patched dropped by up to 20% for a few seconds. For the procedure, see the documentation from [Red Hat](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_monitoring_and_updating_the_kernel/applying-patches-with-kernel-live-patching), [Canonical](https://ubuntu.com/security/livepatch), and [SUSE](https://www.suse.com/products/live-patching/).
