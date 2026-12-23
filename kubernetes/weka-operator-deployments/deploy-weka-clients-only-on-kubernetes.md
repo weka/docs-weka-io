@@ -321,7 +321,7 @@ kubectl apply -f storageclass.yaml
 ```
 
 4. Create a PVC that uses the StorageClass, and verify that its status is `Bound`.\
-   For PVC examples, see [Dynamic and static provisioning](../../appendices/weka-csi-plugin/dynamic-and-static-provisioning.md).
+   For PVC examples, see [Dynamic and static provisioning](../weka-csi-plugin/dynamic-and-static-provisioning.md).
 
 **Related topics**
 

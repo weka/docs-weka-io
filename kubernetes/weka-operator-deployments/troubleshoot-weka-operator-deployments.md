@@ -24,12 +24,12 @@ kubectl describe pod <pod-name> -n <namespace>
 
 <summary>Common pending conditions and resolutions</summary>
 
-| Condition                       | Cause                                                                                                                                                                                        | Resolution                                                                                                                                                                            |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pod blocked on `weka.io/drives` | The operator cannot allocate the required drives for the WekaContainer. Either more drives were requested than are available on the node, or too many `driveContainers` are already running. | Verify that drives are signed and that the number of drives requested in the WekaCluster spec does not exceed those available on the target nodes.                                    |
-| Image pull failure              | The `imagePullSecret` is missing, incorrect, or not present in the target namespace.                                                                                                         | Verify that a valid robot secret for `quay.io` exists in every namespace where WEKA resources are deployed. Each deployment requires a unique secret.                                 |
-| Insufficient resources          | The node does not have enough CPU, memory, or HugePages to schedule the pod.                                                                                                                 | Verify node resource availability and confirm HugePages are configured correctly. See \[Configure HugePages for Kubernetes worker nodes].                                             |
-| No matching node                | The pod's `nodeSelector` does not match any available node labels.                                                                                                                           | See [WekaCluster or WekaClient not creating WekaContainers](https://claude.ai/chat/32ea7d82-ebfc-4f46-808a-3a71f2d67250#wekacluster-or-wekaclient-not-creating-wekacontainers) below. |
+| Condition                       | Cause                                                                                                                                                                                        | Resolution                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pod blocked on `weka.io/drives` | The operator cannot allocate the required drives for the WekaContainer. Either more drives were requested than are available on the node, or too many `driveContainers` are already running. | Verify that drives are signed and that the number of drives requested in the WekaCluster spec does not exceed those available on the target nodes.                  |
+| Image pull failure              | The `imagePullSecret` is missing, incorrect, or not present in the target namespace.                                                                                                         | Verify that a valid robot secret for `quay.io` exists in every namespace where WEKA resources are deployed. Each deployment requires a unique secret.               |
+| Insufficient resources          | The node does not have enough CPU, memory, or HugePages to schedule the pod.                                                                                                                 | Verify node resource availability and confirm HugePages are configured correctly. See \[Configure HugePages for Kubernetes worker nodes].                           |
+| No matching node                | The pod's `nodeSelector` does not match any available node labels.                                                                                                                           | See [WekaCluster or WekaClient not creating WekaContainers](troubleshoot-weka-operator-deployments.md#wekacluster-or-wekaclient-not-creating-wekacontainers) below. |
 
 </details>
 
@@ -175,35 +175,15 @@ kubectl label nodes <node-name> weka.io/supports-backends=true
 kubectl label nodes <node-name> weka.io/supports-clients=true
 ```
 
-4. For CSI issues where the CSI plugin is not functioning, confirm that the `nodeSelector` on the CSI installation and the WekaClient match. A mismatch prevents the CSI node plugin from running on the same nodes as the WEKA client pods.
+4. For CSI issues, see CSI not functioning.
 
 ### CSI not functioning
 
-**Symptom:** Persistent Volume Claims are not being provisioned or mounted.
+**Symptom:** Persistent Volume Claims are not provisioned or mounted.
 
-**Cause:** The `nodeSelector` on the CSI installation and the WekaClient do not match, preventing the CSI node plugin from co-locating with the WEKA client pods.
+**Cause:** The embedded CSI plugin is not deployed for the WekaClient, or the CSI node pods do not run on the workload nodes.
 
-**Procedure**
-
-1. Retrieve the `nodeSelector` from the WekaClient:
-
-```bash
-kubectl get wekaclient <client-name> -o jsonpath='{.spec.nodeSelector}'
-```
-
-2. Retrieve the `nodeSelector` from the CSI node plugin DaemonSet:
-
-```bash
-kubectl get daemonset -n <csi-namespace> -o jsonpath='{.spec.template.spec.nodeSelector}'
-```
-
-3. Ensure both selectors match. Update the CSI configuration or WekaClient spec to align them.
-4. Verify that the CSI node pods are running on the same nodes as the WekaClient pods:
-
-```bash
-kubectl get pods -n <csi-namespace> -o wide
-kubectl get pods -n <namespace> -l app=weka-client -o wide
-```
+**Procedure:** Check the CSI conditions of the WekaClient and the CSI pods. See [troubleshooting.md](../weka-csi-plugin/troubleshooting.md "mention").
 
 ### CSI volume ownership or metrics not as expected
 
@@ -240,7 +220,7 @@ For the configuration attributes and default values, see [Configure operator-wid
 
 **Related topics**
 
-[WekaCluster and WekaContainer lifecycle](wekacluster-and-wekacontainer-lifecycle.md)
+[wekacluster-and-wekacontainer-lifecycle.md](wekacluster-and-wekacontainer-lifecycle.md "mention")
 
 [weka-operator-driver-management.md](weka-operator-driver-management.md "mention")
 
