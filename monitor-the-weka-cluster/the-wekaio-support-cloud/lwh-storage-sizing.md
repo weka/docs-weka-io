@@ -13,7 +13,7 @@ description: >-
 * Add 40 GiB for events, queues, and databases.
 * Size for the retention window plus one month. VictoriaMetrics removes complete monthly partitions.
 
-Each process runs on one CPU core, so the monitored process count is the number of cores used on the cluster backends for the Management, Frontend, Compute, and Drives roles, plus the cores used on the clients. This is the same count that `wekaNodesMonitored` takes.
+Each process runs on one CPU core, so the monitored process count is the number of cores used on the cluster backends for the Management, Frontend, Compute, and Drives roles, plus the cores used on the clients. This is the same count that `wekaProcessesMonitored` takes.
 
 ## Storage requirements by process count
 
@@ -80,18 +80,18 @@ Values include approximately 40 GiB for events, queues, and databases.
 
 Resource presets use the expected monitored process count:
 
-| Preset | wekaNodesMonitored (processes) | /opt/wekahome/data @ 30-day retention |
+| Preset | wekaProcessesMonitored | /opt/wekahome/data @ 30-day retention |
 | --- | --- | --- |
-| `small` | ≤ 1,000 | up to ~1 TiB |
-| `medium` | 1,000 – 5,000 | ~1 – 5 TiB |
-| `large` | 5,000 – 10,000 | ~5 – 10 TiB |
+| `small` | Fewer than 1,000 | up to ~1 TiB |
+| `medium` | 1,000 – 4,999 | ~1 – 5 TiB |
+| `large` | 5,000 – 9,999 | ~5 – 10 TiB |
 | `xlarge` | 10,000+ | 10 TiB+ |
 
 ## VictoriaMetrics partition behavior
 
 VictoriaMetrics stores data in monthly partitions. It removes a partition only after all data exceeds retention. A 30-day retention period can therefore use one or two months of storage. Peak use occurs immediately after a new month begins.
 
-`wekaNodesMonitored` selects a resource preset. It does not change retention. Set retention with `retentionDays.stats`. The default is 30 days.
+`wekaProcessesMonitored` selects a resource preset. It does not change retention. Set retention with `retentionDays.stats`. The default is 30 days.
 
 ## Events database capacity
 
@@ -107,7 +107,7 @@ Typical deployments use less than the default 20 GiB events volume. Do not disab
 Run `homecli local diagnose` to view VictoriaMetrics `data_size` and monitored process count. Calculate the observed daily rate:
 
 ```
-bytes_per_node_per_day = vmstorage_used ÷ node_count ÷ days_of_data_on_disk
+bytes_per_process_per_day = vmstorage_used ÷ process_count ÷ days_of_data_on_disk
 ```
 
 Measure after several weeks. Adjust capacity using the observed rate. `TimeToFull` provides early warning before storage fills.
