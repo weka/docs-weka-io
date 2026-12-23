@@ -81,7 +81,7 @@ The WekaClient CR defines which nodes run WEKA client processes. The deployment 
 
     The WEKA Client is required to provision PVs and mount WEKA persistent storage.
 * **CSI Controller (Deployment):** Handles CSI requests from the Kubernetes API and provisions PersistentVolumes. Runs on any two nodes (by default) that have a WEKA Client connected to the cluster. Kubernetes binds each provisioned PV to the requesting PersistentVolumeClaim.
-* **CSI Plugin (DaemonSet):** Runs on every worker node that has a WEKA Client and mounts volumes into pods on that node. In embedded mode, the Operator manages this automatically. In standalone mode, you must ensure the CSI Plugin `nodeSelector` matches the WekaClient `nodeSelector`.
+* **CSI Plugin (DaemonSet):** Runs on every worker node that has a WEKA Client and mounts volumes into pods on that node. The Operator schedules it on the WekaClient nodes automatically.
 * **PersistentVolumeClaim (PVC):** A request for storage submitted by an application. Specifies the required capacity and access mode.
 * **PersistentVolume (PV):** The WEKA storage provisioned in response to a PVC. Kubernetes binds the PV to the requesting PVC, making it available to the application.
 
@@ -95,16 +95,18 @@ This diagram shows the separate-cluster deployment model. The WEKA Operator proc
 
 Starting with Operator v1.7.0, the CSI plugin runs in embedded mode, managed directly by the operator as part of the WekaClient CR. This removes the need to install the WEKA CSI Plugin as a separate Helm chart and eliminates manual lifecycle management.
 
-Embedded mode supports a subset of CSI features and configuration options, which covers most deployment scenarios. In specific cases, the WEKA Customer Success team may recommend using the standalone CSI plugin instead.
+Standalone installation of the CSI plugin using the `csi-wekafs` Helm chart is deprecated.
+
+Starting with Operator v1.16.4, the embedded CSI plugin is enabled by default.
 
 The CSI plugin requires WEKA client processes on the same nodes. Client pods must be running before the CSI plugin provisions or mounts volumes.
 
-For instructions on switching from standalone to embedded mode, see [migrate-standalone-csi-to-weka-operator-embedded.md](migrate-standalone-csi-to-weka-operator-embedded.md "mention").
+For instructions on switching from standalone to embedded mode, see [migrate-standalone-csi-to-weka-operator-embedded.md](../weka-csi-plugin/migrate-standalone-csi-to-weka-operator-embedded.md "mention").
 
 {% hint style="info" %}
 When the WEKA backend runs as a WekaCluster on the same Kubernetes cluster, embedded CSI can automatically provision storage classes. When connecting to an external WEKA backend, storage classes must be configured manually.
 
-To connect a WekaClient to an in-cluster WekaCluster, set `targetCluster` in the WekaClient spec to reference the WekaCluster resource.
+To connect a WekaClient to an in-cluster WekaCluster, set `targetCluster` in the WekaClient spec to reference the WekaCluster resource. To connect to an external WEKA cluster, set `joinIpPorts`. Both connection modes support the embedded CSI plugin.
 {% endhint %}
 
 **Related topics**

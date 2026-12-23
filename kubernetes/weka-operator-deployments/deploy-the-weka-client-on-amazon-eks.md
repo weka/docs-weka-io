@@ -38,7 +38,7 @@ Use [Plan system hardware requirements](../../planning-and-installation/bare-met
 
 ### Amazon EKS
 
-Configure IAM roles and node-level resources before deploying the operator.
+Configure IAM roles and node-level resources before deploying the WEKA Operator.
 
 Cluster IAM role policies:
 
@@ -72,7 +72,7 @@ Bare metal instances are recommended for WekaCluster (backend) deployments and f
 
 ### Google GKE
 
-After you create the `weka-operator-system` namespace, create a `gcloud-credentials` Kubernetes secret to grant the operator access to GCP APIs. The operator mounts this secret into the driver-builder pod at `/var/secrets/google` and sets `GOOGLE_APPLICATION_CREDENTIALS=/var/secrets/google/service-account.json`.
+After you create the `weka-operator-system` namespace, create a `gcloud-credentials` Kubernetes secret to grant the WEKA Operator access to GCP APIs. The WEKA Operator mounts this secret into the driver-builder pod at `/var/secrets/google` and sets `GOOGLE_APPLICATION_CREDENTIALS=/var/secrets/google/service-account.json`.
 
 1.  Create a GCP service account key:
 
@@ -167,7 +167,6 @@ helm upgrade --create-namespace \
   --version <weka-operator-version> \
   --set csi.installationEnabled=true \
   --set imagePullSecret=quay-io-robot-secret \
-  --set "nodeAgent.persistencePaths=/mnt/stateful_partition/k8s-weka" \
   --set "gkeCompatibility.gkeServiceAccountSecret=gcloud-credentials" \
   --set "gkeCompatibility.disableDriverSigning=true"
 ```
@@ -175,7 +174,28 @@ helm upgrade --create-namespace \
 GKE-specific notes:
 
 * `gkeCompatibility.disableDriverSigning=true` is required because GKE does not currently support signing WEKA kernel drivers with trusted keys. Enforcement of signed kernel drivers is enabled by default on GKE compute node images and disabled by default on GPU node images.
-* `nodeAgent.persistencePaths=/mnt/stateful_partition/k8s-weka` is required because `/opt` is read-only on GKE nodes. WEKA persistent data must use a writable partition.
+* The node-agent persistence path must be `/mnt/stateful_partition/k8s-weka` because `/opt` is read-only on GKE nodes. Starting with WEKA Operator v1.17.0, set it in the configuration WekaPolicy under `configurationPayload.nodeAgent.persistencePath`, not as a Helm value.
+
+{% hint style="info" %}
+On GKE, after you install the WEKA Operator, set the node-agent persistence path in the configuration WekaPolicy. If a configuration WekaPolicy already exists, add the `nodeAgent` key to it.
+{% endhint %}
+
+```yaml
+apiVersion: weka.weka.io/v1alpha1
+kind: WekaPolicy
+metadata:
+  name: weka-configuration
+  namespace: weka-operator-system
+spec:
+  payload:
+    configurationPayload:
+      nodeAgent:
+        persistencePath: /mnt/stateful_partition/k8s-weka
+```
+
+```bash
+kubectl apply -f weka-configuration.yaml
+```
 
 ## Deploy the WEKA client
 
@@ -191,7 +211,7 @@ kubectl label nodes <node-name> weka.io/supports-clients=true
 
 The `ensure-nics` WekaPolicy configures additional network interfaces for DPDK mode. Skip this step for UDP-only deployments.
 
-On Amazon EKS, the operator creates and attaches NICs automatically. On Oracle OKE, the operator verifies that the required NICs are available. For Google GKE and Azure AKS, pre-create the NICs on the nodes before applying the policy.
+On Amazon EKS, the WEKA Operator creates and attaches NICs automatically. On Oracle OKE, the WEKA Operator verifies that the required NICs are available. For Google GKE and Azure AKS, pre-create the NICs on the nodes before applying the policy.
 
 1.  Create the `ensure-nics.yaml` manifest:
 
@@ -247,9 +267,9 @@ On Amazon EKS, the operator creates and attaches NICs automatically. On Oracle O
     kubectl apply -f weka-client.yaml
     ```
 
-#### 4. Install the CSI plugin
+#### 4. Verify the CSI plugin
 
-If embedded CSI is not enabled, complete the deployment by installing the WEKA CSI plugin. For details, see [WEKA CSI Plugin](../../appendices/weka-csi-plugin/).
+The WEKA Operator deploys the CSI plugin with the WekaClient. Verify that the WekaClient reports the `CsiDeployed` condition as `True`. For details, see the [weka-csi-plugin](../weka-csi-plugin/ "mention") topic.
 
 ## Deploy WekaCluster on Oracle OKE
 

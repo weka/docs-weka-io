@@ -2,9 +2,6 @@
 description: >-
   Learn how to use the Kubernetes Container Storage Interface (CSI) topology
   feature to control where volumes are provisioned based on availability zones.
-metaLinks:
-  alternates:
-    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/d31VKYuUyTvZ9WJaO1Pj
 ---
 
 # Configure topology-aware volume provisioning

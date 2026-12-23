@@ -755,6 +755,6 @@ Manage storage classes where the `volumeType` is set to `weka/v2` and includes a
 
 **Related topic**
 
-[storage-class-configurations.md](../appendices/weka-csi-plugin/storage-class-configurations.md "mention") (for root-squash configuration with CSI)
+[storage-class-configurations.md](../kubernetes/weka-csi-plugin/storage-class-configurations.md "mention") (for root-squash configuration with CSI)
 
 [^1]: Classless Inter-Domain Routing
