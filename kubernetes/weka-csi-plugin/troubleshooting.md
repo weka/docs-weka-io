@@ -75,6 +75,12 @@ When `csi.preventNewWorkloadOnClientContainerNotRunning` is `true` (default), th
 
 An NFS export is missing for the filesystem of the volume. See [nfs-transport-failback.md](nfs-transport-failback.md "mention").
 
+#### PVC deletion fails with HTTP 403 on NFS
+
+Deleting a PersistentVolumeClaim on an NFS-mounted filesystem returns HTTP 403 when the role of the cluster user in the CSI API secret cannot delete NFS permissions. The CSI plugin needs this permission when `manageNfsPermissions` is `true`.
+
+**Resolution:** Upgrade the WEKA cluster to 5.1.31, 6.0.1, or later, where the CSI role can edit and delete NFS permissions.
+
 #### Two CSI drivers after an Operator upgrade
 
 Starting with WEKA Operator v1.16.4, `csi.installationEnabled` defaults to `true`. If a standalone `csi-wekafs` release is still installed, both drivers run. Complete the migration. See [migrate-standalone-csi-to-weka-operator-embedded.md](migrate-standalone-csi-to-weka-operator-embedded.md "mention").

@@ -149,13 +149,25 @@ The Operator restarts the CSI controller and node pods within about a minute. If
 WEKA NFS servers evaluate permissions in list order. If multiple client groups are in use, make sure their IP address ranges do not overlap.
 {% endhint %}
 
-### Move from a standalone NFS CSI installation
+### Migrate from a standalone NFS CSI installation
 
-By default, a standalone `csi-wekafs` installation in NFS mode uses the client group `WekaCSIPluginClients`.
+By default, a standalone `csi-wekafs` installation in NFS mode uses the client group `WekaCSIPluginClients`. The steps to migrate depend on the driver name of that installation.
 
-1. Prepare the client group and exports for the embedded CSI plugin, as described in this topic.
-2. Keep the standalone release until all PVs that it provisioned are migrated or deleted. Existing PVs stay bound to their original CSI driver.
-3.  After the old volumes are gone, remove the remaining exports, rules, and the `WekaCSIPluginClients` client group:
+#### Default driver name
+
+With the default `csi.weka.io` driver name, existing PVs keep working with the embedded CSI plugin. The embedded plugin uses the same client group, so the existing exports keep working.
+
+1. Migrate the installation, which includes uninstalling the standalone release. See [Migrate standalone CSI to WEKA Operator-embedded](migrate-standalone-csi-to-weka-operator-embedded.md). Keep the CSI API secret, which the Helm chart does not manage.
+2. To keep adding node rules and exports automatically, set `manageNfsPermissions: true` in the WekaPolicy.
+
+#### Custom driver name
+
+A driver name has the form `<csiGroup>.weka.io`. To keep a custom name, such as `nfs-csi.weka.io`, set `csiConfig.csiGroup` to the matching value, `nfs-csi`, and then migrate. Set it on the WekaClient that has `useNfs: true`, or on the WekaCluster if that WekaClient uses `targetCluster`.
+
+If you do not set a matching group, existing PVs stay bound to their original CSI driver:
+
+1. Keep the standalone release until all PVs that it provisioned are migrated or deleted.
+2.  After the old volumes are gone, remove the remaining exports, rules, and the client group:
 
     ```bash
     weka nfs permission remove <filesystem> WekaCSIPluginClients --path / -f
@@ -163,4 +175,4 @@ By default, a standalone `csi-wekafs` installation in NFS mode uses the client g
     weka nfs client-group delete WekaCSIPluginClients -f
     ```
 
-If a filesystem is still used by new volumes, add its `k8s-nodes` export before you remove the old one.
+If new volumes still use a filesystem, add its `k8s-nodes` export before you remove the old one.
