@@ -53,12 +53,12 @@ When creating or updating a security policy, the following restrictions apply:
 
 The following table summarizes where each policy type can be attached:
 
-| Policy attributes | Attach to tenant | Attach to filesystem | Attach to join list |
-| --- | --- | --- | --- |
-| IP range only | Yes | Yes | Yes |
-| Roles (with or without IP range) | Yes | No | No |
-| `read-only` or `squash-mode` (with or without IP range) | No | Yes | No |
-| Roles combined with `read-only` or `squash-mode` | Not permitted at creation | Not permitted at creation | Not permitted at creation |
+| Policy attributes                                       | Attach to tenant          | Attach to filesystem      | Attach to join list       |
+| ------------------------------------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| IP range only                                           | Yes                       | Yes                       | Yes                       |
+| Roles (with or without IP range)                        | Yes                       | No                        | No                        |
+| `read-only` or `squash-mode` (with or without IP range) | No                        | Yes                       | No                        |
+| Roles combined with `read-only` or `squash-mode`        | Not permitted at creation | Not permitted at creation | Not permitted at creation |
 
 In addition, a policy already in use by one scope cannot be attached to a different scope:
 
@@ -127,10 +127,10 @@ weka security policy list [--action <security-action>] [--ips <ip-ranges>…] [-
 **Parameters**
 
 | Parameter                     | Description                                                                                                                                |
-| --- | --- |
-| `--action` \<security-action> | Only show policies that match a specific action. |
-| `--ips` \<ip-ranges>… | Only show policies include specific IP address ranges. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--roles` \<user-roles>… | Only show policies naming these user roles. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--action` \<security-action> | Only show policies that match a specific action.                                                                                           |
+| `--ips` \<ip-ranges>…         | Only show policies include specific IP address ranges. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| `--roles` \<user-roles>…      | Only show policies naming these user roles. Multiple values may be supplied separated by commas, or the option may be repeated.            |
 
 ### Display information of a security policy
 
@@ -145,7 +145,7 @@ weka security policy show <policy>
 **Parameters**
 
 | Parameter  | Description                            |
-| --- | --- |
+| ---------- | -------------------------------------- |
 | `policy`\* | Name or ID of security policy to show. |
 
 ### Add a new security policy
@@ -160,16 +160,16 @@ weka security policy add <name> [--action <security-action>] [--anon-gid <uint32
 
 **Parameters**
 
-| Parameter                      | Description                                                                                                                                                                                                |
-| --- | --- |
-| `name`\* | Name of the new security policy. |
-| `--action` \<security-action> | Whether access is granted or denied when the security policy matches. |
-| `--anon-gid` \<uint32> | Anonymous group ID to which accesses are squashed. Default: 65534 |
-| `--anon-uid` \<uint32> | Anonymous user ID to which accesses are squashed. Default: 65534 |
-| `--description` \<string> | Security policy description. |
-| `--ips` \<strings>… | IPs (or ranges of IPs) to which the security policy applies. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--read-only` \<on-off> | The security policy allows read-only mounts only. |
-| `--roles` \<user-roles>… | User roles to which the security policy applies. Used only for administrative interfaces. Multiple values may be supplied separated by commas, or the option may be repeated. |
+| Parameter                      | Description                                                                                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`\*                       | Name of the new security policy.                                                                                                                                                                                         |
+| `--action` \<security-action>  | Whether access is granted or denied when the security policy matches.                                                                                                                                                    |
+| `--anon-gid` \<uint32>         | Anonymous group ID to which accesses are squashed. Default: 65534                                                                                                                                                        |
+| `--anon-uid` \<uint32>         | Anonymous user ID to which accesses are squashed. Default: 65534                                                                                                                                                         |
+| `--description` \<string>      | Security policy description.                                                                                                                                                                                             |
+| `--ips` \<strings>…            | IPs (or ranges of IPs) to which the security policy applies. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                         |
+| `--read-only` \<on-off>        | The security policy allows read-only mounts only.                                                                                                                                                                        |
+| `--roles` \<user-roles>…       | User roles to which the security policy applies. Used only for administrative interfaces. Multiple values may be supplied separated by commas, or the option may be repeated.                                            |
 | `--squash-mode` \<squash-mode> | Dictates whether user and group IDs accessing mounted filesystems are squashed. If 'root' then converts accesses by root (UID 0/GID 0) to the anonymous UID and GID. If 'all', then converts all accesses. Default: none |
 
 {% hint style="info" %}
@@ -199,8 +199,8 @@ weka security policy remove <policy> [--force]
 **Parameters**
 
 | Parameter       | Description                                                     |
-| --- | --- |
-| `policy`\* | Policy ID or name of the policy to remove. |
+| --------------- | --------------------------------------------------------------- |
+| `policy`\*      | Policy ID or name of the policy to remove.                      |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 ### Duplicate an existing security policy
@@ -216,9 +216,9 @@ weka security policy duplicate <policy> <new-name>
 **Parameters**
 
 | Parameter    | Description                               |
-| --- | --- |
-| `policy`\* | Policy ID or name of the policy to clone. |
-| `new-name`\* | Name for the new policy. |
+| ------------ | ----------------------------------------- |
+| `policy`\*   | Policy ID or name of the policy to clone. |
+| `new-name`\* | Name for the new policy.                  |
 
 **Example**
 
@@ -238,23 +238,23 @@ weka security policy update <policy> [--action <security-action>] [--add-ips <ip
 
 **Parameters**
 
-| Parameter                       | Description                                                                                                                                                                                                |
-| --- | --- |
-| `policy`\* | Policy ID or name of policy to update. |
-| `--action` \<security-action> | Whether access is granted or denied when the security policy matches. |
-| `--add-ips` \<ip-ranges>… | IP addresses or ranges to add to the end of the security policy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--add-roles` \<user-roles>… | These user roles are added to the security policy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--anon-gid` \<uint32> | Anonymous group ID to which accesses are squashed. |
-| `--anon-uid` \<uint32> | Anonymous user ID to which accesses are squashed. |
-| `--description` \<string> | Security policy description. |
-| `-f`, `--force` | Force action. Perform this action without further confirmation. |
-| `--ips` \<ip-ranges>… | IPs (or ranges of IPs) to which the security policy applies. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--new-name` \<string> | New name of security policy. |
-| `--read-only` \<on-off> | The security policy allows read-only mounts only. |
-| `--remove-ips` \<ip-ranges>… | IP addresses or IP address ranges to remove from the security policy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--remove-roles` \<user-roles>… | These user roles are removed from the security policy. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--roles` \<user-roles>… | User roles to which the security policy applies. Used only for administrative interfaces. Multiple values may be supplied separated by commas, or the option may be repeated. |
-| `--squash-mode` \<squash-mode> | Dictates whether user and group IDs accessing mounted filesystems are squashed. If 'root' then converts accesses by root (UID 0/GID 0) to the anonymous UID and GID. If 'all', then converts all accesses. Default: none |
+| Parameter                       | Description                                                                                                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `policy`\*                      | Policy ID or name of policy to update.                                                                                                                                                                                   |
+| `--action` \<security-action>   | Whether access is granted or denied when the security policy matches.                                                                                                                                                    |
+| `--add-ips` \<ip-ranges>…       | IP addresses or ranges to add to the end of the security policy. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                     |
+| `--add-roles` \<user-roles>…    | These user roles are added to the security policy. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                                   |
+| `--anon-gid` \<uint32>          | Anonymous group ID to which accesses are squashed.                                                                                                                                                                       |
+| `--anon-uid` \<uint32>          | Anonymous user ID to which accesses are squashed.                                                                                                                                                                        |
+| `--description` \<string>       | Security policy description.                                                                                                                                                                                             |
+| `-f`, `--force`                 | Force action. Perform this action without further confirmation.                                                                                                                                                          |
+| `--ips` \<ip-ranges>…           | IPs (or ranges of IPs) to which the security policy applies. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                         |
+| `--new-name` \<string>          | New name of security policy.                                                                                                                                                                                             |
+| `--read-only` \<on-off>         | The security policy allows read-only mounts only.                                                                                                                                                                        |
+| `--remove-ips` \<ip-ranges>…    | IP addresses or IP address ranges to remove from the security policy. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                |
+| `--remove-roles` \<user-roles>… | These user roles are removed from the security policy. Multiple values may be supplied separated by commas, or the option may be repeated.                                                                               |
+| `--roles` \<user-roles>…        | User roles to which the security policy applies. Used only for administrative interfaces. Multiple values may be supplied separated by commas, or the option may be repeated.                                            |
+| `--squash-mode` \<squash-mode>  | Dictates whether user and group IDs accessing mounted filesystems are squashed. If 'root' then converts accesses by root (UID 0/GID 0) to the anonymous UID and GID. If 'all', then converts all accesses. Default: none |
 
 {% hint style="info" %}
 * Modifying `roles`, `squash-mode`, or `read-only` on a policy may be restricted depending on where the policy is currently attached.
@@ -285,11 +285,11 @@ weka security policy test <policies>… [--ip <ip>] [--join] [--role <user-role>
 
 **Parameters**
 
-| Parameter             | Description                                                         |
-| --- | --- |
-| `policies`\*… | Policies to evaluate, with access verified in the order listed. |
-| `--ip` \<ip> | Use this IP address to evaluate as the source address. |
-| `--join` | Simulate effect of policies when joining the cluster. |
+| Parameter             | Description                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `policies`\*…         | Policies to evaluate, with access verified in the order listed.                                                                          |
+| `--ip` \<ip>          | Use this IP address to evaluate as the source address.                                                                                   |
+| `--join`              | Simulate effect of policies when joining the cluster.                                                                                    |
 | `--role` \<user-role> | Simulate effect of policies on API access from the given user role. Valid values: clusteradmin, tenantadmin, regular, readonly, s3, csi. |
 
 **Example**
@@ -311,9 +311,9 @@ weka security policy join list [--backend] [--client]
 **Parameters**
 
 | Parameter         | Description                  |
-| --- | --- |
+| ----------------- | ---------------------------- |
 | `-b`, `--backend` | Apply to backend containers. |
-| `-c`, `--client` | Apply to client containers. |
+| `-c`, `--client`  | Apply to client containers.  |
 
 ### Set security policies for joining cluster
 
@@ -328,11 +328,11 @@ weka security policy join set <policies>… [--backend] [--client] [--force]
 **Parameters**
 
 | Parameter         | Description                                                   |
-| --- | --- |
-| `policies`\*… | Security policies to apply, by name or ID. |
-| `-b`, `--backend` | Apply to backend containers. |
-| `-c`, `--client` | Apply to client containers. |
-| `-f`, `--force` | Bypass safeguards when updating. May disrupt cluster members. |
+| ----------------- | ------------------------------------------------------------- |
+| `policies`\*…     | Security policies to apply, by name or ID.                    |
+| `-b`, `--backend` | Apply to backend containers.                                  |
+| `-c`, `--client`  | Apply to client containers.                                   |
+| `-f`, `--force`   | Bypass safeguards when updating. May disrupt cluster members. |
 
 ### Attach a security policy when joining cluster
 
@@ -347,11 +347,11 @@ weka security policy join attach <policies>… [--backend] [--client] [--force]
 **Parameters**
 
 | Parameter         | Description                                                   |
-| --- | --- |
-| `policies`\*… | Security policies to apply, by name or ID. |
-| `-b`, `--backend` | Apply to backend containers. |
-| `-c`, `--client` | Apply to client containers. |
-| `-f`, `--force` | Bypass safeguards when updating. May disrupt cluster members. |
+| ----------------- | ------------------------------------------------------------- |
+| `policies`\*…     | Security policies to apply, by name or ID.                    |
+| `-b`, `--backend` | Apply to backend containers.                                  |
+| `-c`, `--client`  | Apply to client containers.                                   |
+| `-f`, `--force`   | Bypass safeguards when updating. May disrupt cluster members. |
 
 {% hint style="info" %}
 Only policies that contain IP ranges only, with no `roles`, `read-only`, or `squash-mode` attributes, can be attached to the join list. Policies already in use by a filesystem or tenant cannot be attached to the join list.
@@ -370,11 +370,11 @@ weka security policy join detach <policies>… [--backend] [--client] [--force]
 **Parameters**
 
 | Parameter         | Description                                                   |
-| --- | --- |
-| `policies`\*… | Security policies to apply, by name or ID. |
-| `-b`, `--backend` | Apply to backend containers. |
-| `-c`, `--client` | Apply to client containers. |
-| `-f`, `--force` | Bypass safeguards when updating. May disrupt cluster members. |
+| ----------------- | ------------------------------------------------------------- |
+| `policies`\*…     | Security policies to apply, by name or ID.                    |
+| `-b`, `--backend` | Apply to backend containers.                                  |
+| `-c`, `--client`  | Apply to client containers.                                   |
+| `-f`, `--force`   | Bypass safeguards when updating. May disrupt cluster members. |
 
 ### Remove all security policies applied when joining cluster
 
@@ -389,9 +389,9 @@ weka security policy join reset [--backend] [--client]
 **Parameters**
 
 | Parameter         | Description                  |
-| --- | --- |
+| ----------------- | ---------------------------- |
 | `-b`, `--backend` | Apply to backend containers. |
-| `-c`, `--client` | Apply to client containers. |
+| `-c`, `--client`  | Apply to client containers.  |
 
 ## Manage tenant-level security policies
 
@@ -423,9 +423,9 @@ The command `weka tenant` also displays the attached policies for each tenant.
 
 **Parameters**
 
-| Parameter | Description |
-| --- | --- |
-| `tenant`* | Tenant name or ID. |
+| Parameter  | Description        |
+| ---------- | ------------------ |
+| `tenant`\* | Tenant name or ID. |
 
 ### Set security policies for a tenant
 
@@ -439,9 +439,9 @@ weka tenant security policy set <tenant> [<policies>]...
 
 **Parameters**
 
-| Parameter | Description |
-| --- | --- |
-| `tenant`* | Tenant name or ID. |
+| Parameter     | Description                                                                     |
+| ------------- | ------------------------------------------------------------------------------- |
+| `tenant`\*    | Tenant name or ID.                                                              |
 | `policies`... | Security policy names or IDs to assign them to the tenant, separated by spaces. |
 
 ### Remove all security policies from a tenant
@@ -457,7 +457,7 @@ weka tenant security policy reset <tenant>
 **Parameters**
 
 | Parameter  | Description                     |
-| --- | --- |
+| ---------- | ------------------------------- |
 | `tenant`\* | Name or ID of tenant to update. |
 
 ### Attach new security policies to a tenant
@@ -473,8 +473,8 @@ weka tenant security policy attach <tenant> <policies>…
 **Parameters**
 
 | Parameter     | Description                                |
-| --- | --- |
-| `tenant`\* | Name or ID of tenant to update. |
+| ------------- | ------------------------------------------ |
+| `tenant`\*    | Name or ID of tenant to update.            |
 | `policies`\*… | Security policies to attach to the tenant. |
 
 {% hint style="info" %}
@@ -494,8 +494,8 @@ weka tenant security policy detach <tenant> <policies>…
 **Parameters**
 
 | Parameter     | Description                                  |
-| --- | --- |
-| `tenant`\* | Name or ID of tenant to update. |
+| ------------- | -------------------------------------------- |
+| `tenant`\*    | Name or ID of tenant to update.              |
 | `policies`\*… | Security policies to detach from the tenant. |
 
 ### Revoke all API tokens issued for a tenant
@@ -511,8 +511,8 @@ weka tenant security revoke-tokens [<tenant>] [--force]
 **Parameters**
 
 | Parameter       | Description                                                     |
-| --- | --- |
-| `tenant` | Tenant name or ID to revoke tokens for. |
+| --------------- | --------------------------------------------------------------- |
+| `tenant`        | Tenant name or ID to revoke tokens for.                         |
 | `-f`, `--force` | Force action. Perform this action without further confirmation. |
 
 ## Manage filesystem security policies
@@ -538,8 +538,8 @@ weka fs security policy list <name>
 **Parameters**
 
 | Parameter | Description             |
-| --- | --- |
-| `name`\* | Name of the filesystem. |
+| --------- | ----------------------- |
+| `name`\*  | Name of the filesystem. |
 
 ### Set security policies for a filesystem
 
@@ -554,8 +554,8 @@ weka fs security policy set <name> <policies>…
 **Parameters**
 
 | Parameter     | Description                   |
-| --- | --- |
-| `name`\* | Name of the filesystem. |
+| ------------- | ----------------------------- |
+| `name`\*      | Name of the filesystem.       |
 | `policies`\*… | Security policy names or IDs. |
 
 Example to apply two security policies to a filesystem named <kbd>fs0</kbd>:
@@ -577,8 +577,8 @@ weka fs security policy reset <name>
 **Parameters**
 
 | Parameter | Description             |
-| --- | --- |
-| `name`\* | Name of the filesystem. |
+| --------- | ----------------------- |
+| `name`\*  | Name of the filesystem. |
 
 ### Attach new security policies to a filesystem
 
@@ -593,8 +593,8 @@ weka fs security policy attach <name> <policies>…
 **Parameters**
 
 | Parameter     | Description                   |
-| --- | --- |
-| `name`\* | Name of the filesystem. |
+| ------------- | ----------------------------- |
+| `name`\*      | Name of the filesystem.       |
 | `policies`\*… | Security policy names or IDs. |
 
 {% hint style="info" %}
@@ -614,8 +614,8 @@ weka fs security policy detach <name> <policies>…
 **Parameters**
 
 | Parameter     | Description                   |
-| --- | --- |
-| `name`\* | Name of the filesystem. |
+| ------------- | ----------------------------- |
+| `name`\*      | Name of the filesystem.       |
 | `policies`\*… | Security policy names or IDs. |
 
 ## Examples: Implementing CIDR-based security policies
@@ -838,14 +838,14 @@ Manage storage classes where the `volumeType` is set to `weka/v2` and includes a
 
 ### Storage class parameter reference
 
-| Parameter | Description | Supported values |
-| --- | --- | --- |
-| `volumeType` | Defines the underlying WEKA storage architecture. | `dir/v1`, `weka/v2` |
-| `filesystemName` | Specifies the source filesystem for snapshot-backed volumes. | Existing filesystem name, to be used with Snapshot Backed or Directory backed PVC |
-| `filesystemGroupName` | Specifies the group where new filesystems are created. | Existing group name, to be used with Filesystem Backed PVC |
+| Parameter             | Description                                                  | Supported values                                                                  |
+| --------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `volumeType`          | Defines the underlying WEKA storage architecture.            | `dir/v1`, `weka/v2`                                                               |
+| `filesystemName`      | Specifies the source filesystem for snapshot-backed volumes. | Existing filesystem name, to be used with Snapshot Backed or Directory backed PVC |
+| `filesystemGroupName` | Specifies the group where new filesystems are created.       | Existing group name, to be used with Filesystem Backed PVC                        |
 
 **Related topic**
 
-[storage-class-configurations.md](../appendices/weka-csi-plugin/storage-class-configurations.md "mention") (for root-squash configuration with CSI)
+[storage-class-configurations.md](../kubernetes/weka-csi-plugin/storage-class-configurations.md "mention") (for root-squash configuration with CSI)
 
 [^1]: Classless Inter-Domain Routing

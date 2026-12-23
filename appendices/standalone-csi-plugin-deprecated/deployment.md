@@ -2,10 +2,10 @@
 description: Deploy the WEKA CSI Plugin in a Kubernetes cluster.
 ---
 
-# Deployment
+# Install the standalone CSI plugin (deprecated)
 
 {% hint style="warning" %}
-**Deprecated:** Standalone installation of the WEKA CSI Plugin using the `csi-wekafs` Helm chart is deprecated. Deploy and manage the CSI plugin through the WEKA Operator. To move an existing standalone installation, see [migrate-standalone-csi-to-weka-operator-embedded.md](../../kubernetes/weka-operator-deployments/migrate-standalone-csi-to-weka-operator-embedded.md "mention").
+**Deprecated:** Standalone installation of the WEKA CSI Plugin using the `csi-wekafs` Helm chart is deprecated. Deploy and manage the CSI plugin through the WEKA Operator. To move an existing standalone installation, see [migrate-standalone-csi-to-weka-operator-embedded.md](../../kubernetes/weka-csi-plugin/migrate-standalone-csi-to-weka-operator-embedded.md "mention").
 {% endhint %}
 
 You can deploy the WEKA CSI Plugin using the helm chart from the official [WEKA ArtifactHub repository](https://artifacthub.io/packages/helm/csi-wekafs/csi-wekafsplugin).
@@ -99,7 +99,7 @@ helm install csi-wekafs csi-wekafs/csi-wekafsplugin --namespace csi-wekafs --cre
 {% endcode %}
 
 {% hint style="info" %}
-* If you need SELinux support, see [SELinux support](add-selinux-support.md).
+* If you need SELinux support, see [SELinux support](../../kubernetes/weka-csi-plugin/add-selinux-support.md).
 * If the WEKA cluster does not use a trusted HTTPS certificate, add `--set pluginConfig.allowInsecureHttps=true` to bypass strict HTTPS certificate validation.
 {% endhint %}
 

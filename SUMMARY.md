@@ -315,7 +315,6 @@
   * [Deploy WEKA on cloud-managed Kubernetes services](kubernetes/weka-operator-deployments/deploy-the-weka-client-on-amazon-eks.md)
   * [Deploy the WEKA Operator in an air-gapped environment](kubernetes/weka-operator-deployments/deploy-the-weka-operator-in-an-air-gapped-environment/README.md)
     * [WEKA Operator container images](kubernetes/weka-operator-deployments/deploy-the-weka-operator-in-an-air-gapped-environment/weka-operator-container-images.md)
-  * [Migrate standalone CSI to WEKA Operator-embedded](kubernetes/weka-operator-deployments/migrate-standalone-csi-to-weka-operator-embedded.md)
   * [Networking with the WEKA Operator](kubernetes/weka-operator-deployments/networking-with-the-weka-operator.md)
   * [Encryption with the WEKA Operator](kubernetes/weka-operator-deployments/encryption-with-the-weka-operator.md)
   * [WEKA Operator secrets management](kubernetes/weka-operator-deployments/weka-operator-secrets-management.md)
@@ -331,6 +330,17 @@
   * [Hardware maintenance](kubernetes/weka-operator-day-2-operations/hardware-maintenance.md)
   * [Cluster scaling](kubernetes/weka-operator-day-2-operations/cluster-scaling.md)
   * [Cluster maintenance](kubernetes/weka-operator-day-2-operations/cluster-maintenance.md)
+* [Persistent storage with the WEKA CSI plugin](kubernetes/weka-csi-plugin/README.md)
+  * [Embedded CSI plugin configuration reference](kubernetes/weka-csi-plugin/embedded-csi-plugin-configuration-reference.md)
+  * [Storage class configurations](kubernetes/weka-csi-plugin/storage-class-configurations.md)
+  * [Configure storage class mount options](kubernetes/weka-csi-plugin/tailor-your-storage-class-configuration-with-mount-options.md)
+  * [Dynamic and static provisioning](kubernetes/weka-csi-plugin/dynamic-and-static-provisioning.md)
+  * [Configure topology-aware volume provisioning](kubernetes/weka-csi-plugin/configure-topology-aware-volume-provisioning.md)
+  * [Configure SELinux support](kubernetes/weka-csi-plugin/add-selinux-support.md)
+  * [Configure NFS transport](kubernetes/weka-csi-plugin/nfs-transport-failback.md)
+  * [Troubleshoot the CSI plugin](kubernetes/weka-csi-plugin/troubleshooting.md)
+  * [Create a volume snapshot](kubernetes/weka-csi-plugin/create-a-volume-snapshot.md)
+  * [Migrate standalone CSI to WEKA Operator-embedded](kubernetes/weka-csi-plugin/migrate-standalone-csi-to-weka-operator-embedded.md)
 
 ## OpenStack
 
@@ -392,17 +402,8 @@
 
 ## Appendices
 
-* [WEKA CSI Plugin](appendices/weka-csi-plugin/README.md)
-  * [Deployment](appendices/weka-csi-plugin/deployment.md)
-  * [Storage class configurations](appendices/weka-csi-plugin/storage-class-configurations.md)
-  * [Configure storage class mount options](appendices/weka-csi-plugin/tailor-your-storage-class-configuration-with-mount-options.md)
-  * [Dynamic and static provisioning](appendices/weka-csi-plugin/dynamic-and-static-provisioning.md)
-  * [Launch an application using WEKA as the POD's storage](appendices/weka-csi-plugin/launch-an-application-using-weka-as-the-pods-storage.md)
-  * [Configure topology-aware volume provisioning](appendices/weka-csi-plugin/configure-topology-aware-volume-provisioning.md)
-  * [Add SELinux support](appendices/weka-csi-plugin/add-selinux-support.md)
-  * [NFS transport failback](appendices/weka-csi-plugin/nfs-transport-failback.md)
-  * [Upgrade legacy persistent volumes for capacity enforcement](appendices/weka-csi-plugin/upgrade-legacy-persistent-volumes-for-capacity-enforcement.md)
-  * [Troubleshooting](appendices/weka-csi-plugin/troubleshooting.md)
-  * [Create a Volume Snapshot](appendices/weka-csi-plugin/create-a-volume-snapshot.md)
 * [Create a client image](appendices/create-a-client-image.md)
 * [BIOS tool](appendices/bios-tool.md)
+* [Standalone CSI plugin (deprecated)](appendices/standalone-csi-plugin-deprecated/README.md)
+  * [Upgrade legacy persistent volumes for capacity enforcement](appendices/standalone-csi-plugin-deprecated/upgrade-legacy-persistent-volumes-for-capacity-enforcement.md)
+  * [Install the standalone CSI plugin (deprecated)](appendices/standalone-csi-plugin-deprecated/deployment.md)

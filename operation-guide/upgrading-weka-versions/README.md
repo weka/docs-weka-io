@@ -29,11 +29,11 @@ For lifecycle details, see [Release support and commitments](../../support/relea
 
 Upgrading the cluster software does not upgrade the following components. Plan an upgrade for each component that you deploy.
 
-| Component | Upgrade instructions |
-| --- | --- |
-| Local WEKA Home | [Local WEKA Home on Kubernetes](../../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-on-k8s/README.md#upgrade-local-weka-home)<br>[Local WEKA Home on K3s](../../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-on-k3s/README.md#upgrade-the-local-weka-home) |
-| WEKA CSI Plugin, standalone deployment | [Upgrade the WEKA CSI Plugin](../../appendices/weka-csi-plugin/deployment.md#upgrade-from-weka-csi-plugin-weka-2.0-forward) |
-| WEKA Operator | [WEKA Operator upgrade and migration](../../kubernetes/weka-operator-deployments/weka-operator-upgrade-and-migration.md). For clusters that the Operator manages, upgrade the cluster and clients as described in that topic. |
+| Component                              | Upgrade instructions                                                                                                                                                                                                                                                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local WEKA Home                        | <p><a href="../../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-on-k8s/#upgrade-local-weka-home">Local WEKA Home on Kubernetes</a><br><a href="../../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-on-k3s/#upgrade-the-local-weka-home">Local WEKA Home on K3s</a></p> |
+| WEKA CSI Plugin, standalone deployment | [Upgrade the WEKA CSI Plugin](../../appendices/standalone-csi-plugin-deprecated/deployment.md#upgrade-from-weka-csi-plugin-weka-2.0-forward)                                                                                                                                                                                 |
+| WEKA Operator                          | [WEKA Operator upgrade and migration](../../kubernetes/weka-operator-deployments/weka-operator-upgrade-and-migration.md). For clusters that the Operator manages, upgrade the cluster and clients as described in that topic.                                                                                                |
 
 ## Version compatibility guidelines
 

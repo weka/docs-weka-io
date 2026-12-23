@@ -7,6 +7,10 @@ description: >-
 
 # Google Kubernetes Engine and WEKA over POSIX deployment
 
+{% hint style="warning" %}
+**Deprecated:** This workflow uses stateless clients and a standalone installation of the WEKA CSI Plugin, which is deprecated. For new GKE deployments, use the WEKA Operator. See [deploy-the-weka-client-on-amazon-eks.md](../../kubernetes/weka-operator-deployments/deploy-the-weka-client-on-amazon-eks.md "mention").
+{% endhint %}
+
 ## Introduction
 
 Google Kubernetes Engine (GKE) is a managed Kubernetes service for deploying, managing, and scaling containerized applications. WEKA is a high-performance, scalable storage platform that integrates seamlessly with Kubernetes clusters to provide persistent storage for demanding containerized applications and workflows.
@@ -261,7 +265,7 @@ fi
 
 ### 4. Install and configure the WEKA CSI plugin
 
-To install and configure the WEKA CSI plugin, follow the procedures in the [weka-csi-plugin](../../appendices/weka-csi-plugin/ "mention") section.
+To install and configure the WEKA CSI plugin, follow the procedures in the [Persistent storage with the WEKA CSI plugin](../../kubernetes/weka-csi-plugin/) section.
 
 {% hint style="info" %}
 You may need to adjust the steps according to your specific setup and requirements.
@@ -269,4 +273,4 @@ You may need to adjust the steps according to your specific setup and requiremen
 
 ### 5. Set up WEKA storage for GKE pods
 
-To set up WEKA storage for use by GKE pods, follow the procedures in the[dynamic-and-static-provisioning.md](../../appendices/weka-csi-plugin/dynamic-and-static-provisioning.md "mention") section, in the CSI Plugin section.
+To set up WEKA storage for use by GKE pods, follow the procedures in the [dynamic-and-static-provisioning.md](../../kubernetes/weka-csi-plugin/dynamic-and-static-provisioning.md "mention") section, in the CSI Plugin section.
