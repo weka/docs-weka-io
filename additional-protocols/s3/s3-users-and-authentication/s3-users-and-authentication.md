@@ -128,15 +128,17 @@ Use the following command line to delete an S3 IAM policy:‌
 
 **Command:** `weka s3 policy attach`
 
-Use the following command line to attach an IAM policy to an S3 user:‌
+Use the following command line to attach an IAM policy to an S3 user or group:‌
 
-`weka s3 policy attach <policy> <user>`‌
+```sh
+weka s3 policy attach <policy-name> [<user>] [--group <string>] [--user <string>]
+```
 
 **Parameters**
 
-<table><thead><tr><th width="248">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>policy</code>*</td><td>Name of an existing IAM policy. To attach several policies, enter a comma-separated list without spaces, up to 128 characters in total.</td></tr><tr><td><code>user</code>*</td><td>Name of a local WEKA S3 user.</td></tr></tbody></table>
+<table><thead><tr><th width="248">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>policy-name</code>*</td><td>Name of an existing IAM policy. To attach several policies, enter a comma-separated list without spaces, up to 128 characters in total.</td></tr><tr><td><code>user</code></td><td>Name of a local WEKA S3 user (alternative to <code>--user</code>).</td></tr><tr><td><code>--group</code> &#x3C;string></td><td>Group name to attach the policy to (mutually exclusive with <code>--user</code>).</td></tr><tr><td><code>--user</code> &#x3C;string></td><td>User name to attach the policy to (alternative to the positional argument).</td></tr></tbody></table>
 
-Attaching replaces all policies already attached to the user. To add a policy, enter the existing policies and the new one.
+Attaching replaces all policies already attached to the user or group. To add a policy, enter the existing policies and the new one.
 
 If the user does not already have S3 credentials, the system creates them automatically when the policy is attached. The secret key is displayed once and must be saved immediately.
 
@@ -154,15 +156,17 @@ weka s3 policy attach policy-rw,policy-ro alice
 
 **Command:** `weka s3 policy detach`
 
-Use the following command line to detach the IAM policies from an S3 user:‌‌
+Use the following command line to detach the IAM policies from an S3 user or group:‌‌
 
-`weka s3 policy detach <user>`‌‌
+```sh
+weka s3 policy detach [<user>] [--group <string>] [--user <string>]
+```
 
 **Parameters**
 
-<table><thead><tr><th width="204">Name</th><th>Description</th></tr></thead><tbody><tr><td><code>user</code>*</td><td>Name of a local WEKA S3 user.</td></tr></tbody></table>
+<table><thead><tr><th width="248">Name</th><th>Value</th></tr></thead><tbody><tr><td><code>user</code></td><td>Name of a local WEKA S3 user (alternative to <code>--user</code>).</td></tr><tr><td><code>--group</code> &#x3C;string></td><td>Group name to detach the policy from (mutually exclusive with <code>--user</code>).</td></tr><tr><td><code>--user</code> &#x3C;string></td><td>User name to detach the policy from (alternative to the positional argument).</td></tr></tbody></table>
 
-Detaching removes all policies attached to the user. To remove only one, attach the list again without it.
+Detaching removes all policies attached to the user or group. To remove only one, attach the list again without it.
 
 Detaching a policy removes S3 data access, but keeps the existing S3 access key and secret key. If you later attach any S3 policy again, the same key pair is used.
 
