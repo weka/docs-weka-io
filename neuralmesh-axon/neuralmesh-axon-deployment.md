@@ -32,9 +32,9 @@ Administrators can choose between a Kubernetes-native deployment or a direct ins
 
 This method uses the WEKA Operator to manage lifecycle and automation via Custom Resource Definitions (CRDs).
 
-* **WEKA Operator and CSI:** The WEKA Operator and CSI plugin are installed through Helm charts to manage the cluster state.
+* **WEKA Operator and CSI:** A Helm chart installs the WEKA Operator, which deploys the CSI plugin and manages the cluster state.
 * **Node preparation:** Kubernetes nodes are labeled (`weka.io/supports-backends=true` and `weka.io/supports-clients=true`) to control pod placement.
-* **SELinux:** For Kubernetes clusters, a specific SELinux policy (`container_use_wekafs`) must be installed on nodes if SELinux support is enabled.
+* **SELinux:** For Kubernetes clusters, a specific SELinux policy (`csi-wekafs`) must be installed on nodes if SELinux support is enabled.
 * **Custom Resources:** The cluster is defined and deployed by applying `WekaCluster` and `WekaClient` CRDs, which specify container counts and resources.
 
 **Option B: Slurm deployment (without Kubernetes)**
@@ -109,24 +109,20 @@ Configure SELinux support for NeuralMesh Axon clusters hosted in a Kubernetes ru
 
 **Procedure:**
 
-1. **Install the SELinux policy on the Kubernetes nodes:** Apply the policy package to each node participating in the NeuralMesh Axon system using the files from the public GitHub repository.
+1. **Install the SELinux policy on the Kubernetes nodes:** Apply the policy to each node participating in the NeuralMesh Axon system using the files from the public GitHub repository.
    1. Clone the repository:\
       `git clone https://github.com/weka/csi-wekafs.git`
    2. Copy the SELinux files to the relevant nodes (example using `pdcp`):\
       `pdcp -w neuralmesh-axon-[001-200] -r csi-wekafs/selinux ~/`
    3. Install the SELinux module (example using `pdsh`):\
-      `pdsh -w neuralmesh-axon-[001-200] "sudo semodule -i ~/selinux/csi-wekafs.pp"`\
-      This command defines a new SELinux boolean labeled `container_use_wekafs`.\
-      If the `container_use_wekafs` boolean does not appear in the list, compile the policy package that matches the target Linux server. See [#install-a-custom-selink-p](../appendices/weka-csi-plugin/add-selinux-support.md#install-a-custom-selink-p "mention").
-   4. Enable the SELinux boolean:\
-      `pdsh -w neuralmesh-axon-[001-200] "sudo setsebool container_use_wekafs=on"`
-2.  **Update the WEKA Operator definition:** Update the definition file with the SELinux support flag set to either `mixed` or `enforced`.
+      `pdsh -w neuralmesh-axon-[001-200] "sudo semodule -i ~/selinux/csi-wekafs.cil"`\
+      If the installation fails, contact the Customer Success Team.
+2.  **Update the WEKA Operator definition:** Set the WEKA Operator Helm value `csi.selinuxSupport` to `enforced`.
 
-    Run the following Helm command to upgrade the plugin, for example, with the enforced setting:
+    Run the following Helm command to upgrade the WEKA Operator with the enforced setting:
 
     ```bash
-    helm install --upgrade csi-wekafsplugin csi-wekafs/csi-wekafsplugin /
-    --namespace csi-wekafsplugin --create-namespace --set selinuxSupport=enforced
+    helm upgrade weka-operator <chart> -n weka-operator-system --reuse-values --set csi.selinuxSupport=enforced
     ```
 
 ### SSD requirements
@@ -249,7 +245,7 @@ Configure the Kubelet with static CPU management to enable exclusive CPU allocat
 The installation of a NeuralMesh Axon cluster in a Kubernetes environment is an automated process. The solution uses three collections of Kubernetes namespaces:
 
 * Global namespace for the NeuralMesh Axon WEKA Operator.
-* Global namespace for the CSI-WekaFS CSI plugin.
+* Global namespace for the CSI plugin, which the WEKA Operator deploys and manages.
 * Individual namespaces for each NeuralMesh Axon cluster.
 
 Reliable pod scheduling for these services requires specific Kubernetes labels and selectors on both nodes and resources.

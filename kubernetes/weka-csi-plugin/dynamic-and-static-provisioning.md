@@ -1,7 +1,5 @@
 ---
-metaLinks:
-  alternates:
-    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/SG8B7UwrUfMK9CKUCfVm
+description: Provision WEKA storage dynamically or statically with the CSI Plugin.
 ---
 
 # Dynamic and static provisioning
@@ -60,9 +58,59 @@ pvc-wekafs-dir        Bound    pvc-d00ba0fe-04a0-4916-8fea-ddbbc8f43380   1Gi   
 
 #### Persistent volume claim **parameters**
 
-<table><thead><tr><th width="288">Parameter</th><th>Description</th></tr></thead><tbody><tr><td><code>spec.accessModes</code></td><td>The volume access mode.<br>Possible values: <code>ReadWriteMany</code>, <code>ReadWriteOnce</code>, <code>ReadOnlyMany</code></td></tr><tr><td><code>spec.storageClassName</code></td><td>The storage class to use to create the PVC.<br>The storage class must exist.</td></tr><tr><td><code>spec.resources.requests.storage</code></td><td>The required capacity for the volume.<br>The capacity quota is not enforced but is stored on the filesystem directory extended and attributed for future use.</td></tr></tbody></table>
+| Parameter                         | Description                                                                                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spec.accessModes`                | The volume access mode.Possible values: `ReadWriteMany`, `ReadWriteOnce`, `ReadOnlyMany`                                                                  |
+| `spec.storageClassName`           | The storage class to use to create the PVC.The storage class must exist.                                                                                  |
+| `spec.resources.requests.storage` | The required capacity for the volume.The capacity quota is not enforced but is stored on the filesystem directory extended and attributed for future use. |
 
 The directory is created in the filesystem under the `csi-volumes` directory starting with the volume name.
+
+### Mount the volume in a pod
+
+After you create a StorageClass and a PVC, mount the volume in a pod. Multiple pods can share a volume when the PVC `accessModes` is `ReadWriteMany`.
+
+The following example pod writes the current timestamp to the `pvc-wekafs-dir` volume every 10 seconds.
+
+```yaml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: my-csi-app
+spec:
+  containers:
+    - name: my-frontend
+      image: busybox
+      volumeMounts:
+      - mountPath: "/data"
+        name: my-csi-volume
+      command: ["/bin/sh"]
+      args: ["-c", "while true; do echo `date` >> /data/temp.txt; sleep 10;done"]
+  volumes:
+    - name: my-csi-volume
+      persistentVolumeClaim:
+        claimName: pvc-wekafs-dir
+```
+
+1.  Create the pod:
+
+    ```bash
+    kubectl apply -f csi-app-on-dir.yaml
+    ```
+2.  Verify that the pod is running:
+
+    ```bash
+    kubectl get pod my-csi-app
+    ```
+
+    Example output:
+
+    ```
+    NAME         READY   STATUS    RESTARTS   AGE
+    my-csi-app   1/1     Running   0          85s
+    ```
+
+The CSI plugin creates a directory for the volume under the `csi-volumes` directory of the filesystem. The `temp.txt` file in that directory receives a new timestamp every 10 seconds.
 
 ## Static provisioning
 
@@ -161,7 +209,12 @@ spec:
 
 #### Persistent volume claim for static provisioning
 
-<table><thead><tr><th width="263">Parameter</th><th>Description</th></tr></thead><tbody><tr><td><code>spec.accessModes</code></td><td>The volume access mode.<br>Possible values: <code>ReadWriteMany</code>, <code>ReadWriteOnce</code>, <code>ReadOnlyMany</code></td></tr><tr><td><code>spec.storageClassName</code></td><td>The storage class to use to create the PVC.<br>It must be the same storage class as the PV requested to bind in <code>spec.volumeName</code>.</td></tr><tr><td><code>spec.resources.requests.storage</code></td><td>The required capacity for the volume.<br>The capacity quota is not enforced but is stored on the filesystem directory extended and attributed for future use.</td></tr><tr><td><code>spec.volumeName</code></td><td>The name of a pre-configured persistent volume.<br>The persistent volume name must exist.</td></tr></tbody></table>
+| Parameter                         | Description                                                                                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spec.accessModes`                | The volume access mode.Possible values: `ReadWriteMany`, `ReadWriteOnce`, `ReadOnlyMany`                                                                  |
+| `spec.storageClassName`           | The storage class to use to create the PVC.It must be the same storage class as the PV requested to bind in `spec.volumeName`.                            |
+| `spec.resources.requests.storage` | The required capacity for the volume.The capacity quota is not enforced but is stored on the filesystem directory extended and attributed for future use. |
+| `spec.volumeName`                 | The name of a pre-configured persistent volume.The persistent volume name must exist.                                                                     |
 
 4. Apply the PVC YAML file.
 

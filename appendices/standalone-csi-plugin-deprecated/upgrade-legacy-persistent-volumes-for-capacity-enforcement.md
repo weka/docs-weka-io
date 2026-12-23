@@ -1,10 +1,12 @@
 ---
-metaLinks:
-  alternates:
-    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/RbFr4Mi22lHp0BOihnCJ
+description: Upgrade legacy WEKA persistent volumes for capacity enforcement.
 ---
 
 # Upgrade legacy persistent volumes for capacity enforcement
+
+{% hint style="warning" %}
+**Deprecated:** Standalone installation of the WEKA CSI Plugin using the `csi-wekafs` Helm chart is deprecated. Deploy and manage the CSI plugin through the WEKA Operator. Migrate legacy persistent volumes before you move to the Operator-embedded CSI plugin. See [migrate-standalone-csi-to-weka-operator-embedded.md](../../kubernetes/weka-csi-plugin/migrate-standalone-csi-to-weka-operator-embedded.md "mention").
+{% endhint %}
 
 ## Bind legacy volumes to API
 
@@ -14,7 +16,7 @@ Capacity enforcement and integration with the WEKA filesystem directory quotas r
 * WEKA software version **v3.13.0** and up.
 * WEKA CSI Plugin can communicate with the WEKA filesystem using REST API and correlate between a specific persistent volume and the WEKA cluster serving this volume.
 
-In the [API-Based communication model](storage-class-configurations.md#api-based-communication-model), Kubernetes StorageClass refers to a secret that specifies all the required parameters for API calls to the WEKA cluster. However, this is different from the situation in the legacy communication model, where the storage class doesn't specify the API credentials.
+In the [API-Based communication model](../../kubernetes/weka-csi-plugin/storage-class-configurations.md#api-based-communication-model), Kubernetes StorageClass refers to a secret that specifies all the required parameters for API calls to the WEKA cluster. However, this is different from the situation in the legacy communication model, where the storage class doesn't specify the API credentials.
 
 Kubernetes does not allow modifying the StorageClass parameters; hence every volume created with the legacy-model storage class never reports its credentials.
 
@@ -27,7 +29,7 @@ Volumes provisioned by the CSI Plugin of version **0.7.0** in the API-Based comm
 To bind legacy volumes to a single secret, perform the following:
 
 1. Create a Kubernetes secret that describes the API communication parameters for legacy volumes. Adhere to the following:
-   * The format of the secret is identical to the secret defined in the [API-Based Communication Model](upgrade-legacy-persistent-volumes-for-capacity-enforcement.md#api-based-communication-model) section.
+   * The format of the secret is identical to the secret defined in the [API-Based communication model](../../kubernetes/weka-csi-plugin/storage-class-configurations.md#api-based-communication-model) section.
    * This secret must be located in the same Kubernetes namespace of the WEKA CSI Plugin.
 2. Set the `legacyVolumeSecretName` parameter to match the secret's name above during the plugin upgrade or installation. Do one of the following:
    * You can modify the `values.yaml` directly.
