@@ -26,7 +26,54 @@ The `homecli` tool is included in the Local WEKA Home deployment for K3s. For K8
 
 The remote-access command group provides the following subcommands:
 
-<table><thead><tr><th width="212" valign="top">Command</th><th valign="top">Description</th></tr></thead><tbody><tr><td valign="top"><code>start</code></td><td valign="top">Start a new remote-access tmate session</td></tr><tr><td valign="top"><code>stop</code></td><td valign="top">Stop running remote session(s)</td></tr><tr><td valign="top"><code>list</code></td><td valign="top">List active remote sessions</td></tr><tr><td valign="top"><code>list-recordings</code></td><td valign="top">List available session recordings</td></tr><tr><td valign="top"><code>copy-recording</code></td><td valign="top">Copy recording files from PVC to local filesystem</td></tr></tbody></table>
+<table><thead><tr><th width="212" valign="top">Command</th><th valign="top">Description</th></tr></thead><tbody><tr><td valign="top"><code>enable</code></td><td valign="top">Turn on remote sessions</td></tr><tr><td valign="top"><code>disable</code></td><td valign="top">Turn off remote sessions</td></tr><tr><td valign="top"><code>start</code></td><td valign="top">Start a new remote-access tmate session</td></tr><tr><td valign="top"><code>stop</code></td><td valign="top">Stop running remote session(s)</td></tr><tr><td valign="top"><code>list</code></td><td valign="top">List active remote sessions</td></tr><tr><td valign="top"><code>list-recordings</code></td><td valign="top">List available session recordings</td></tr><tr><td valign="top"><code>copy-recording</code></td><td valign="top">Copy recording files from PVC to local filesystem</td></tr></tbody></table>
+
+***
+
+## Turn remote sessions on or off
+
+In LWH 5.2.0 and later, remote sessions are off by default, and the LWH bundle does not include the remote-access image. Turn remote sessions on before you start a session.
+
+To turn on remote sessions, run the following command. The server downloads the image from `quay.io`.
+
+```bash
+homecli remote-access enable
+```
+
+The command saves the setting in `/opt/wekahome/config/config.json`, and upgrades keep it.
+
+**Turn on remote sessions on a server without access to quay.io**
+
+1. Run `homecli remote-access enable`. The error message shows the image tag.
+2.  On a machine that can reach `quay.io`, save the image:
+
+    ```bash
+    docker pull --platform linux/amd64 quay.io/weka.io/wekahome-remote-access:<tag>
+    docker save -o remote-access.tar quay.io/weka.io/wekahome-remote-access:<tag>
+    ```
+3.  Copy the file to the LWH server, and import it:
+
+    ```bash
+    homecli remote-access enable --image-file remote-access.tar
+    ```
+4. Delete `remote-access.tar` from the server.
+
+**Turn off remote sessions**
+
+{% hint style="warning" %}
+Turning off remote sessions stops all sessions, and deletes the recordings volume and the remote-access image.
+{% endhint %}
+
+1.  Copy the recordings that you need:
+
+    ```bash
+    homecli remote-access copy-recording --all --output <directory>
+    ```
+2.  Turn off remote sessions:
+
+    ```bash
+    homecli remote-access disable --delete-recordings
+    ```
 
 ***
 
