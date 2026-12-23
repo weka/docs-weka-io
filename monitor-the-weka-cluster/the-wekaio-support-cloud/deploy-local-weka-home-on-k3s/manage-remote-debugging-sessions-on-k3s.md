@@ -28,11 +28,60 @@ The remote-access command group provides the following subcommands:
 
 | Command | Description |
 | --- | --- |
+| `enable` | Turn on remote sessions |
+| `disable` | Turn off remote sessions |
 | `start` | Start a new remote-access tmate session |
 | `stop` | Stop running remote session(s) |
 | `list` | List active remote sessions |
 | `list-recordings` | List available session recordings |
 | `copy-recording` | Copy recording files from PVC to local filesystem |
+
+***
+
+## Turn remote sessions on or off
+
+In LWH 5.2.0 and later, remote sessions are off by default, and the LWH bundle does not include the remote-access image. Turn remote sessions on before you start a session.
+
+To turn on remote sessions, run the following command. The server downloads the image from `quay.io`.
+
+```bash
+homecli remote-access enable
+```
+
+The command saves the setting in `/opt/wekahome/config/config.json`, and upgrades keep it.
+
+**Turn on remote sessions on a server without access to quay.io**
+
+1. Run `homecli remote-access enable`. The error message shows the image tag.
+2.  On a machine that can reach `quay.io`, save the image:
+
+    ```bash
+    docker pull --platform linux/amd64 quay.io/weka.io/wekahome-remote-access:<tag>
+    docker save -o remote-access.tar quay.io/weka.io/wekahome-remote-access:<tag>
+    ```
+3.  Copy the file to the LWH server, and import it:
+
+    ```bash
+    homecli remote-access enable --image-file remote-access.tar
+    ```
+4. Delete `remote-access.tar` from the server.
+
+**Turn off remote sessions**
+
+{% hint style="warning" %}
+Turning off remote sessions stops all sessions, and deletes the recordings volume and the remote-access image.
+{% endhint %}
+
+1.  Copy the recordings that you need:
+
+    ```bash
+    homecli remote-access copy-recording --all --output <directory>
+    ```
+2.  Turn off remote sessions:
+
+    ```bash
+    homecli remote-access disable --delete-recordings
+    ```
 
 ***
 

@@ -384,17 +384,17 @@ The default PVC capacity for remote session recordings is 10 GiB ( `10Gi`). To i
 
 <summary>Resource presets: Expected process count (v5.0+)</summary>
 
-Starting in LWH v5.0, set `wekaNodesMonitored` to the total number of WEKA **processes** this LWH instance is expected to monitor. The key name carries the legacy term "node": in WEKA, a node is a process pinned to a single CPU core, so one server contributes as many processes as it has cores in the Management, Frontend, Compute, and Drives roles. Count the processes on the cluster backends and on the clients, as described in [#id-1.-verify-prerequisites](./#id-1.-verify-prerequisites "mention").
+Set `wekaProcessesMonitored` to the total number of WEKA **processes** this LWH instance is expected to monitor. Each process is pinned to a single CPU core, so one server contributes as many processes as it has cores in the Management, Frontend, Compute, and Drives roles. Count the processes on the cluster backends and on the clients, as described in [#id-1.-verify-prerequisites](./#id-1.-verify-prerequisites "mention").
 
 This selects a resource preset (`small`/`medium`/`large`/`xlarge`) that automatically sets replica counts and autoscaling for the API and worker pods. See **Resource presets** below for the full table and how to pick a value.
 
 ```json
 {
-  "wekaNodesMonitored": 2000
+  "wekaProcessesMonitored": 2000
 }
 ```
 
-When this field is `0` or unset, no preset is applied and the chart defaults stand. You can also set this value interactively or with `--weka-nodes` at setup time, see step 4 below.
+When this field is `0` or unset, the sizing is the same as for `small`. You can also set this value interactively or with `--weka-processes` at setup time, see step 4 below. LWH 5.0 accepts only the earlier names, `wekaNodesMonitored` and `--weka-nodes`.
 
 </details>
 
@@ -477,11 +477,11 @@ FSQ does not support worker autoscaling. Set fixed worker replica counts.
 
     \
     **Resource presets**\
-    Starting in v5.0, running `homecli local setup` interactively asks for the expected process count, on backends and on clients. Entering `0` uses the chart defaults. The presets are:
+    Starting in v5.0, running `homecli local setup` interactively asks for the expected process count, on backends and on clients. Entering `0` gives the same sizing as `small`. The presets are:
 
-    * `small`: 0 – 1,000 processes
-    * `medium`: 1,000 – 5,000 processes
-    * `large`: 5,000 – 10,000 processes
+    * `small`: fewer than 1,000 processes
+    * `medium`: 1,000 – 4,999 processes
+    * `large`: 5,000 – 9,999 processes
     * `xlarge`: 10,000+ processes, with elastic scaling enabled
 
     Your answer selects the resource preset described above, which drives replica counts and autoscaling for the API and worker pods. The prompt is automatically skipped when stdin isn't a terminal, so scripted installs don't hang.\
@@ -497,8 +497,8 @@ FSQ does not support worker autoscaling. Set fixed worker replica counts.
     * Enable HTTPS by providing a certificate and key directly to the command instead of using the `config.json`:\
       `homecli local setup --iface <interface> --tls-cert <cert.pem> --tls-key <key.pem>`
     * Set the expected process count up front and skip the interactive prompt (v5.0+):\
-      `homecli local setup --weka-nodes <N>`, where `N` is the number of processes\
-      `0` means "use chart defaults." You can also set this permanently by `"wekaNodesMonitored": N` in `config.json`.
+      `homecli local setup --weka-processes <N>`, where `N` is the number of processes\
+      `0` gives the same sizing as `small`. You can also set this permanently by `"wekaProcessesMonitored": N` in `config.json`.
 
 <details>
 
@@ -693,6 +693,10 @@ Certain upgrades require a fresh installation, as direct in-place upgrades are n
 2. Run `bash wekahome-*.bundle`
 3. To modify the existing configuration, open the `/opt/wekahome/config/config.json` file and modify the settings. See [#id-6.-install-and-configure-local-weka-home](./#id-6.-install-and-configure-local-weka-home "mention").
 4.  Run `homecli local upgrade`. The upgrade takes about 2 minutes.
+
+    {% hint style="warning" %}
+    An upgrade from LWH 5.0 or 5.1 to 5.2.0 or later turns remote sessions off, unless `config.json` contains `"remoteSession": {"enabled": true}`. Turning them off deletes the session recordings. To keep remote sessions, add this setting before you upgrade. To turn them off, copy the recordings that you need with `homecli remote-access copy-recording --all --output <directory>`, and run `homecli local upgrade --delete-remote-session-recordings`.
+    {% endhint %}
 
     Starting in LWH v5.0, the command checks the current installation before upgrading. If stats workers need more or fewer resources, it recommends a resource preset. The command then requests confirmation.
 
