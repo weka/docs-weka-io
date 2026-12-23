@@ -415,11 +415,11 @@ Manage the lifecycle of WEKA resources by installing the WEKA Operator. This pro
 * Confirm `kubectl` is installed and configured against the target cluster.
 * Identify your deployment configuration before running the Helm command:
 
-| Condition                                       | Required flag                                           |
-| ----------------------------------------------- | ------------------------------------------------------- |
-| Operator v1.7.0 and later                       | `--set csi.installationEnabled=true`                    |
-| Operator v1.10 and later with AlloyFlash        | `--set driveSharing.driveTypesRatio='{tlc: 9, qlc: 1}'` |
-| Operator v1.10 and later with single drive type | `--set driveSharing.driveTypesRatio='{qlc: 0}'`         |
+| Condition                                                            | Required flag                                           |
+| -------------------------------------------------------------------- | ------------------------------------------------------- |
+| Operator v1.7.0 to v1.16.3 (enabled by default in v1.16.4 and later) | `--set csi.installationEnabled=true`                    |
+| Operator v1.10 and later with AlloyFlash                             | `--set driveSharing.driveTypesRatio='{tlc: 9, qlc: 1}'` |
+| Operator v1.10 and later with single drive type                      | `--set driveSharing.driveTypesRatio='{qlc: 0}'`         |
 
 **Procedure**
 
@@ -1208,7 +1208,7 @@ Embedded CSI is part of the WekaClient resource in both connection modes: `targe
 | Operator version   | Behavior                                                                                                                                                     | Required action                                                                           |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | v1.7.0 and later   | Embedded CSI is supported. When embedded CSI is enabled during operator installation, the operator configures the CSI plugin and StorageClass automatically. | Proceed to create a Persistent Volume Claim (PVC).See dynamic-and-static-provisioning.md. |
-| v1.6.2 and earlier | Embedded CSI is not available. CSI requires manual installation.                                                                                             | See weka-csi-plugin.                                                                      |
+| v1.6.2 and earlier | Embedded CSI is not available. Upgrade the WEKA Operator. Standalone CSI installation is deprecated.                                                         | See weka-csi-plugin.                                                                      |
 
 {% hint style="info" %}
 For v1.7.0 and later, when embedded CSI installation is enabled, the operator creates storage classes following the pattern `weka-<groupName>-<fsName>`. To disable automatic storage class creation, set `csi.storageClassCreationDisabled: true` in your Helm values.

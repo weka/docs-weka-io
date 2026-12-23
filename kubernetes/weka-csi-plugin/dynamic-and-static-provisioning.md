@@ -66,6 +66,52 @@ pvc-wekafs-dir        Bound    pvc-d00ba0fe-04a0-4916-8fea-ddbbc8f43380   1Gi   
 
 The directory is created in the filesystem under the `csi-volumes` directory starting with the volume name.
 
+### Mount the volume in a pod
+
+After you create a StorageClass and a PVC, mount the volume in a pod. Multiple pods can share a volume when the PVC `accessModes` is `ReadWriteMany`.
+
+The following example pod writes the current timestamp to the `pvc-wekafs-dir` volume every 10 seconds.
+
+```yaml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: my-csi-app
+spec:
+  containers:
+    - name: my-frontend
+      image: busybox
+      volumeMounts:
+      - mountPath: "/data"
+        name: my-csi-volume
+      command: ["/bin/sh"]
+      args: ["-c", "while true; do echo `date` >> /data/temp.txt; sleep 10;done"]
+  volumes:
+    - name: my-csi-volume
+      persistentVolumeClaim:
+        claimName: pvc-wekafs-dir
+```
+
+1.  Create the pod:
+
+    ```bash
+    kubectl apply -f csi-app-on-dir.yaml
+    ```
+2.  Verify that the pod is running:
+
+    ```bash
+    kubectl get pod my-csi-app
+    ```
+
+    Example output:
+
+    ```
+    NAME         READY   STATUS    RESTARTS   AGE
+    my-csi-app   1/1     Running   0          85s
+    ```
+
+The CSI plugin creates a directory for the volume under the `csi-volumes` directory of the filesystem. The `temp.txt` file in that directory receives a new timestamp every 10 seconds.
+
 ## Static provisioning
 
 The Kubernetes admin can prepare persistent volumes in advance to be used by pods. The persistent volume must be an existing directory, and can contain pre-populated data used by the PODs.

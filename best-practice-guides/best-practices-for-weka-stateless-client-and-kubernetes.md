@@ -6,7 +6,7 @@ description: >-
 
 # Best practices for WEKA stateless client and Kubernetes
 
-WEKA recommends using the WEKA Operator (WekaClient Custom Resource) to run clients for WEKA CSI. This is the go-forward strategy for all Kubernetes-based workloads.
+Use the WEKA Operator (WekaClient custom resource) to run clients for WEKA CSI in all Kubernetes-based workloads. The WEKA Operator deploys the CSI plugin with the WekaClient. Standalone installation of the WEKA CSI Plugin is deprecated.
 
 While stateless clients are supported, they are not recommended. Contact the [Customer Success Team](../support/getting-support-for-your-weka-system.md) to develop a migration plan from stateless clients to the WEKA Operator.
 
