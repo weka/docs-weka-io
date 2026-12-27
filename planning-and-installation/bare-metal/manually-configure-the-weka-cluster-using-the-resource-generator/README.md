@@ -139,7 +139,7 @@ This method involves two main stages. First, you create the initial `drives0` co
 {% hint style="info" %}
 **Notes:**
 
-* The `weka local setup container` command uses pre-configured IP addresses from the generated resource file. It only modifies entries that are empty or contain the default `127.0.0.1` address. To force an overwrite of the `ips` field, use the `--overwrite_resource_ips` flag.
+* The `weka cluster add` command preserves existing IP addresses in each container's resources file. It overwrites the `ips` field only if it is empty or contains `127.0.0.1`. To force an overwrite, use the `--overwrite_resource_ips` flag.
 * If you use hostnames, ensure a reliable hostname-to-IP resolution mechanism is in place.
 * For a high availability (HA) configuration, you must define at least two network cards for each container.
 * After the command succeeds, the cluster enters an initialization phase. Some commands only run during this phase.
