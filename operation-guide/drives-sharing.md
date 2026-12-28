@@ -341,21 +341,7 @@ Upgrading the SSD Proxy while virtual drives are in use fails those drives, and 
 7. **Add the virtual drives to the cluster:** Add each virtual drive, as in step 7 of Configure drives sharing.
 8. **Verify the drives:** Confirm that all drives are `ACTIVE`.
 
-{% hint style="danger" %}
-INTERNAL (for Roi Illouz, remove before publishing): Please confirm the following for the upgrade procedure. (1) The order and limits for removing virtual drives, so that a server does not exceed the protection level. The ticket says only that shared drives are removed first and added back after reformatting. (2) The current sign command. The ticket tests use `weka-sign-drive sign proxy --virtual-drives <number>`, which this page does not document. (3) The release from which the V7 layout applies. The upgrade test (TestDriveSharingProxyUpgrade) has no minimum source version yet. (4) The test notes report no data loss when the SSD Proxy is upgraded under live shared drives on a protected cluster. Is that safe to state?
-{% endhint %}
-
 ## Advanced operations
-
-{% hint style="danger" %}
-INTERNAL (for Roi Illouz, remove before publishing): JRPC example 2 now uses `--label`, because the ticket says `ssd_proxy_add_virtual_drive` takes a label and refuses `virtualUuid`. Please confirm the exact method names and flags. This page uses hyphenated names such as `ssd-proxy-add-virtual-drive`. The ticket also lists `ssd_proxy_remove_virtual_drive(virtualUuid)` and `ssd_proxy_remove_label(physicalUuid, label)`. Should I add an example for remove by label?
-{% endhint %}
-
-{% hint style="danger" %}
-INTERNAL (for Roi Illouz, remove before publishing): Other open items. (1) Are `weka-sign-drive dump chunks --audit` and `--fix-ver-only` customer-facing? I left them out. `--audit` reads a kernel block device only, so it does not run on a drive that the proxy holds. (2) Node and proxy layout compatibility: the ticket says the node does not yet compare the drive layout with its own, so I documented nothing about it. (3) The WEKA Operator still adds virtual drives by `virtualUuid`, which this proxy refuses. It must read feature bit 17 (`ssd_proxy_vid_label_add`) and add by label. That belongs on the Operator pages, not here. (4) Commit 539d59f98fd (describe virtual drive naming by label in drive-signatures): does that repo doc cover any of this, and should this page stay consistent with it?
-{% endhint %}
-
-
 
 <details>
 
