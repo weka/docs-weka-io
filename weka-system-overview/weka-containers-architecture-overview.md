@@ -41,7 +41,7 @@ Each server implements a multi-container backend architecture where containers a
   * Supports up to 512 cores per server
   * Multiple containers per process type
   * Flexible core allocation across containers
-  * Up to 19 cores per container
+  * Up to 49 cores per container
 * **Improved maintenance operations:**
   * Selective process management
   * Ability to maintain drive processes while stopping compute and frontend processes
