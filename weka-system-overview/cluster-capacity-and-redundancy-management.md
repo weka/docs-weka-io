@@ -67,7 +67,7 @@ The documentation generally assumes a homogeneous WEKA system deployment, meanin
 
 **Stripe width** refers to the total number of blocks, both data and parity, that constitute a common protection set. In a WEKA cluster, the stripe width can range from 5 to 20 blocks. This total is composed of 3 to 16 data blocks and 2 to 4 parity blocks. For instance, a stripe width of 18 could represent a configuration of 16 data blocks and 2 parity blocks (16+2).
 
-WEKA uses a **distributed any-to-any protection** scheme. This means that instead of data and parity blocks being confined to fixed protection groups - for example, a specific set of drives - they are distributed across multiple **failure-domains** in the cluster. For example, in a configuration with a stripe width of 8 (6 data blocks and 2 parity blocks), these 8 blocks are spread across various servers to enhance resilience.
+WEKA uses a **distributed any-to-any protection** scheme. This means that instead of data and parity blocks being confined to fixed protection groups - for example, a specific set of drives - they are distributed across multiple **failure domains** in the cluster. For example, in a configuration with a stripe width of 8 (6 data blocks and 2 parity blocks), these 8 blocks are spread across various servers to enhance resilience.
 
 Like the protection level, the stripe width is also determined during the initial cluster formation and **cannot be altered subsequently**. The stripe width has a direct impact on both system performance (especially write throughput) and the usable storage capacity. Larger stripe widths generally improve write throughput because they reduce the proportion of parity overhead in write operations. This is particularly beneficial for high-ingest workloads, such as initial data loading or applications where most of the work involves writing new data.
 
@@ -81,25 +81,72 @@ If not explicitly configured by the administrator, the hot spare value is automa
 
 The number of hot spares configured for a cluster is often represented as a third value in the stripe size calculation. For example, a cluster stripe size of 16 + 2 + 1 represents 16 data blocks, 2 parity blocks and 1 hot spare block per stripe. Unlike the other stripe size options, the hot spare configuration can be adjusted after cluster creation.
 
-## WEKA cluster reserved capacity ratio
+## Cluster reserved capacity ratio
 
-After accounting for the capacity dedicated to data protection (parity) and hot spares, an additional **10 percent** of the remaining capacity is reserved for WEKA cluster internal use.
+After accounting for the capacity dedicated to data protection (parity) and hot spares, WEKA reserves a portion of the remaining capacity for cluster internal use. The reserved ratio is 5 percent on clusters that meet the eligibility requirement below and have the reduced ratio in effect, and 10 percent on all other clusters.
 
-## SSD net storage capacity calculation
+A new cluster that meets the eligibility requirement reserves 5 percent from the time it is created. If the cluster does not meet the requirement when it is created, WEKA checks again each time you activate drives, so adding drives can bring the cluster to 5 percent.
+
+A cluster upgraded from a version without the reduced ratio continues to reserve 10 percent, even if it meets the eligibility requirement, until the reduced ratio is enabled. It is not enabled automatically on upgrade because it increases the net capacity, which can require a larger capacity license. To check whether your cluster is eligible and to enable the reduced ratio, contact the [Customer Success Team](../support/getting-support-for-your-weka-system.md).
+
+### Eligibility requirement
+
+A cluster is eligible when it averages at least 80 RAID placements per bucket. A placement is a 128 MiB chunk on each drive of the stripe. The cluster meets this requirement when:
+
+$$
+\text{Raw} \times \frac{\text{FD} - \text{HS}}{\text{FD}} \ge \text{RAID buckets} \times 80 \times 128\ \text{MiB} \times (D + P)
+$$
+
+Where:
+
+* **Raw**, **FD**, **HS**, **D**, and **P** are as defined in the SSD net storage capacity calculation below.
+* **RAID buckets**: the number of buckets in the cluster, shown by `weka status`. Buckets are logical compute units that divide the workload in the cluster. They are unrelated to S3 or object store buckets.
+
+The 80 placements per bucket equal 10 GiB × stripe width of raw SSD capacity per bucket. For example, with a 16+2 stripe, the cluster needs at least 180 GiB of raw SSD capacity per bucket. Narrower stripes require proportionally less.
+
+The cluster must also have enough failure domains: at least the stripe width (D+P) plus the number of hot spares. For example, with a 5+2 stripe and 1 hot spare, the cluster needs at least 8 failure domains. All containers in the cluster must run a version that supports the reduced ratio. Until the last container is upgraded, the cluster reserves 10 percent.
+
+The cluster returns to the 10 percent reserve if you deactivate drives or increase the number of hot spares so that it no longer meets the requirement. Failed drives do not change the reserve. When the cluster meets the requirement again, for example after you activate drives or decrease the number of hot spares, it returns to 5 percent.
+
+{% hint style="info" %}
+To find out whether the cluster reserves 5 percent, look for the `RaidMaxFillRatioBoosted` event. A later `RaidMaxFillRatioReverted` event means the cluster reserves 10 percent again. For capacity planning, use the usable capacity that the cluster reports, which reflects the ratio in effect.
+{% endhint %}
+
+### SSD net storage capacity calculation
 
 The formula for calculating the SSD net storage capacity is:
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/SSD_net_capacity_calculation.png" alt=""><figcaption></figcaption></figure></div>
+$$
+\text{Net} = \text{Raw} \times \frac{\text{FD} - \text{HS}}{\text{FD}} \times \frac{D}{D + P} \times (1 - R)
+$$
+
+Where:
+
+* **Net**: SSD net capacity
+* **Raw**: SSD raw capacity
+* **FD**: number of failure domains
+* **HS**: number of hot spares
+* **D**: number of data blocks per stripe
+* **P**: number of parity blocks per stripe (the protection level)
+* **R**: cluster reserved capacity ratio (0.05 on a cluster that meets the eligibility requirement and has the reduced ratio in effect; 0.1 on any other cluster)
 
 **Examples**:
 
-**Scenario 1**: A homogeneous system of 10 servers, each with 1 terabyte of raw SSD capacity (total 10TB raw capacity). The system is configured with 1 hot spare and a protection scheme of 6+2 (6 data blocks, 2 parity blocks).
+The scenarios assume that the cluster reserves 5 percent.
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/SSD_net_capacity_example1.png" alt="" width="563"><figcaption></figcaption></figure></div>
+**Scenario 1**: A homogeneous system of 10 servers, each with 1 terabyte of raw SSD capacity (total 10 TB raw capacity). The system is configured with 1 hot spare and a protection scheme of 6+2 (6 data blocks, 2 parity blocks).
+
+$$
+\text{SSD net capacity} = 10\,\text{TB} \times \frac{10 - 1}{10} \times \frac{6}{6 + 2} \times (1 - 0.05) = 6.4125\,\text{TB}
+$$
 
 **Scenario 2**: A homogeneous system of 20 servers, each with 1 terabyte of raw SSD capacity (total 20TB raw capacity). The system is configured with 2 hot spares and a protection scheme of 16+2 (16 data blocks, 2 parity blocks).
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/SSD_net_capacity_example2.png" alt="" width="563"><figcaption></figcaption></figure></div>
+$$
+\text{SSD net capacity} = 20\,\text{TB} \times \frac{20 - 2}{20} \times \frac{16}{16 + 2} \times (1 - 0.05) = 15.2\,\text{TB}
+$$
+
+On clusters that reserve 10 percent (R = 0.1), the SSD net capacity in these scenarios is 6.075 TB and 14.4 TB.
 
 ## Performance and resilience during failures
 
@@ -149,11 +196,13 @@ The process can be visualized in three stages:
 
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/failure_domain_folding.png" alt=""><figcaption><p>Failure domain in action (example)</p></figcaption></figure></div>
 
-### Theoretical minimum required healthy servers
+### Minimum required healthy failure domains
 
-In the event of repeated serialized failures, a minimum number of healthy failure-domains is required for the cluster to remain operational. This is represented by the following formula:
+In the event of repeated serial failures, a minimum number of healthy failure domains is required for the cluster to remain operational. This is represented by the following formula:
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/Healthy_servers_calculation.png" alt="" width="531"><figcaption></figcaption></figure></div>
+$$
+\text{Healthy failure domains} = \text{Roundup}\left\{\frac{\text{Data blocks} + \text{Parity blocks}}{\text{Parity blocks}}\right\}
+$$
 
 **Examples:**
 
