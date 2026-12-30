@@ -86,7 +86,8 @@ To enable a stateless client to use the WEKA filesystem, the `mount` command is 
 
 **Before you begin**
 
-Ensure each client has a unique IP address and a fully qualified domain name (FQDN) for proper cluster identification.
+* Ensure each client has a unique IP address and a fully qualified domain name (FQDN) for proper cluster identification.
+* Install and run the irqbalance service on the client. For details, see Configure interrupt affinity in [Prepare the system](setting-up-the-hosts/).
 
 **Procedure**
 
@@ -128,7 +129,8 @@ Add a persistent client for continuous POSIX filesystem access. A persistent cli
 
 **Before you begin**
 
-Ensure the client can reach a backend server. Reserve the CPU cores, memory, and network device for the client container.
+* Ensure the client can reach a backend server. Reserve the CPU cores, memory, and network device for the client container.
+* Install and run the irqbalance service on the client. For details, see Configure interrupt affinity in [Prepare the system](setting-up-the-hosts/).
 
 **Procedure**
 

@@ -22,7 +22,8 @@ This preparation consists of the following steps:
 8. Configure the clock synchronization
 9. Enable kdump
 10. Disable swap (if any)
-11. Validate the system preparation
+11. Configure interrupt affinity
+12. Validate the system preparation
 
 {% hint style="info" %}
 Some of the examples contain version-specific information. The software is updated frequently, so the package versions available to you may differ from those presented here.
@@ -645,7 +646,33 @@ core_collector makedumpfile -c --message-level 1 -d 31
 
 WEKA highly recommends that any servers used as backends have no swap configured. This is distribution-dependent but is often a case of commenting out any `swap` entries in `/etc/fstab` and rebooting.
 
-## 11. Validate the system preparation
+## 11. Configure interrupt affinity
+
+The WEKA agent keeps device interrupts off the CPU cores assigned to WEKA containers and their hyperthread siblings. To do this, the agent adds those cores to the CPUs that irqbalance is banned from, through the irqbalance control socket. This helps achieve optimum performance.
+
+Install and run the irqbalance service on every WEKA server and client. Without irqbalance, each WEKA container masks interrupts off its own cores.
+
+**Procedure**
+
+1. Install the irqbalance package by using the package manager of your operating system.
+2. Enable and start the irqbalance service: Run `sudo systemctl enable --now irqbalance`.
+3. Verify that the service is running: Run `systemctl status irqbalance`.
+
+**Optional: change the default behavior**
+
+Set the following parameters under `[irq_affinity]` in `/etc/wekaio/service.conf`:
+
+| Parameter           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `extra_banned_cpus` | Adds CPUs to the ban, in addition to the cores of WEKA containers. Use a Linux CPU list, for example `8-11,40`. The agent uses the list as written and does not add hyperthread siblings. These CPUs stay banned even when `enabled` is `false`, unless `ban_command` is set.                                                                                                                                                                                            |
+| `ban_command`       | Path to a program that the agent runs to apply the ban, instead of contacting irqbalance. Use it on hosts where you manage the irqbalance ban yourself. Specify the program path only, without arguments. The agent passes the CPU list as the single argument and in the `WEKA_IRQ_BANNED_CPUS` environment variable, not on stdin. An empty list means lift the ban. The program exits with 0 when the ban is in effect. The agent stops the program after 25 seconds. |
+| `enabled`           | Default: `true`. Set to `false` to disable interrupt affinity management by the WEKA agent.                                                                                                                                                                                                                                                                                                                                                                              |
+
+To apply a change, restart the WEKA agent service: Run `service weka-agent restart`. Running containers pick up the change without a restart.
+
+If you set `enabled` to `false`, also restart the containers so that they mask interrupts off their own cores again: Run `weka local restart`. If WEKA is mounted, unmount it before restarting.
+
+## 12. Validate the system preparation
 
 The `wekachecker` is a tool that validates the readiness of the servers in the cluster before installing the WEKA software.
 

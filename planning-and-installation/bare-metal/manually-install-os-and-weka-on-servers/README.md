@@ -91,6 +91,7 @@ htop
 nload
 screen
 ice
+irqbalance
 ```
 
 **Ubuntu**
@@ -117,6 +118,7 @@ python3
 sshpass
 sysstat
 tmate
+irqbalance
 ```
 
 </details>
