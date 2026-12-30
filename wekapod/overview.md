@@ -43,7 +43,7 @@ Each section guides you through key processes to ensure a smooth setup and opera
 
 [about.md](../weka-system-overview/about.md "mention")
 
-[Getting Started with NeuralMesh](https://app.gitbook.com/s/ZW262oqYA8pNNfGvXjHa/getting-started-with-weka "mention")
+[Getting started with the WEKA system](../getting-started-with-weka/manage-the-system-using-weka-gui.md)
 
 **Related information**
 
