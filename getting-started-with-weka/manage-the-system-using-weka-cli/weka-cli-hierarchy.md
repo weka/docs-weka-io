@@ -11,8 +11,25 @@ metaLinks:
 # WEKA CLI hierarchy
 
 {% hint style="info" %}
-CLI commands marked with two asterisks (\*\*) are new in version 5.1.34, compared to version 5.0.4.
+CLI commands marked with two asterisks (\*\*) are new in version 5.1.60, compared to version 5.0.4.
 {% endhint %}
+
+### weka active-support \*\*
+
+{% code overflow="wrap" %}
+```
+
+weka active-support
+   |disable **
+   |enable **
+   |status **
+   |traces **
+      |disable **
+      |enable **
+      |set **
+      |status **
+```
+{% endcode %}
 
 ### weka agent
 
@@ -152,6 +169,10 @@ weka cluster
       |identify **
       |remove
       |scan
+   |driver-target-version **
+      |reset **
+      |set **
+      |show **
    |failure-domain
    |hot-spare
    |license
@@ -243,6 +264,7 @@ weka fs
       |remove
       |update
    |kms-rewrap
+   |kms-switch-config **
    |protection
       |snapshot-policy
          |add
@@ -333,6 +355,10 @@ weka local
       |list **
    |enable
    |events
+   |hardware **
+      |forget **
+      |list **
+      |rebaseline **
    |install-agent
    |monitoring
    |ps
@@ -565,10 +591,17 @@ weka security
       |set **
       |show **
    |kms
+      |abort-migration **
+      |finish-migration **
       |reset
       |rewrap
       |scope **
       |set
+         |aws-kms **
+         |kmip **
+         |vault **
+      |set-migration-config **
+         |aws-kms **
          |kmip **
          |vault **
    |lockout-config
@@ -701,6 +734,10 @@ weka tenant
          |list **
          |reset **
          |set **
+      |privacy **
+         |disable **
+         |enable **
+         |show **
       |revoke-tokens **
    |stats **
    |update **

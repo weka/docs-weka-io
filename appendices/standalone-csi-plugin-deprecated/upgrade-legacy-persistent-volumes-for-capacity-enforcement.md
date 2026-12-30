@@ -1,5 +1,8 @@
 ---
 description: Upgrade legacy WEKA persistent volumes for capacity enforcement.
+metaLinks:
+  alternates:
+    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/RbFr4Mi22lHp0BOihnCJ
 ---
 
 # Upgrade legacy persistent volumes for capacity enforcement

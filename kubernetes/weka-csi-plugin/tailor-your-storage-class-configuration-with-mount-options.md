@@ -2,6 +2,9 @@
 description: >-
   Configure the WEKA CSI Plugin to use specific mount options for tailored
   storage control.
+metaLinks:
+  alternates:
+    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/EHzExx3F3Zu5Ky8Q44jg
 ---
 
 # Configure storage class mount options

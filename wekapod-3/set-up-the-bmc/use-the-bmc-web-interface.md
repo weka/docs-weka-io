@@ -181,7 +181,7 @@ Turn on the chassis identify LED to locate a server in the rack, for example bef
 
 Use the Power Control page to change the power state of one server. The actions affect only the server whose BMC you are signed in to.
 
-<figure><img src="../../.gitbook/assets/Figure_041 (1).png" alt="The Power Control page"><figcaption><p>The Power Control page</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Figure_041.png" alt="The Power Control page"><figcaption><p>The Power Control page</p></figcaption></figure>
 
 | Action            | Result                                                   |
 | ----------------- | -------------------------------------------------------- |

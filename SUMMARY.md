@@ -156,6 +156,7 @@
 * [Data catalog](weka-filesystems-and-object-stores/data-catalog/README.md)
   * [Configure data catalog](weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md)
   * [Analyze storage distribution](weka-filesystems-and-object-stores/data-catalog/analyze-storage-distribution.md)
+  * [Manage background jobs](weka-filesystems-and-object-stores/data-catalog/manage-background-jobs.md)
   * [Data catalog FAQ](weka-filesystems-and-object-stores/data-catalog/data-catalog-faq.md)
 
 ## Additional Protocols
@@ -403,6 +404,7 @@
     * [Manage protocols debug level using the GUI](support/diagnostics-management/protocols-debug-level-management/manage-protocols-debug-level-using-the-gui.md)
     * [Manage protocols debug level using the CLI](support/diagnostics-management/protocols-debug-level-management/manage-protocols-debug-level-using-the-cli.md)
   * [Diagnostics data management](support/diagnostics-management/diagnostics-utility.md)
+* [Active Support](support/active-support.md)
 * [Register for WEKAdemy](support/register-for-wekademy.md)
 
 ## Appendices

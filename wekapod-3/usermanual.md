@@ -55,7 +55,7 @@ At the rear, each sled has a network adapter, a management port, two M.2 boot dr
 
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/img-003.png" alt="The rear of the chassis with the four sleds and the two power supplies, and one sled in detail with the PCIe ports, M.2 slots, Mini IO connectors, ID LED, and rear drive bays R-01 to R-04"><figcaption><p>Rear panel of the standard chassis, with one sled in detail</p></figcaption></figure></div>
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/rear-protocol.png" alt="Rear panel of the protocol server chassis, showing four sleds, two power supplies, and one sled in detail with the protocol server network adapter layout."><figcaption><p>Rear panel of the protocol server chassis, with one sled in detail</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/Figure_004.png" alt="Rear panel of the protocol server chassis, showing four sleds, two power supplies, and one sled in detail with the protocol server network adapter layout."><figcaption><p>Rear panel of the protocol server chassis, with one sled in detail</p></figcaption></figure></div>
 
 #### Drive bays by sled
 

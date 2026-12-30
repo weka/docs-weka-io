@@ -150,6 +150,25 @@ Show cluster-wide audit statistics.
 weka audit cluster stats
 ```
 
+| Parameter                              | Description                                                           |
+| -------------------------------------- | --------------------------------------------------------------------- |
+| `--accumulated`                        | Show accumulated values instead of per-interval values.               |
+| `--aggregate-by <grouping>`            | Aggregate the statistics by one of: process, role, container, server. |
+| `--end-time <time>`                    | End of the time range.                                                |
+| `--exclude-process-ids <process-ids>…` | Exclude the specified process IDs. Multiple values may be supplied.   |
+| `--histogram`                          | Show histogram statistics.                                            |
+| `--interval <duration>`                | Interval between data points.                                         |
+| `--no-units`                           | Omit units from the output.                                           |
+| `--no-zeros`                           | Omit zero values from the output.                                     |
+| `--param <strings>…`                   | Filter by statistic parameter. Multiple values may be supplied.       |
+| `--per-process`                        | Show statistics per process.                                          |
+| `--per-role`                           | Show statistics per role.                                             |
+| `--process-ids <process-ids>…`         | Show statistics only for the specified process IDs.                   |
+| `--query-timeout <duration>`           | Maximum time to wait for the query to complete.                       |
+| `--resolution-secs <duration>`         | Resolution of the returned data points.                               |
+| `--role <process-role>`                | Show statistics only for the specified process role.                  |
+| `--start-time <time>`                  | Start of the time range.                                              |
+
 ### weka audit cluster status
 
 Show the cluster-wide audit configuration.
@@ -167,6 +186,7 @@ Manage per-filesystem audit settings.
 ```sh
 weka audit fs
 ```
+
 ### weka audit fs disable
 
 Disable audit logging on a filesystem.
@@ -175,9 +195,9 @@ Disable audit logging on a filesystem.
 weka audit fs disable <name>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`\* | Name of the filesystem. |
+| Parameter | Description             |
+| --------- | ----------------------- |
+| `name`\*  | Name of the filesystem. |
 
 ### weka audit fs enable
 
@@ -187,9 +207,9 @@ Enable audit logging on a filesystem.
 weka audit fs enable <name>
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`\* | Name of the filesystem. |
+| Parameter | Description             |
+| --------- | ----------------------- |
+| `name`\*  | Name of the filesystem. |
 
 ### weka audit fs set-operations
 
@@ -199,10 +219,10 @@ Set which operations are audited on a filesystem. This replaces the operations s
 weka audit fs set-operations <name> <operations>…
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
-| `name`\* | Name of the filesystem. |
-| `operations`*… | Operations to audit, or 'All', or 'None' to audit nothing. Valid values: open, create, read, modify, delete, rename, close, sessionmanagement, all, none. |
+| Parameter       | Description                                                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*        | Name of the filesystem.                                                                                                                                   |
+| `operations`\*… | Operations to audit, or 'All', or 'None' to audit nothing. Valid values: open, create, read, modify, delete, rename, close, sessionmanagement, all, none. |
 
 ### weka audit fs status
 
@@ -212,9 +232,8 @@ Show the audit settings of each filesystem.
 weka audit fs status [--name <filesystem>]
 ```
 
-| Parameter | Description |
-| --------- | ----------- |
+| Parameter              | Description                |
+| ---------------------- | -------------------------- |
 | `--name` \<filesystem> | Show only this filesystem. |
 
 **Columns:** `uid`, `id`, `name`, `audit`, `audit_open_close`, `audit_operations`
-

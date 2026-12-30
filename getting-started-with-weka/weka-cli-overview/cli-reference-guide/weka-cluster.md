@@ -99,18 +99,19 @@ weka cluster container [<container-ids>…] [--backends] [--clients] [--council]
 
 ### weka cluster container activate
 
-Activate the supplied containers, or all containers if none are supplied.
+Activate the supplied containers, or every inactive container with --all.
 
 ```sh
-weka cluster container activate [<container-id>…] [--no-wait] [--skip-activate-drives] [--skip-resource-validation]
+weka cluster container activate [<container-id>…] [--all] [--no-wait] [--skip-activate-drives] [--skip-resource-validation]
 ```
 
-| Parameter                    | Description                            |
-| ---------------------------- | -------------------------------------- |
-| `container-id`…              | ID of the container to activate.       |
-| `--no-wait`                  | Do not wait for operation to complete. |
-| `--skip-activate-drives`     | Skip activating container's drives.    |
-| `--skip-resource-validation` | Skip resource validation.              |
+| Parameter                    | Description                                                           |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `container-id…`              | ID of the container to activate.                                      |
+| `--all`                      | Activate every inactive container. Cannot be used with container IDs. |
+| `--no-wait`                  | Do not wait for operation to complete.                                |
+| `--skip-activate-drives`     | Skip activating container's drives.                                   |
+| `--skip-resource-validation` | Skip resource validation.                                             |
 
 ### weka cluster container add
 
@@ -490,31 +491,33 @@ weka cluster drive [<drive>…] [--container <container-ids>…] [--show-removed
 
 ### weka cluster drive activate
 
-Activate the supplied drives, or all drives if none are specified.
+Activate the supplied drives, or every inactive drive with --all.
 
 ```sh
-weka cluster drive activate [<drive>…]
+weka cluster drive activate [<drive>…] [--all]
 ```
 
-| Parameter | Description                                                                              |
-| --------- | ---------------------------------------------------------------------------------------- |
-| `drive`…  | Drive IDs or UUIDs to activate. If not specified, all inactive drives will be activated. |
+| Parameter | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| `drive…`  | Drive IDs or UUIDs to activate.                               |
+| `--all`   | Activate every inactive drive. Cannot be used with drive IDs. |
 
 ### weka cluster drive add
 
 Add the given drive.
 
 ```sh
-weka cluster drive add <container> <device-paths>… [--allow-format-non-wekafs-drives] [--force] [--pool <drive-pool>]
+weka cluster drive add <container> <device-paths>… [--allow-format-non-wekafs-drives] [--force] [--pool <drive-pool>] [--take-over]
 ```
 
-| Parameter                          | Description                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `container`\*                      | ID of the container where the drive is attached.                                                              |
-| `device-paths`\*…                  | Device paths or UUIDs of the drive(s) to add. A proxy-physical UUID adds all of its matching virtual drives.  |
-| `--allow-format-non-wekafs-drives` | Allow reuse of drives formatted by other software.                                                            |
-| `--force`                          | Force formatting for WEKA. Bypasses all safety checks; use with caution.                                      |
-| `--pool` \<drive-pool>             | Disk pool for the drive. Affects how blocks from the drive are used. Valid values: auto, iu4k, iubig, legacy. |
+| Parameter                          | Description                                                                                                                  |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `container`\*                      | ID of the container where the drive is attached.                                                                             |
+| `device-paths`\*`…`                | Device paths or UUIDs of the drive(s) to add. A proxy-physical UUID adds all of its matching virtual drives.                 |
+| `--allow-format-non-wekafs-drives` | Allow reuse of drives formatted by other software.                                                                           |
+| `--force`                          | Force formatting for WEKA. Bypasses all safety checks; use with caution.                                                     |
+| `--pool <drive-pool>`              | Disk pool for the drive. Affects how blocks from the drive are used. Valid values: auto, iu4k, iubig, legacy.                |
+| `--take-over`                      | Move a drive that another container still holds, once that container is down. Refused while the drive's owner process is up. |
 
 **Columns:** `dev_file`, `dev_uuid`, `size`, `iu_size`
 
@@ -840,12 +843,12 @@ weka cluster process [<process-ids>…] [--backends] [--clients] [--container <c
 
 **Columns:** `uid`, `process`, `containerId`, `slot`, `hostname`, `container`, `ips`, `status`, `software`, `release`, `role`, `mode`, `netmode`, `configuredNet`, `leadership`, `cpuId`, `core`, `socket`, `numa`, `cpuModel`, `memory`, `uptime`, `fdName`, `fdId`, `traceHistory`, `fencingReason`, `joinRejectReason`, `failureText`, `failure`, `failureTime`, `failureCode`, `recentFailure`, `deniedReason`, `deniedTime`
 
-## weka cluster server
+## weka cluster servers
 
 Manage physical (or in some cases virtual) servers.
 
 ```sh
-weka cluster server [--roles <machine-roles>…]
+weka cluster servers [--roles <machine-roles>…]
 ```
 
 | Parameter                   | Description                                                                                                                                                            |
@@ -854,7 +857,7 @@ weka cluster server [--roles <machine-roles>…]
 
 **Columns:** `hostname`, `uid`, `ip`, `port`, `roles`, `deployment_mode`, `status`, `up_since`, `uptime`, `cores`, `memory`, `drives`, `processes`, `load`, `versions`, `architecture`, `ready_for_maintenance`, `requested_action`
 
-### weka cluster server list
+### weka cluster servers list
 
 List the cluster servers.
 
@@ -868,12 +871,12 @@ weka cluster server list [--roles <machine-roles>…]
 
 **Columns:** `hostname`, `uid`, `ip`, `port`, `roles`, `deployment_mode`, `status`, `up_since`, `uptime`, `cores`, `memory`, `drives`, `processes`, `load`, `versions`, `architecture`, `ready_for_maintenance`, `requested_action`
 
-### weka cluster server requested-action
+### weka cluster servers requested-action
 
 Set the requested action for all backend containers on the supplied servers to gracefully stop, restart, or apply container resources.
 
 ```sh
-weka cluster server requested-action <action> <servers>… [--timeout <duration>]
+weka cluster servers requested-action <action> <servers>… [--timeout <duration>]
 ```
 
 | Parameter               | Description                                                                                                |
@@ -882,12 +885,12 @@ weka cluster server requested-action <action> <servers>… [--timeout <duration>
 | `servers`\*…            | Server(s) to request action on — specify by server UID or hostname.                                        |
 | `--timeout` \<duration> | Timeout for the action to be applied.                                                                      |
 
-### weka cluster server show
+### weka cluster servers show
 
 Show details for one cluster server.
 
 ```sh
-weka cluster server show <server> [--show-all] [--show-containers] [--show-drives] [--show-networks] [--show-processes]
+weka cluster servers show <server> [--show-all] [--show-containers] [--show-drives] [--show-networks] [--show-processes]
 ```
 
 | Parameter           | Description                                                                                      |
@@ -1073,14 +1076,15 @@ weka cluster task throttle <task-id> [--throttle <float>]
 Update cluster configuration.
 
 ```sh
-weka cluster update [--bucket-raft-size <uint8>] [--cluster-name <string>] [--data-drives <uint8>] [--hot-spare-failure-domains <uint16>] [--parity-drives <uint8>] [--scrubber-bytes-per-sec <bytes>]
+weka cluster update [--bucket-raft-size <uint8>] [--cluster-name <string>] [--data-drives <uint8>] [--force] [--hot-spare-failure-domains <uint16>] [--parity-drives <uint8>] [--scrubber-bytes-per-sec <bytes>]
 ```
 
-| Parameter                               | Description                              |
-| --------------------------------------- | ---------------------------------------- |
-| `--bucket-raft-size` \<uint8>           | Number of members in bucket raft.        |
-| `--cluster-name` \<string>              | Cluster name.                            |
-| `--data-drives` \<uint8>                | Number of RAID data drives.              |
-| `--hot-spare-failure-domains` \<uint16> | Number of hot spare failure domains.     |
-| `--parity-drives` \<uint8>              | Number of RAID protection parity drives. |
-| `--scrubber-bytes-per-sec` \<bytes>     | Rate of RAID scrubbing per second.       |
+| Parameter                              | Description                                                                                                                                                                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--bucket-raft-size <uint8>`           | Number of members in bucket raft. Keeps the bucket raft size and the cluster leadership size from following --parity-drives.                                                                                                                                |
+| `--cluster-name <string>`              | Cluster name.                                                                                                                                                                                                                                               |
+| `--data-drives <uint8>`                | Number of RAID data drives. Changing it on an initialized cluster asks for confirmation.                                                                                                                                                                    |
+| `-f`, `--force`                        | Force action. Perform this action without further confirmation.                                                                                                                                                                                             |
+| `--hot-spare-failure-domains <uint16>` | Number of hot spare failure domains.                                                                                                                                                                                                                        |
+| `--parity-drives <uint8>`              | Number of RAID protection parity drives. Unless --bucket-raft-size is given, this option also sets the bucket raft size and the cluster leadership size to 2\*parity+1 (5, 7, or 9). With 3 or 4 parity drives, start-io then needs 7 or 9 failure domains. |
+| `--scrubber-bytes-per-sec <bytes>`     | Rate of RAID scrubbing per second.                                                                                                                                                                                                                          |

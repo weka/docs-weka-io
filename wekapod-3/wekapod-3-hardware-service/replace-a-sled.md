@@ -16,7 +16,7 @@ Video: Replace a left sled in a WEKApod 3 chassis
 Video: Replace a right sled in a WEKApod 3 chassis
 {% endembed %}
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-051 (1).png" alt="Rear view of the standard chassis showing sleds 4 and 2 on the left and sleds 3 and 1 on the right with the power supplies between them, and one sled in detail with rear drive bays R-01 to R-04."><figcaption><p>Rear view of the standard chassis, with one sled in detail</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-051.png" alt="Rear view of the standard chassis showing sleds 4 and 2 on the left and sleds 3 and 1 on the right with the power supplies between them, and one sled in detail with rear drive bays R-01 to R-04."><figcaption><p>Rear view of the standard chassis, with one sled in detail</p></figcaption></figure></div>
 
 ### Before you begin
 
@@ -27,12 +27,12 @@ Prepare the server. See [prepare-a-server-for-maintenance.md](prepare-a-server-f
 1. Shut down the server and disconnect its cables.
 2. Turn the thumb screw on the sled handle counterclockwise to remove it.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-053 (1).jpg" alt="Rear of a sled showing the thumb screw (circled) and the latch rotating, with an inset showing the sled position at the rear of the chassis."><figcaption><p>Turn the thumb screw counterclockwise and rotate the latch</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-053.jpg" alt="Rear of a sled showing the thumb screw (circled) and the latch rotating, with an inset showing the sled position at the rear of the chassis."><figcaption><p>Turn the thumb screw counterclockwise and rotate the latch</p></figcaption></figure></div>
 
 3. Rotate the latch.
 4. Pull the sled straight out of the chassis.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-054 (1).jpg" alt="Sled being pulled straight out of the chassis, with an arrow showing the direction."><figcaption><p>Pull the sled straight out of the chassis</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/img-054.jpg" alt="Sled being pulled straight out of the chassis, with an arrow showing the direction."><figcaption><p>Pull the sled straight out of the chassis</p></figcaption></figure></div>
 
 ### Install a sled
 

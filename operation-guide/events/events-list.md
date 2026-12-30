@@ -29,100 +29,127 @@ description: >-
 
 ### Catalog
 
-| Type                                  | Severity | Description                                        |
-| ------------------------------------- | -------- | -------------------------------------------------- |
-| CatalogIndexFsCapacityCritical        | CRITICAL | Catalog indexfs filesystem is at critical capacity |
-| CatalogIngestionCompleted             | INFO     | Catalog ingestion completed                        |
-| CatalogIngestionFailed                | MAJOR    | Catalog ingestion failed                           |
-| CatalogMetadataDeleteAllTaskCompleted | INFO     | Catalog metadata deletion all task completed       |
-| CatalogMetadataDeleteAllTaskCreated   | INFO     | Catalog metadata deletion all task created         |
-| CatalogMetadataDeleteAllTaskFailed    | MAJOR    | Catalog metadata deletion all task failed          |
-| CatalogMetadataDeleteTaskCompleted    | INFO     | Catalog metadata deletion completed                |
-| CatalogMetadataDeleteTaskCreated      | INFO     | Catalog metadata deletion task created             |
-| CatalogMetadataDeleteTaskFailed       | MAJOR    | Catalog metadata deletion failed                   |
-| CatalogServiceProcessStatus           | INFO     | Catalog service process status update              |
+| Type                                  | Severity | Description                                                                                                                                                                                                       |
+| ------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CatalogClusterEventCreated            | INFO     | A catalog cluster was created.                                                                                                                                                                                    |
+| CatalogClusterEventDestroyed          | INFO     | A catalog cluster was removed.                                                                                                                                                                                    |
+| CatalogClusterEventUpdated            | INFO     | The catalog cluster configuration was updated.                                                                                                                                                                    |
+| CatalogConfigUpdated                  | INFO     | The catalog indexing configuration was updated.                                                                                                                                                                   |
+| CatalogCoordinatorMoved               | INFO     | The catalog coordinator and the catalog API were placed on another container.                                                                                                                                     |
+| CatalogCoordinatorUpdated             | INFO     | The catalog coordinator configuration was updated.                                                                                                                                                                |
+| CatalogHostJoined                     | INFO     | A container joined the catalog cluster.                                                                                                                                                                           |
+| CatalogHostLeft                       | INFO     | A container left the catalog cluster.                                                                                                                                                                             |
+| CatalogHostMemoryDown                 | WARNING  | A catalog container cannot run catalog work because its catalog memory is not available.                                                                                                                          |
+| CatalogIndexFsCapacityCritical        | CRITICAL | Catalog indexfs filesystem is at critical capacity                                                                                                                                                                |
+| CatalogIndexingSkippedNonRootFs       | WARNING  | A filesystem outside the Root tenant has catalog indexing on, and the catalog does not index it.                                                                                                                  |
+| CatalogIndexPartsMissing              | WARNING  | Part of a filesystem's catalog index was missing, and the access points that depended on it were removed.                                                                                                         |
+| CatalogIndexRemovedForBaseline        | WARNING  | A filesystem's catalog index was removed because its tables were created for a different bucket count, and its next ingestion runs as a baseline.                                                                 |
+| CatalogIndexRemovedForLostSnapshot    | WARNING  | A filesystem's catalog index was removed because the snapshot it was last updated from no longer exists, and its next ingestion runs as a baseline.                                                               |
+| CatalogIngestDueTimeDropped           | WARNING  | A catalog ingestion due time was dropped because an ingestion of the filesystem was already waiting.                                                                                                              |
+| CatalogIngestionCompleted             | INFO     | Catalog ingestion completed                                                                                                                                                                                       |
+| CatalogIngestionCompletedWithWarning  | WARNING  | A catalog ingestion published its snapshot, which remains queryable, but a later step failed or the ingestion was aborted.                                                                                        |
+| CatalogIngestionFailed                | MAJOR    | Catalog ingestion failed                                                                                                                                                                                          |
+| CatalogMemoryAllocated                | INFO     | The catalog memory was allocated on a catalog container, which can now run catalog work.                                                                                                                          |
+| CatalogMemoryReleased                 | INFO     | The catalog memory of a server was released because the server is no longer a catalog container.                                                                                                                  |
+| CatalogMetadataDeleteAllTaskCompleted | INFO     | Catalog metadata deletion all task completed                                                                                                                                                                      |
+| CatalogMetadataDeleteAllTaskCreated   | INFO     | Catalog metadata deletion all task created                                                                                                                                                                        |
+| CatalogMetadataDeleteAllTaskFailed    | MAJOR    | Catalog metadata deletion all task failed                                                                                                                                                                         |
+| CatalogMetadataDeleteTaskCompleted    | INFO     | Catalog metadata deletion completed                                                                                                                                                                               |
+| CatalogMetadataDeleteTaskCreated      | INFO     | Catalog metadata deletion task created                                                                                                                                                                            |
+| CatalogMetadataDeleteTaskFailed       | MAJOR    | Catalog metadata deletion failed                                                                                                                                                                                  |
+| CatalogNoHostUp                       | WARNING  | The catalog coordinator cannot move, as no container of the catalog cluster has its catalog memory available.                                                                                                     |
+| CatalogQueryResultsRemovedForSpace    | WARNING  | Catalog query results were removed to free space on the catalog index filesystem.                                                                                                                                 |
+| CatalogRebaselinedForLostSnapshot     | WARNING  | The snapshot from which the catalog index of a filesystem was last updated no longer exists. The next catalog ingestion runs as a baseline. Earlier catalog points remain available until retention removes them. |
+| CatalogRebaselinedForRestore          | WARNING  | A filesystem was restored to an earlier state. The next catalog ingestion runs as a baseline. Earlier catalog points remain available until retention removes them.                                               |
+| CatalogRetainedPointsOverMaximum      | WARNING  | The retention tiers keep more access points than the maximum, and the oldest of them were removed.                                                                                                                |
+| CatalogServiceProcessStatus           | INFO     | Catalog service process status update                                                                                                                                                                             |
+| CatalogTaskAborted                    | INFO     | A catalog task was aborted.                                                                                                                                                                                       |
 
 ### Cloud
 
-| Type                                | Severity | Description                                         |
-| ----------------------------------- | -------- | --------------------------------------------------- |
-| ClientsReportingViaBackendsDisabled | DEBUG    | Clients reporting to cloud via backends disabled    |
-| ClientsReportingViaBackendsEnabled  | DEBUG    | Clients reporting to cloud via backends enabled     |
-| CloudDisabled                       | INFO     | Cloud WEKA Home integration is disabled.            |
-| CloudEnabled                        | INFO     | Cloud WEKA Home integration is enabled.             |
-| CloudProxyUpdated                   | INFO     | Cloud WEKA Home proxy configuration is updated.     |
-| CloudSetUploadRate                  | INFO     | Cloud WEKA Home upload rate limit changed.          |
-| CloudStatsErrorClearedEvent         | WARNING  | Cloud statistics are now written successfully.      |
-| CloudStatsErrorEvent                | WARNING  | Fails to write cloud statistics for upload.         |
-| DiagsUploaded                       | INFO     | Diagnostic information uploaded to Cloud WEKA Home. |
-| LowDiskSpaceClearedEvent            | WARNING  | Host disk space returned to normal levels.          |
-| LowDiskSpaceEvent                   | WARNING  | Host is running low on available disk space.        |
-| WekaHomeProxyUploaderStartFailed    | DEBUG    | Failed to start the Weka Home Proxy Uploader Server |
+| Type                                | Severity | Description                                                                                                      |
+| ----------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| ActiveSupportSwitchChanged          | INFO     | An Active Support switch was changed.                                                                            |
+| ClientsReportingViaBackendsDisabled | DEBUG    | Clients are required to report to WEKA Home directly, without falling back to a backend server.                  |
+| ClientsReportingViaBackendsEnabled  | DEBUG    | Clients are allowed to report to WEKA Home through a backend server when they cannot reach it directly.          |
+| CloudDisabled                       | INFO     | Cloud WEKA Home integration is disabled.                                                                         |
+| CloudEnabled                        | INFO     | Cloud WEKA Home integration is enabled.                                                                          |
+| CloudProxyUpdated                   | INFO     | Cloud WEKA Home proxy configuration is updated.                                                                  |
+| CloudSetUploadRate                  | INFO     | Cloud WEKA Home upload rate limit changed.                                                                       |
+| CloudStatsErrorClearedEvent         | WARNING  | Cloud statistics are now written successfully.                                                                   |
+| CloudStatsErrorEvent                | WARNING  | Fails to write cloud statistics for upload.                                                                      |
+| CloudUploadDirectRestored           | INFO     | A client regained direct connectivity to WEKA Home and stopped uploading telemetry through a backend server.     |
+| CloudUploadFellBackToBackends       | INFO     | A client could not upload telemetry to WEKA Home directly and switched to uploading it through a backend server. |
+| DiagsUploaded                       | INFO     | Diagnostic information uploaded to Cloud WEKA Home.                                                              |
+| LowDiskSpaceClearedEvent            | WARNING  | Host disk space returned to normal levels.                                                                       |
+| LowDiskSpaceEvent                   | WARNING  | Host is running low on available disk space.                                                                     |
+| WekaHomeProxyUploaderStartFailed    | DEBUG    | Failed to start the Weka Home Proxy Uploader Server                                                              |
 
 ### Clustering
 
-| Type                                      | Severity | Description                                                                                           |
-| ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| AllBucketsResponsive                      | INFO     | All compute resources are responding normally.                                                        |
-| BucketDrainerCompleted                    | INFO     | NDU bucket drainer request completed successfully.                                                    |
-| BucketDrainerFailed                       | WARNING  | NDU bucket drainer request failed.                                                                    |
-| BucketDrainerStalled                      | WARNING  | NDU bucket drainer iteration made no progress.                                                        |
-| BucketDrainerStarted                      | INFO     | NDU bucket drainer request started.                                                                   |
-| BucketRandomizerSwap                      | INFO     | Bucket randomizer swaps agent assignments.                                                            |
-| BucketRedist                              | INFO     | Bucket distribution rebalanced across cluster.                                                        |
-| BucketRowHasStaleNodeId                   | INFO     | Bucket contains stale process identifier (NodeId).                                                    |
-| CatalogClusterEventCreated                | INFO     | Catalog cluster configuration change                                                                  |
-| CatalogClusterEventDestroyed              | INFO     | Catalog cluster configuration change                                                                  |
-| CatalogClusterEventUpdated                | INFO     | Catalog cluster configuration change                                                                  |
-| CatalogConfigUpdated                      | INFO     | Catalog indexing configuration updated                                                                |
-| CatalogCoordinatorUpdated                 | INFO     | Catalog coordinator configuration updated                                                             |
-| ClientConnected                           | INFO     | Client connected to cluster.                                                                          |
-| ClientDisconnected                        | INFO     | Client disconnected from cluster.                                                                     |
-| ClientRemoved                             | INFO     | Disconnected client is being removed from cluster.                                                    |
-| ClientsUnavailable                        | CRITICAL | Some clients are unavailable due to insufficient backends.                                            |
-| ClockSkewedHostJoin                       | MINOR    | Container cannot join cluster due to clock skew with existing container.                              |
-| ClusterDeploymentModeChanged              | INFO     | Cluster deployment mode changed (auto-detected)                                                       |
-| ClusteringFailure                         | MINOR    | Container fails to join cluster.                                                                      |
-| ClusterInitializationFailed               | MAJOR    | Cluster initialization process failed.                                                                |
-| ClusterInitialized                        | INFO     | Cluster successfully initialized.                                                                     |
-| ClusterLeaderInsufficientPeerConnectivity | INFO     | The cluster leader has connectivity issues with too many peers.                                       |
-| ConfigChangeSetsSliderErasedUponStartup   | WARNING  | Configuration ChangeSet buffer was erased upon startup.                                               |
-| ConfigChangeSetsSliderFull                | MINOR    | Configuration changeset buffer is full while process pulls configuration updates.                     |
-| ConfigChangeSetsSliderReset               | INFO     | Configuration ChangeSet buffer was reset.                                                             |
-| ConfigGenerationHasNoFirstChunk           | MINOR    | Cannot apply partial configuration generation without initial chunk.                                  |
-| ConfigSnapshotPulled                      | MINOR    | Configuration snapshot retrieved.                                                                     |
-| DataServiceClusterCreated                 | INFO     | Data service cluster created                                                                          |
-| DataServiceClusterDestroyed               | INFO     | Data service cluster destroyed                                                                        |
-| DataServiceClusterUpdated                 | INFO     | Data service cluster updated                                                                          |
-| DoubleUnmatchingMachineIdentifier         | MAJOR    | Multiple containers detected with identical Agent-Machine-ID but different SMBIOS unique identifiers. |
-| GrimReaperFencingNode                     | MINOR    | Partially connected process selected for fencing by Grim Reaper process.                              |
-| HostActivated                             | INFO     | Host configuration change                                                                             |
-| HostAdded                                 | INFO     | Host configuration change                                                                             |
-| HostAdding                                | INFO     | Host configuration change                                                                             |
-| HostDeactivated                           | INFO     | Host configuration change                                                                             |
-| HostDeactivating                          | INFO     | Host configuration change                                                                             |
-| HostDrained                               | INFO     | Host configuration change                                                                             |
-| HostDraining                              | INFO     | Host configuration change                                                                             |
-| HostRemoved                               | INFO     | Host configuration change                                                                             |
-| HostRemoving                              | INFO     | Host configuration change                                                                             |
-| HostRemovingFailed                        | INFO     | Host configuration change                                                                             |
-| HostRequestedActionTimeout                | WARNING  | Host requested action timed out.                                                                      |
-| LeaderChanged                             | WARNING  | Cluster leadership modified to different process.                                                     |
-| LeaderSteppingUpAfterUpgrade              | INFO     | New cluster leader assumes control after upgrade completion.                                          |
-| NetnsImprintFailure                       | MINOR    | Netns creation failed during container join                                                           |
-| NodeJoinBlockedByPartialConnectivity      | WARNING  | Process blocked from progressing in cluster join due to partial connectivity.                         |
-| NodeNetworkUnstable                       | MAJOR    | Process experiences unstable network connectivity.                                                    |
-| NodePartiallyConnected                    | MINOR    | Partially connected process removed from cluster.                                                     |
-| NodeRejoined                              | INFO     | Process successfully rejoined cluster.                                                                |
-| NodesNotInExpectedState                   | MAJOR    | Some processes are not in expected operational state.                                                 |
-| NodeUnreachable                           | MINOR    | Unreachable process removed from cluster.                                                             |
-| OperationTookTooLong                      | WARNING  | Cluster operation exceeds expected completion time.                                                   |
-| PersistentUnresponsiveBuckets             | CRITICAL | Some compute resources unresponsive for more than {longUnresponsivenessMinutes} minutes.              |
-| PreviousCluster                           | INFO     | Container was previously part of different cluster.                                                   |
-| RejoinFailureReport                       | MINOR    | Containers (nodes) failed to rejoin.                                                                  |
-| UnresponsiveBuckets                       | MAJOR    | Some compute resources are not responding to requests.                                                |
-| WrongConfigSignatureForRaftSnapshot       | MINOR    | Attempts to load RAFT snapshot with incompatible configuration signature.                             |
-| WrongSchemaVersionForRaftSnapshot         | MINOR    | Attempts to load RAFT snapshot with incompatible schema version.                                      |
+| Type                                      | Severity | Description                                                                                                                                                                                 |
+| ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AllBucketsResponsive                      | INFO     | All compute resources are responding normally.                                                                                                                                              |
+| BucketCouncilChangeDeferred               | INFO     | A bucket's council change waits until enough of its members are up to commit it.                                                                                                            |
+| BucketDrainerCompleted                    | INFO     | NDU bucket drainer request completed successfully.                                                                                                                                          |
+| BucketDrainerFailed                       | WARNING  | NDU bucket drainer request failed.                                                                                                                                                          |
+| BucketDrainerStalled                      | WARNING  | NDU bucket drainer iteration made no progress.                                                                                                                                              |
+| BucketDrainerStarted                      | INFO     | NDU bucket drainer request started.                                                                                                                                                         |
+| BucketRandomizerSwap                      | INFO     | Bucket randomizer swaps agent assignments.                                                                                                                                                  |
+| BucketRedist                              | INFO     | Bucket distribution rebalanced across cluster.                                                                                                                                              |
+| BucketRowHasStaleNodeId                   | INFO     | Bucket contains stale process identifier (NodeId).                                                                                                                                          |
+| CatalogClusterEventCreated                | INFO     | Catalog cluster configuration change                                                                                                                                                        |
+| CatalogClusterEventDestroyed              | INFO     | Catalog cluster configuration change                                                                                                                                                        |
+| CatalogClusterEventUpdated                | INFO     | Catalog cluster configuration change                                                                                                                                                        |
+| CatalogConfigUpdated                      | INFO     | Catalog indexing configuration updated                                                                                                                                                      |
+| CatalogCoordinatorUpdated                 | INFO     | Catalog coordinator configuration updated                                                                                                                                                   |
+| ClientConnected                           | INFO     | Client connected to cluster.                                                                                                                                                                |
+| ClientDisconnected                        | INFO     | Client disconnected from cluster.                                                                                                                                                           |
+| ClientRemoved                             | INFO     | Disconnected client is being removed from cluster.                                                                                                                                          |
+| ClientsUnavailable                        | CRITICAL | Some clients are unavailable due to insufficient backends.                                                                                                                                  |
+| ClockSkewedHostJoin                       | MINOR    | Container cannot join cluster due to clock skew with existing container.                                                                                                                    |
+| ClusterDeploymentModeChanged              | INFO     | Cluster deployment mode changed (auto-detected)                                                                                                                                             |
+| ClusteringFailure                         | MINOR    | Container fails to join cluster.                                                                                                                                                            |
+| ClusterInitializationFailed               | MAJOR    | Cluster initialization process failed.                                                                                                                                                      |
+| ClusterInitialized                        | INFO     | Cluster successfully initialized.                                                                                                                                                           |
+| ClusterLeaderInsufficientPeerConnectivity | INFO     | The cluster leader has connectivity issues with too many peers.                                                                                                                             |
+| ConfigChangeSetsSliderErasedUponStartup   | WARNING  | Configuration ChangeSet buffer was erased upon startup.                                                                                                                                     |
+| ConfigChangeSetsSliderFull                | MINOR    | Configuration changeset buffer is full while process pulls configuration updates.                                                                                                           |
+| ConfigChangeSetsSliderReset               | INFO     | Configuration ChangeSet buffer was reset.                                                                                                                                                   |
+| ConfigGenerationHasNoFirstChunk           | MINOR    | Cannot apply partial configuration generation without initial chunk.                                                                                                                        |
+| ConfigSnapshotPulled                      | MINOR    | Configuration snapshot retrieved.                                                                                                                                                           |
+| ConfigSnapshotPullSkipped                 | MINOR    | A process that cannot save the configuration snapshot skipped the snapshot transfer.                                                                                                        |
+| ContainerJoinedWithEmptyMachineIdentifier | WARNING  | A container joined the cluster without a server machine identifier.                                                                                                                         |
+| DataServiceClusterCreated                 | INFO     | Data service cluster created                                                                                                                                                                |
+| DataServiceClusterDestroyed               | INFO     | Data service cluster destroyed                                                                                                                                                              |
+| DataServiceClusterUpdated                 | INFO     | Data service cluster updated                                                                                                                                                                |
+| DoubleUnmatchingMachineIdentifier         | MAJOR    | Multiple containers detected with identical Agent-Machine-ID but different SMBIOS unique identifiers.                                                                                       |
+| HostActivated                             | INFO     | Host configuration change                                                                                                                                                                   |
+| HostAdded                                 | INFO     | Host configuration change                                                                                                                                                                   |
+| HostAdding                                | INFO     | Host configuration change                                                                                                                                                                   |
+| HostDeactivated                           | INFO     | Host configuration change                                                                                                                                                                   |
+| HostDeactivating                          | INFO     | Host configuration change                                                                                                                                                                   |
+| HostDrained                               | INFO     | Host configuration change                                                                                                                                                                   |
+| HostDraining                              | INFO     | Host configuration change                                                                                                                                                                   |
+| HostRemoved                               | INFO     | Host configuration change                                                                                                                                                                   |
+| HostRemoving                              | INFO     | Host configuration change                                                                                                                                                                   |
+| HostRemovingFailed                        | INFO     | Host configuration change                                                                                                                                                                   |
+| HostRequestedActionTimeout                | WARNING  | Host requested action timed out.                                                                                                                                                            |
+| InvalidOverlayPublished                   | MAJOR    | An overlay failed validation, including when rebuilt from scratch, and is in use anyway.                                                                                                    |
+| LeaderChanged                             | WARNING  | Cluster leadership modified to different process.                                                                                                                                           |
+| LeaderSteppingUpAfterUpgrade              | INFO     | New cluster leader assumes control after upgrade completion.                                                                                                                                |
+| NetnsImprintFailure                       | MINOR    | Netns creation failed during container join                                                                                                                                                 |
+| NodeRejoined                              | INFO     | Process successfully rejoined cluster.                                                                                                                                                      |
+| NodesNotInExpectedState                   | MAJOR    | Some processes are not in expected operational state.                                                                                                                                       |
+| NodeUnreachable                           | MINOR    | Unreachable process removed from cluster.                                                                                                                                                   |
+| OperationTookTooLong                      | WARNING  | Cluster operation exceeds expected completion time.                                                                                                                                         |
+| PersistentUnresponsiveBuckets             | CRITICAL | Some compute resources unresponsive for more than {longUnresponsivenessMinutes} minutes.                                                                                                    |
+| PreviousCluster                           | INFO     | Container was previously part of different cluster.                                                                                                                                         |
+| RejectedConfigSnapshotFromOlderPeer       | WARNING  | A pulled configuration snapshot was rejected because it came from an older-version peer and required a schema upgrade. A source of the same or a newer version is expected to be available. |
+| RejoinFailureReport                       | MINOR    | Containers (nodes) failed to rejoin.                                                                                                                                                        |
+| UnresponsiveBuckets                       | MAJOR    | Some compute resources are not responding to requests.                                                                                                                                      |
+| WrongConfigSignatureForRaftSnapshot       | MINOR    | Attempts to load RAFT snapshot with incompatible configuration signature.                                                                                                                   |
+| WrongSchemaVersionForRaftSnapshot         | MINOR    | Attempts to load RAFT snapshot with incompatible schema version.                                                                                                                            |
 
 ### Config
 
@@ -134,6 +161,7 @@ description: >-
 | CannotAddAnotherContainerWithTheSameMachineId                | WARNING  | Cannot add additional container with duplicate server identifier.                                                   |
 | ClientTargetVersionChange                                    | INFO     | Client target version updated.                                                                                      |
 | ConfigAddedKeyManually                                       | INFO     | Configuration value manually added by cluster administrator.                                                        |
+| ConfigCannotBePersistedToBootDrive                           | MAJOR    | The configuration cannot be saved to the local boot drive.                                                          |
 | ConfigCapabilityFormatChanged!"max\_supported\_test\_format" | INFO     | Cluster capability max\_supported\_test\_format has been updated                                                    |
 | ConfigOverridden                                             | INFO     | Configuration value overridden by cluster administrator.                                                            |
 | ConfigOverrideChanged                                        | INFO     | Config override changed.                                                                                            |
@@ -148,6 +176,8 @@ description: >-
 | ContainerBlacklistToggle                                     | INFO     | Container is denylisted or removed from denylist.                                                                   |
 | DirectoryQuotasDisabled                                      | INFO     | Directory quotas disabled.                                                                                          |
 | DirectoryQuotasEnabled                                       | INFO     | Directory quotas enabled.                                                                                           |
+| DriverTargetVersionChange                                    | INFO     | The driver target version was updated.                                                                              |
+| DriverTargetVersionReset                                     | INFO     | The driver target version was reset.                                                                                |
 | EncounteredEntryWithNewVersionInRaftLog                      | MINOR    | Encountered RAFT entry in RAFT log with newer version than existing one.                                            |
 | FetchLocalStateNoDrainTooLongReport                          | MAJOR    | Process fails to drain the local-state changes queue of some overlay children (changes rate exceeds fetching rate). |
 | HostRequestedActionChange                                    | INFO     | Container requested action changed.                                                                                 |
@@ -238,124 +268,131 @@ description: >-
 
 ### Filesystem
 
-| Type                                       | Severity | Description                                                                           |
-| ------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| BackgroundDirDeleteTask                    | INFO     | Background directory deletion task started.                                           |
-| BackgroundDirDeleteTaskProgress            | INFO     | Background directory deletion task progress                                           |
-| BlockReadFailure                           | CRITICAL | Fails to read block.                                                                  |
-| BlockSeekFinished                          | MAJOR    | Block seek finished.                                                                  |
-| BlockSeekStarted                           | MAJOR    | Block seek started for secondary metadata block that could not be read.               |
-| BrokenFile                                 | MAJOR    | File metadata corruption.                                                             |
-| CacheFlushHanging                          | MAJOR    | Host hangs while syncing file's write cache to cluster.                               |
-| CatalogTaskAborted                         | INFO     | Catalog task aborted                                                                  |
-| CharterNotificationDropped                 | MAJOR    | Dropped a charter notification to an unresponsive client                              |
-| CheckingTimeoutForFSCK                     | MAJOR    | During integrity check, a timeout occurred; some checks may have been skipped         |
-| ChecksumErrorInBackgroundWrite             | MAJOR    | Checksum error detected by the drive process during block commit.                     |
-| ChecksumErrorInCommit                      | MAJOR    | Checksum error detected by SSD node in committing block.                              |
-| ChecksumErrorInWrite                       | CRITICAL | Checksum error detected by COMPUTE process in write.                                  |
-| ChokingBlockingIOs                         | MAJOR    | Backend choking is now blocking IOs.                                                  |
-| ClusterwideJobAborting                     | INFO     | Clusterwide Job configuration change                                                  |
-| ClusterwideJobAdded                        | INFO     | Clusterwide Job configuration change                                                  |
-| ClusterwideJobRemoved                      | INFO     | Clusterwide Job configuration change                                                  |
-| CWTaskTemplateFinished                     | INFO     | Cluster-wide task (CWTask) template finished.                                         |
-| DefaultDirectoryQuotaSet                   | INFO     | Default directory quota set.                                                          |
-| DefaultDirectoryQuotaUnset                 | INFO     | Default directory quota unset.                                                        |
-| DestageBlocked                             | CRITICAL | Cannot start destage of bucket.                                                       |
-| DestageBlockedByOperation                  | MAJOR    | Mutating operation stalls and prevents destage progress.                              |
-| DestageHanging                             | CRITICAL | Destage of bucket is hanging.                                                         |
-| DirectoryQuotaSet                          | INFO     | Directory quota set.                                                                  |
-| DirectoryQuotaUnset                        | INFO     | Directory quota unset.                                                                |
-| DumpSnapHashCompleted                      | INFO     | Finishes snap hash manifest scan.                                                     |
-| FailedToAddClusterwideJob                  | MAJOR    | Failed to add the cluster-wide job because the queue has reached its maximum limit    |
-| FailedToSplitSliceNoRetry                  | CRITICAL | Fails to split directory slice; will not retry.                                       |
-| FilesystemAdded                            | INFO     | Filesystem configuration change                                                       |
-| FilesystemCreated                          | INFO     | Filesystem created.                                                                   |
-| FilesystemDeleted                          | INFO     | Filesystem configuration change                                                       |
-| FilesystemDeleteFinished                   | INFO     | Filesystem deletion finished.                                                         |
-| FilesystemDeleteStarted                    | INFO     | Filesystem deletion started.                                                          |
-| FilesystemDownloadAborted                  | INFO     | Filesystem download aborted.                                                          |
-| FilesystemDownloadFinished                 | INFO     | Filesystem download finished.                                                         |
-| FilesystemDownloadStarted                  | INFO     | Filesystem download started.                                                          |
-| FilesystemGroupAdded                       | INFO     | Filesystem group configuration change                                                 |
-| FilesystemGroupDeleted                     | INFO     | Filesystem group configuration change                                                 |
-| FilesystemGroupUpdated                     | INFO     | Filesystem group configuration change                                                 |
-| FilesystemMounted                          | INFO     | Mount operation completed successfully.                                               |
-| FilesystemRemoved                          | INFO     | Filesystem configuration change                                                       |
-| FilesystemUmounted                         | INFO     | Umount operation completed successfully                                               |
-| FilesystemUpdated                          | INFO     | Filesystem configuration change                                                       |
-| FlockSyncHanging                           | CRITICAL | Bucket cannot finish flock resync with all clients.                                   |
-| FlockSyncTimedOut                          | CRITICAL | Bucket flock resync with a client timed out.                                          |
-| ForcedBucketStepdown                       | MINOR    | Bucket forced to step down.                                                           |
-| FreeBlockStillUsed                         | CRITICAL | Finds block falsely marked as free.                                                   |
-| FsCapacityLimitReached                     | WARNING  | Filesystem capacity limit reached.                                                    |
-| GroupGraceExpired                          | WARNING  | Group soft capacity quota reached and grace period expired.                           |
-| GroupHardLimitReached                      | WARNING  | Group hard capacity quota reached.                                                    |
-| HangingBackendIosDetected                  | CRITICAL | Some IOs are hanging.                                                                 |
-| HangingBackendIosNoLongerDetected          | INFO     | IOs are no longer hanging.                                                            |
-| HangingBucketStepDown                      | WARNING  | Bucket step-down is hanging.                                                          |
-| HangingDirectorySplit                      | MAJOR    | Directory split makes no progress for long time.                                      |
-| HangingDriverFrontendIosDetected           | CRITICAL | Some IOs are hanging.                                                                 |
-| HangingDriverFrontendIosNoLongerDetected   | INFO     | IOs are no longer hanging.                                                            |
-| HangingNFSFrontendIosDetected              | CRITICAL | Some IOs are hanging.                                                                 |
-| HangingNFSFrontendIosNoLongerDetected      | INFO     | IOs are no longer hanging.                                                            |
-| IntegrityCheckFinished                     | DEBUG    | Integrity check finished.                                                             |
-| IntegrityCheckIssueCritical                | CRITICAL | Finds data integrity issue (Critical).                                                |
-| IntegrityCheckIssueCriticalNoDedup         | CRITICAL | Finds data integrity issue (Critical).                                                |
-| IntegrityCheckIssueDebug                   | DEBUG    | Finds data integrity issue (Debug).                                                   |
-| IntegrityCheckIssueDebugNoDedup            | DEBUG    | Finds data integrity issue (Debug).                                                   |
-| IntegrityCheckIssueMajor                   | MAJOR    | Finds data integrity issue (Major).                                                   |
-| IntegrityCheckIssueMajorNoDedup            | MAJOR    | Finds data integrity issue (Major).                                                   |
-| IntegrityCheckIssueMinor                   | MINOR    | Finds data integrity issue (Minor).                                                   |
-| IntegrityCheckIssueMinorNoDedup            | MINOR    | Finds data integrity issue (Minor).                                                   |
-| IntegrityCheckIssueWarning                 | WARNING  | Finds data integrity issue (Warning).                                                 |
-| IntegrityCheckIssueWarningNoDedup          | WARNING  | Finds data integrity issue (Warning).                                                 |
-| IntegrityCheckStarted                      | DEBUG    | Integrity check started.                                                              |
-| IntegrityCheckTransientIssue               | DEBUG    | Finds transient state expected to be encountered.                                     |
-| IntegrityCheckTransientIssueNoDedup        | DEBUG    | Finds transient state expected to be encountered.                                     |
-| ManualOverrideStall                        | WARNING  | Service is manually overridden and stalled.                                           |
-| MetadataCommitQueueHang                    | MINOR    | Bucket step down due to hanging metadata commit queue.                                |
-| ObjectStoreAttachedToFilesystem            | INFO     | Object store attached to filesystem.                                                  |
-| ObjectStoreFinishedDetachingFromFilesystem | INFO     | Object store finishes detaching from filesystem.                                      |
-| ObjectStoreStartedDetachingFromFilesystem  | INFO     | Object store starts detaching from filesystem.                                        |
-| QuotaGraceExpired                          | WARNING  | Directory soft capacity quota reached and grace period expired.                       |
-| QuotaHardLimitReached                      | WARNING  | Directory hard capacity quota reached.                                                |
-| RAIDMDReadFailureInSnaphashDump            | WARNING  | Fails to read metadata block from RAID when dumping snapshot manifest.                |
-| RemoteClusterAdded                         | INFO     | Remote cluster configuration change                                                   |
-| RemoteClusterRemoved                       | INFO     | Remote cluster configuration change                                                   |
-| RemoteClusterUpdated                       | INFO     | Remote cluster configuration change                                                   |
-| SnapshotContentCopied                      | INFO     | Snapshot content copied.                                                              |
-| SnapshotCreated                            | INFO     | Snapshot created.                                                                     |
-| SnapshotCreationFailed                     | MAJOR    | Snapshot creation fails.                                                              |
-| SnapshotDeleted                            | INFO     | Snapshot deleted.                                                                     |
-| SnapshotDownloadAborted                    | INFO     | Snapshot download aborted.                                                            |
-| SnapshotDownloadFinished                   | INFO     | Snapshot download finished.                                                           |
-| SnapshotDownloadStarted                    | INFO     | Snapshot download started.                                                            |
-| SnapshotFilesystemRestored                 | INFO     | Filesystem restored from snapshot.                                                    |
-| SnapshotParamsUpdated                      | INFO     | Snapshot updated.                                                                     |
-| SnapshotPolicyAdded                        | INFO     | Snapshot policy configuration change                                                  |
-| SnapshotPolicyAttached                     | INFO     | Snapshot policy attached to filesystem.                                               |
-| SnapshotPolicyDeleted                      | INFO     | Snapshot policy configuration change                                                  |
-| SnapshotPolicyDetached                     | INFO     | Snapshot policy detached from filesystem.                                             |
-| SnapshotPolicyUpdated                      | INFO     | Snapshot policy configuration change                                                  |
-| SnapshotReplicaReceiveAborted              | INFO     | Aborted receiving snapshot replica                                                    |
-| SnapshotReplicaReceiveFinished             | INFO     | Finished receiving snapshot replica                                                   |
-| SnapshotReplicaReceivePrefetchAborted      | INFO     | Aborted prefetching data of snapshot replica                                          |
-| SnapshotReplicaReceivePrefetchFinished     | INFO     | Finished prefetching data of snapshot replica                                         |
-| SnapshotReplicaReceivePrefetchStarted      | INFO     | Started prefetching data of snapshot replica                                          |
-| SnapshotReplicaReceiveStarted              | INFO     | Started receiving snapshot replica                                                    |
-| SnapshotReplicaSendAborted                 | INFO     | Aborted sending snapshot replica                                                      |
-| SnapshotReplicaSendFinished                | INFO     | Finished sending snapshot replica                                                     |
-| SnapshotReplicaSendPrefetchFinished        | INFO     | Finished sending data of snapshot replica (prefetch)                                  |
-| SnapshotReplicaSendStarted                 | INFO     | Started sending snapshot replica                                                      |
-| SnapshotUploadFailed                       | MAJOR    | Snapshot upload fails.                                                                |
-| SnapshotUploadFinished                     | INFO     | Snapshot upload finished.                                                             |
-| SnapshotUploadStarted                      | INFO     | Snapshot upload started.                                                              |
-| SquelchBlockIdSetAbortedFlushed            | DEBUG    | While setting squelch block's block ID for upgrade, it is already changed to invalid. |
-| SquelchBlockIdSetAbortedRewritten          | DEBUG    | While setting squelch block's block ID for upgrade, it is already rewritten.          |
-| SuperblockUnreadable                       | CRITICAL | Bucket superblock cannot be loaded from storage.                                      |
-| UnflushedOpOnDeletingSnapview              | MAJOR    | Unflushed IO operation detected on snapshot being deleted.                            |
-| UserGraceExpired                           | WARNING  | User soft capacity quota reached and grace period expired.                            |
-| UserHardLimitReached                       | WARNING  | User hard capacity quota reached.                                                     |
+| Type                                       | Severity | Description                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BackgroundDirDeleteTask                    | INFO     | Background directory deletion task started.                                                                                                                                                                                                                                                                                                                                                                                          |
+| BackgroundDirDeleteTaskProgress            | INFO     | Background directory deletion task progress                                                                                                                                                                                                                                                                                                                                                                                          |
+| BlockReadFailure                           | CRITICAL | Fails to read block.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| BlockSeekFinished                          | MAJOR    | Block seek finished.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| BlockSeekStarted                           | MAJOR    | Block seek started for secondary metadata block that could not be read.                                                                                                                                                                                                                                                                                                                                                              |
+| BrokenFile                                 | MAJOR    | File metadata corruption.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| CacheFlushHanging                          | MAJOR    | Host hangs while syncing file's write cache to cluster.                                                                                                                                                                                                                                                                                                                                                                              |
+| CatalogTaskAborted                         | INFO     | Catalog task aborted                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| CharterNotificationDropped                 | MAJOR    | Dropped a charter notification to an unresponsive client                                                                                                                                                                                                                                                                                                                                                                             |
+| CheckingTimeoutForFSCK                     | MAJOR    | During integrity check, a timeout occurred; some checks may have been skipped                                                                                                                                                                                                                                                                                                                                                        |
+| ChecksumErrorInBackgroundWrite             | MAJOR    | Checksum error detected by the drive process during block commit.                                                                                                                                                                                                                                                                                                                                                                    |
+| ChecksumErrorInCommit                      | MAJOR    | Checksum error detected by SSD node in committing block.                                                                                                                                                                                                                                                                                                                                                                             |
+| ChecksumErrorInWrite                       | CRITICAL | Checksum error detected by COMPUTE process in write.                                                                                                                                                                                                                                                                                                                                                                                 |
+| ChokingBlockingIOs                         | MAJOR    | Backend choking is now blocking IOs.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ClusterwideJobAborting                     | INFO     | Clusterwide Job configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ClusterwideJobAdded                        | INFO     | Clusterwide Job configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ClusterwideJobRemoved                      | INFO     | Clusterwide Job configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| CWTaskTemplateFinished                     | INFO     | Cluster-wide task (CWTask) template finished.                                                                                                                                                                                                                                                                                                                                                                                        |
+| DefaultDirectoryQuotaSet                   | INFO     | Default directory quota set.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| DefaultDirectoryQuotaUnset                 | INFO     | Default directory quota unset.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| DestageBlocked                             | CRITICAL | Destage of a bucket could not start.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| DestageBlockedByOperation                  | MAJOR    | Mutating operation stalls and prevents destage progress.                                                                                                                                                                                                                                                                                                                                                                             |
+| DestageHanging                             | CRITICAL | Destage of a bucket is hanging.                                                                                                                                                                                                                                                                                                                                                                                                      |
+| DirectoryQuotaSet                          | INFO     | Directory quota set.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| DirectoryQuotaUnset                        | INFO     | Directory quota unset.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| DumpSnapHashCompleted                      | INFO     | Finishes snap hash manifest scan.                                                                                                                                                                                                                                                                                                                                                                                                    |
+| FailedToAddClusterwideJob                  | MAJOR    | Failed to add the cluster-wide job because the queue has reached its maximum limit                                                                                                                                                                                                                                                                                                                                                   |
+| FailedToSplitSliceNoRetry                  | CRITICAL | Fails to split directory slice; will not retry.                                                                                                                                                                                                                                                                                                                                                                                      |
+| FilesystemAdded                            | INFO     | Filesystem configuration change                                                                                                                                                                                                                                                                                                                                                                                                      |
+| FilesystemCreated                          | INFO     | Filesystem created.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| FilesystemDeleted                          | INFO     | Filesystem configuration change                                                                                                                                                                                                                                                                                                                                                                                                      |
+| FilesystemDeleteFinished                   | INFO     | Filesystem deletion finished.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| FilesystemDeleteStarted                    | INFO     | Filesystem deletion started.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| FilesystemDownloadAborted                  | INFO     | Filesystem download aborted.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| FilesystemDownloadFinished                 | INFO     | Filesystem download finished.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| FilesystemDownloadStarted                  | INFO     | Filesystem download started.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| FilesystemGroupAdded                       | INFO     | Filesystem group configuration change                                                                                                                                                                                                                                                                                                                                                                                                |
+| FilesystemGroupDeleted                     | INFO     | Filesystem group configuration change                                                                                                                                                                                                                                                                                                                                                                                                |
+| FilesystemGroupUpdated                     | INFO     | Filesystem group configuration change                                                                                                                                                                                                                                                                                                                                                                                                |
+| FilesystemMounted                          | INFO     | Mount operation completed successfully.                                                                                                                                                                                                                                                                                                                                                                                              |
+| FilesystemRemoved                          | INFO     | Filesystem configuration change                                                                                                                                                                                                                                                                                                                                                                                                      |
+| FilesystemUmounted                         | INFO     | Umount operation completed successfully                                                                                                                                                                                                                                                                                                                                                                                              |
+| FilesystemUpdated                          | INFO     | Filesystem configuration change                                                                                                                                                                                                                                                                                                                                                                                                      |
+| FlockSyncHanging                           | CRITICAL | Bucket cannot finish flock resync with all clients.                                                                                                                                                                                                                                                                                                                                                                                  |
+| FlockSyncTimedOut                          | CRITICAL | Bucket flock resync with a client timed out.                                                                                                                                                                                                                                                                                                                                                                                         |
+| ForcedBucketStepdown                       | MINOR    | Bucket forced to step down.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| FreeBlockStillUsed                         | CRITICAL | Finds block falsely marked as free.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| FsCapacityLimitReached                     | WARNING  | Filesystem capacity limit reached.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| GroupGraceExpired                          | WARNING  | Group soft capacity quota reached and grace period expired.                                                                                                                                                                                                                                                                                                                                                                          |
+| GroupHardLimitReached                      | WARNING  | Group hard capacity quota reached.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| HangingBackendIosDetected                  | CRITICAL | Some IOs are hanging.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| HangingBackendIosNoLongerDetected          | INFO     | IOs are no longer hanging.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| HangingBucketStepDown                      | WARNING  | Bucket step-down is hanging.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| HangingDirectorySplit                      | MAJOR    | Directory split makes no progress for long time.                                                                                                                                                                                                                                                                                                                                                                                     |
+| HangingDriverFrontendIosDetected           | CRITICAL | Some IOs are hanging.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| HangingDriverFrontendIosNoLongerDetected   | INFO     | IOs are no longer hanging.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| HangingNFSFrontendIosDetected              | CRITICAL | Some IOs are hanging.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| HangingNFSFrontendIosNoLongerDetected      | INFO     | IOs are no longer hanging.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| IntegrityCheckFinished                     | DEBUG    | Integrity check finished.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| IntegrityCheckIssueCritical                | CRITICAL | Finds data integrity issue (Critical).                                                                                                                                                                                                                                                                                                                                                                                               |
+| IntegrityCheckIssueCriticalNoDedup         | CRITICAL | Finds data integrity issue (Critical).                                                                                                                                                                                                                                                                                                                                                                                               |
+| IntegrityCheckIssueDebug                   | DEBUG    | Finds data integrity issue (Debug).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueDebugNoDedup            | DEBUG    | Finds data integrity issue (Debug).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueMajor                   | MAJOR    | Finds data integrity issue (Major).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueMajorNoDedup            | MAJOR    | Finds data integrity issue (Major).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueMinor                   | MINOR    | Finds data integrity issue (Minor).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueMinorNoDedup            | MINOR    | Finds data integrity issue (Minor).                                                                                                                                                                                                                                                                                                                                                                                                  |
+| IntegrityCheckIssueWarning                 | WARNING  | Finds data integrity issue (Warning).                                                                                                                                                                                                                                                                                                                                                                                                |
+| IntegrityCheckIssueWarningNoDedup          | WARNING  | Finds data integrity issue (Warning).                                                                                                                                                                                                                                                                                                                                                                                                |
+| IntegrityCheckStarted                      | DEBUG    | Integrity check started.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| IntegrityCheckTransientIssue               | DEBUG    | Finds transient state expected to be encountered.                                                                                                                                                                                                                                                                                                                                                                                    |
+| IntegrityCheckTransientIssueNoDedup        | DEBUG    | Finds transient state expected to be encountered.                                                                                                                                                                                                                                                                                                                                                                                    |
+| ManualOverrideStall                        | WARNING  | Service is manually overridden and stalled.                                                                                                                                                                                                                                                                                                                                                                                          |
+| MetadataCommitQueueHang                    | MINOR    | Bucket step down due to hanging metadata commit queue.                                                                                                                                                                                                                                                                                                                                                                               |
+| ObjectStoreAttachedToFilesystem            | INFO     | Object store attached to filesystem.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ObjectStoreFinishedDetachingFromFilesystem | INFO     | Object store finishes detaching from filesystem.                                                                                                                                                                                                                                                                                                                                                                                     |
+| ObjectStoreStartedDetachingFromFilesystem  | INFO     | Object store starts detaching from filesystem.                                                                                                                                                                                                                                                                                                                                                                                       |
+| OperationParkDryRun                        | WARNING  | A stalled filesystem operation prevents its bucket from writing changes to disk. Operation parking runs in dry-run mode, so the operation was not parked and the bucket does not fail over. Without dry-run mode, the operation would have been parked.                                                                                                                                                                              |
+| OperationParkNotRecorded                   | MAJOR    | The request to park a stalled filesystem operation was not confirmed as saved in time. The bucket fails over anyway. If the request was saved, the next leader parks the operation. Otherwise, the operation runs again during the normal recovery of the bucket.                                                                                                                                                                    |
+| OperationParkRequested                     | MAJOR    | A stalled filesystem operation is being parked so that its bucket can keep writing changes to disk. The bucket fails over, its next leader parks the operation, and the operation runs again later.                                                                                                                                                                                                                                  |
+| ParkedOperationDroppedByOperator           | MAJOR    | An operator discarded a parked filesystem operation without running it. A client that retries the operation runs it as a new operation. Changes that the discarded operation made on other buckets before it was parked remain in place, and the retry can apply them again. For a link or unlink, the link count of the file can be wrong. Operations that can change other buckets are discarded only when the operator forces it. |
+| ParkFormatUnsupported                      | MAJOR    | A bucket found saved information about a parked filesystem operation in a format version that this software does not read, and did not use it. A saved parked operation stays saved but does not run.                                                                                                                                                                                                                                |
+| QuotaGraceExpired                          | WARNING  | Directory soft capacity quota reached and grace period expired.                                                                                                                                                                                                                                                                                                                                                                      |
+| QuotaHardLimitReached                      | WARNING  | Directory hard capacity quota reached.                                                                                                                                                                                                                                                                                                                                                                                               |
+| RAIDMDReadFailureInSnaphashDump            | WARNING  | Fails to read metadata block from RAID when dumping snapshot manifest.                                                                                                                                                                                                                                                                                                                                                               |
+| RemoteClusterAdded                         | INFO     | Remote cluster configuration change                                                                                                                                                                                                                                                                                                                                                                                                  |
+| RemoteClusterRemoved                       | INFO     | Remote cluster configuration change                                                                                                                                                                                                                                                                                                                                                                                                  |
+| RemoteClusterUpdated                       | INFO     | Remote cluster configuration change                                                                                                                                                                                                                                                                                                                                                                                                  |
+| SnapshotContentCopied                      | INFO     | Snapshot content copied.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| SnapshotCreated                            | INFO     | Snapshot created.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| SnapshotCreationFailed                     | MAJOR    | Snapshot creation fails.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| SnapshotDeleted                            | INFO     | Snapshot deleted.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| SnapshotDownloadAborted                    | INFO     | Snapshot download aborted.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| SnapshotDownloadFinished                   | INFO     | Snapshot download finished.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| SnapshotDownloadStarted                    | INFO     | Snapshot download started.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| SnapshotFilesystemRestored                 | INFO     | Filesystem restored from snapshot.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| SnapshotParamsUpdated                      | INFO     | Snapshot updated.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| SnapshotPolicyAdded                        | INFO     | Snapshot policy configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| SnapshotPolicyAttached                     | INFO     | Snapshot policy attached to filesystem.                                                                                                                                                                                                                                                                                                                                                                                              |
+| SnapshotPolicyDeleted                      | INFO     | Snapshot policy configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| SnapshotPolicyDetached                     | INFO     | Snapshot policy detached from filesystem.                                                                                                                                                                                                                                                                                                                                                                                            |
+| SnapshotPolicyUpdated                      | INFO     | Snapshot policy configuration change                                                                                                                                                                                                                                                                                                                                                                                                 |
+| SnapshotReplicaReceiveAborted              | INFO     | Aborted receiving snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                   |
+| SnapshotReplicaReceiveFinished             | INFO     | Finished receiving snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                  |
+| SnapshotReplicaReceivePrefetchAborted      | INFO     | Aborted prefetching data of snapshot replica                                                                                                                                                                                                                                                                                                                                                                                         |
+| SnapshotReplicaReceivePrefetchFinished     | INFO     | Finished prefetching data of snapshot replica                                                                                                                                                                                                                                                                                                                                                                                        |
+| SnapshotReplicaReceivePrefetchStarted      | INFO     | Started prefetching data of snapshot replica                                                                                                                                                                                                                                                                                                                                                                                         |
+| SnapshotReplicaReceiveStarted              | INFO     | Started receiving snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                   |
+| SnapshotReplicaSendAborted                 | INFO     | Aborted sending snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                     |
+| SnapshotReplicaSendFinished                | INFO     | Finished sending snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                    |
+| SnapshotReplicaSendPrefetchFinished        | INFO     | Finished sending data of snapshot replica (prefetch)                                                                                                                                                                                                                                                                                                                                                                                 |
+| SnapshotReplicaSendStarted                 | INFO     | Started sending snapshot replica                                                                                                                                                                                                                                                                                                                                                                                                     |
+| SnapshotUploadFailed                       | MAJOR    | Snapshot upload fails.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| SnapshotUploadFinished                     | INFO     | Snapshot upload finished.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| SnapshotUploadStarted                      | INFO     | Snapshot upload started.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| SquelchBlockIdSetAbortedFlushed            | DEBUG    | While setting squelch block's block ID for upgrade, it is already changed to invalid.                                                                                                                                                                                                                                                                                                                                                |
+| SquelchBlockIdSetAbortedRewritten          | DEBUG    | While setting squelch block's block ID for upgrade, it is already rewritten.                                                                                                                                                                                                                                                                                                                                                         |
+| SquelchExpiryRoundCaughtUp                 | INFO     | A squelch expiry round of a bucket that overran its period completed.                                                                                                                                                                                                                                                                                                                                                                |
+| SquelchExpiryRoundOverrun                  | WARNING  | A squelch expiry round of a bucket did not complete within its period.                                                                                                                                                                                                                                                                                                                                                               |
+| SuperblockUnreadable                       | CRITICAL | Bucket superblock cannot be loaded from storage.                                                                                                                                                                                                                                                                                                                                                                                     |
+| UnflushedOpOnDeletingSnapview              | MAJOR    | Unflushed IO operation detected on snapshot being deleted.                                                                                                                                                                                                                                                                                                                                                                           |
+| UserGraceExpired                           | WARNING  | User soft capacity quota reached and grace period expired.                                                                                                                                                                                                                                                                                                                                                                           |
+| UserHardLimitReached                       | WARNING  | User hard capacity quota reached.                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ### InterfaceGroup
 
@@ -410,57 +447,71 @@ description: >-
 
 ### Network
 
-| Type                         | Severity | Description                                                                                                                          |
-| ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| ArpServerDuplicateIPDetected | CRITICAL | ARP server detects duplicate IP address on network.                                                                                  |
-| ArpServerFailedToApplyRule   | CRITICAL | ARP server fails to apply configuration rules.                                                                                       |
-| ArpServerFailedToInitialize  | CRITICAL | ARP server fails to initialize.                                                                                                      |
-| ClientNodeDisconnected       | WARNING  | Client disconnects from cluster.                                                                                                     |
-| CloudMoveIpFail              | MINOR    | Fails to reassign IP address in cloud environment.                                                                                   |
-| DefaultDataNetworkingChange  | INFO     | Default data networking configuration modified.                                                                                      |
-| DpdkIBQkeyMismatch           | MAJOR    | DPDK InfiniBand queue key mismatch detected.                                                                                         |
-| DpdkInitFailed               | CRITICAL | DPDK EAL initialization failed; node will terminate.                                                                                 |
-| DpdkIovaModeNotDetermined    | MAJOR    | DPDK unable to determine common IOVA mode across devices.                                                                            |
-| DpdkPoolSummary              | DEBUG    | DPDK memory pool status summary.                                                                                                     |
-| FipIsNoLongerOnDevice        | MAJOR    | Floating IP address no longer assigned to expected device.                                                                           |
-| HangingRPCs                  | MAJOR    | Remote procedure calls exceed expected completion time.                                                                              |
-| HugepagesAllocationFailure   | MINOR    | Fails to allocate hugepages memory.                                                                                                  |
-| IONodeCannotFetchConfig      | WARNING  | IO node unable to retrieve cluster configuration and join cluster.                                                                   |
-| L6PacketFormatNotInSync      | WARNING  | Layer 6 packet format inconsistent with process limit flags.                                                                         |
-| MemoryAllocFailed            | MINOR    | Memory allocation request fails.                                                                                                     |
-| MemoryClaimFailed            | MINOR    | Memory claim operation fails.                                                                                                        |
-| MemoryMigratedAfterPin       | MAJOR    | Hugepage memory mapping moves after being pinned to physical memory.                                                                 |
-| MemoryMigratedBeforePin      | MINOR    | Hugepage memory mapping moves before being pinned to physical memory.                                                                |
-| MemoryPinningIoctlFailed     | MINOR    | Memory pinning system call fails.                                                                                                    |
-| MgmtNodeCannotFetchConfig    | WARNING  | Management process unable to retrieve cluster configuration and join cluster.                                                        |
-| NetDeviceLinkDown            | MINOR    | Network interface link status is DOWN.                                                                                               |
-| NetDeviceLinkUp              | INFO     | Network interface link status is UP.                                                                                                 |
-| NetnsConfigureFailure        | MAJOR    | Network namespace configuration failed.                                                                                              |
-| NetSlaveDeviceLinkDown       | MINOR    | Bonded network slave interface link status is DOWN.                                                                                  |
-| NetSlaveDeviceLinkUp         | MINOR    | Bonded network slave interface link status is UP.                                                                                    |
-| NetspaceAdded                | INFO     | Network Space provisioned                                                                                                            |
-| NetspaceEnableRDMAFailed     | WARNING  | RDMA could not be enabled on a network interface after repeated attempts, most likely because the NIC's RoCE GID table is exhausted. |
-| NetspaceRemoved              | INFO     | Network Space removed                                                                                                                |
-| NetspaceUpdated              | INFO     | Network Space updated                                                                                                                |
-| NetworkBan                   | MAJOR    | Network peer banned due to connectivity issues.                                                                                      |
-| NetworkPortConfigFail        | MINOR    | Network port configuration operation fails.                                                                                          |
-| NetworkPortDead              | MAJOR    | Network port does not transmit or receive packets for extended period.                                                               |
-| NetworkSpaceApplyFailed      | MAJOR    | Network Space apply failed: first failed backend host reported                                                                       |
-| NetworkSpaceCreated          | INFO     | Network Space create completed on all backend hosts                                                                                  |
-| NetworkSpaceRemoved          | INFO     | Network Space removal confirmed on all backend hosts                                                                                 |
-| NetworkSpaceRolledBack       | MAJOR    | Network Space create/update rolled back after a host reported a failure                                                              |
-| NetworkSpaceUpdated          | INFO     | Network Space update completed on all backend hosts                                                                                  |
-| NetworkUnban                 | INFO     | Network peer unbanned and connectivity restored.                                                                                     |
-| NICNotFound                  | INFO     | Network interface card not found during initialization.                                                                              |
-| NoConnectivityToLivingNode   | MAJOR    | Process loses connectivity to all active cluster members.                                                                            |
-| NodeCannotJoinCluster        | WARNING  | Process unable to join cluster within expected timeframe.                                                                            |
-| NodeCannotSendJumboFrames    | MINOR    | Process unable to send jumbo frames (packets larger than standard MTU).                                                              |
-| NodeDisconnected             | MINOR    | Process disconnected from cluster.                                                                                                   |
-| RDMAClientDisabled           | MINOR    | RDMA client optimization disabled.                                                                                                   |
-| RDMAClientEnabled            | MINOR    | RDMA client optimization enabled.                                                                                                    |
-| RDMADegraded                 | MINOR    | RDMA performance degraded                                                                                                            |
-| RDMADeviceDead               | MAJOR    | RDMA device does not receive completion notifications for extended period.                                                           |
-| RDMAServerDisabled           | MINOR    | RDMA server optimization disabled.                                                                                                   |
+| Type                             | Severity | Description                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ArpServerDuplicateIPDetected     | CRITICAL | ARP server detects duplicate IP address on network.                                                                                                                                                                                                                                                                                                                        |
+| ArpServerFailedToApplyRule       | CRITICAL | ARP server fails to apply configuration rules.                                                                                                                                                                                                                                                                                                                             |
+| ArpServerFailedToInitialize      | CRITICAL | ARP server fails to initialize.                                                                                                                                                                                                                                                                                                                                            |
+| ClientNodeDisconnected           | WARNING  | Client disconnects from cluster.                                                                                                                                                                                                                                                                                                                                           |
+| CloudMoveIpFail                  | MINOR    | Fails to reassign IP address in cloud environment.                                                                                                                                                                                                                                                                                                                         |
+| DefaultDataNetworkingChange      | INFO     | Default data networking configuration modified.                                                                                                                                                                                                                                                                                                                            |
+| DpdkFallbackEngaged              | MAJOR    | A process runs over the fallback network because it has no usable high-performance network ports.                                                                                                                                                                                                                                                                          |
+| DpdkIBQkeyMismatch               | MAJOR    | DPDK InfiniBand queue key mismatch detected.                                                                                                                                                                                                                                                                                                                               |
+| DpdkInitFailed                   | MINOR    | DPDK EAL initialization failed; node will terminate.                                                                                                                                                                                                                                                                                                                       |
+| DpdkIovaModeNotDetermined        | MAJOR    | DPDK unable to determine common IOVA mode across devices.                                                                                                                                                                                                                                                                                                                  |
+| DpdkPoolSummary                  | DEBUG    | DPDK memory pool status summary.                                                                                                                                                                                                                                                                                                                                           |
+| DpdkPortStartFailed              | MAJOR    | A configured DPDK network port failed to start. The process keeps running, and peers reachable only through that port fall back to the UDP network.                                                                                                                                                                                                                        |
+| FipIsNoLongerOnDevice            | MAJOR    | Floating IP address no longer assigned to expected device.                                                                                                                                                                                                                                                                                                                 |
+| HangingRPCs                      | MAJOR    | Remote procedure calls exceed expected completion time.                                                                                                                                                                                                                                                                                                                    |
+| HugepagesAllocationFailure       | MINOR    | Fails to allocate hugepages memory.                                                                                                                                                                                                                                                                                                                                        |
+| IONodeCannotFetchConfig          | WARNING  | IO node unable to retrieve cluster configuration and join cluster.                                                                                                                                                                                                                                                                                                         |
+| L6PacketFormatNotInSync          | WARNING  | Layer 6 packet format inconsistent with process limit flags.                                                                                                                                                                                                                                                                                                               |
+| MemoryAllocFailed                | MINOR    | Memory allocation request fails.                                                                                                                                                                                                                                                                                                                                           |
+| MemoryClaimFailed                | MINOR    | Memory claim operation fails.                                                                                                                                                                                                                                                                                                                                              |
+| MemoryMigratedAfterPin           | MAJOR    | Hugepage memory mapping moves after being pinned to physical memory.                                                                                                                                                                                                                                                                                                       |
+| MemoryMigratedBeforePin          | MINOR    | Hugepage memory mapping moves before being pinned to physical memory.                                                                                                                                                                                                                                                                                                      |
+| MemoryPinningIoctlFailed         | MINOR    | Memory pinning system call fails.                                                                                                                                                                                                                                                                                                                                          |
+| MgmtNodeCannotFetchConfig        | WARNING  | Management process unable to retrieve cluster configuration and join cluster.                                                                                                                                                                                                                                                                                              |
+| NetDeviceLinkDown                | MINOR    | Network interface link status is DOWN.                                                                                                                                                                                                                                                                                                                                     |
+| NetDeviceLinkUp                  | INFO     | Network interface link status is UP.                                                                                                                                                                                                                                                                                                                                       |
+| NetnsConfigureFailure            | MAJOR    | Network namespace configuration failed.                                                                                                                                                                                                                                                                                                                                    |
+| NetSlaveDeviceLinkDown           | MINOR    | Bonded network slave interface link status is DOWN.                                                                                                                                                                                                                                                                                                                        |
+| NetSlaveDeviceLinkUp             | MINOR    | Bonded network slave interface link status is UP.                                                                                                                                                                                                                                                                                                                          |
+| NetspaceAdded                    | INFO     | Network Space provisioned                                                                                                                                                                                                                                                                                                                                                  |
+| NetspaceEnableRDMAFailed         | WARNING  | RDMA could not be enabled on a network interface after repeated attempts, most likely because the NIC's RoCE GID table is exhausted.                                                                                                                                                                                                                                       |
+| NetspaceRemoved                  | INFO     | Network Space removed                                                                                                                                                                                                                                                                                                                                                      |
+| NetspaceUpdated                  | INFO     | Network Space updated                                                                                                                                                                                                                                                                                                                                                      |
+| NetworkBan                       | MAJOR    | Network peer banned due to connectivity issues.                                                                                                                                                                                                                                                                                                                            |
+| NetworkPortConfigFail            | MINOR    | Network port configuration operation fails.                                                                                                                                                                                                                                                                                                                                |
+| NetworkPortDead                  | MAJOR    | Network port does not transmit or receive packets for extended period.                                                                                                                                                                                                                                                                                                     |
+| NetworkSpaceApplyFailed          | MAJOR    | Network Space apply failed: first failed backend host reported                                                                                                                                                                                                                                                                                                             |
+| NetworkSpaceCreated              | INFO     | Network Space create completed on all backend hosts                                                                                                                                                                                                                                                                                                                        |
+| NetworkSpaceRemoved              | INFO     | Network Space removal confirmed on all backend hosts                                                                                                                                                                                                                                                                                                                       |
+| NetworkSpaceRolledBack           | MAJOR    | Network Space create/update rolled back after a host reported a failure                                                                                                                                                                                                                                                                                                    |
+| NetworkSpaceUpdated              | INFO     | Network Space update completed on all backend hosts                                                                                                                                                                                                                                                                                                                        |
+| NetworkUnban                     | INFO     | Network peer unbanned and connectivity restored.                                                                                                                                                                                                                                                                                                                           |
+| NICNotFound                      | INFO     | Network interface card not found during initialization.                                                                                                                                                                                                                                                                                                                    |
+| NoConnectivityToLivingNode       | MAJOR    | Process loses connectivity to all active cluster members.                                                                                                                                                                                                                                                                                                                  |
+| NodeCannotJoinCluster            | WARNING  | Process unable to join cluster within expected timeframe.                                                                                                                                                                                                                                                                                                                  |
+| NodeCannotSendJumboFrames        | MINOR    | Process unable to send jumbo frames (packets larger than standard MTU).                                                                                                                                                                                                                                                                                                    |
+| NodeDisconnected                 | MINOR    | Process disconnected from cluster.                                                                                                                                                                                                                                                                                                                                         |
+| RDMAAddressHandleCreationResumed | INFO     | The maintenance slot is free again, so address-handle creation is attempted again. Handles queued while the slot was held are served from the queue.                                                                                                                                                                                                                       |
+| RDMAAddressHandleCreationStalled | MAJOR    | A maintenance worker that has not returned holds the single maintenance slot of the server, so address-handle creation stops and queued creations do not drain. Destinations that already hold a handle keep using RDMA. A destination that needs a new handle falls back to DPDK, and GDS cannot fall back. The condition clears when the maintenance slot is free again. |
+| RDMAClientDisabled               | MINOR    | RDMA client optimization disabled.                                                                                                                                                                                                                                                                                                                                         |
+| RDMAClientEnabled                | MINOR    | RDMA client optimization enabled.                                                                                                                                                                                                                                                                                                                                          |
+| RDMADegraded                     | MINOR    | RDMA hardware checksum offload is not available.                                                                                                                                                                                                                                                                                                                           |
+| RDMADeviceDead                   | MAJOR    | RDMA device does not receive completion notifications for extended period.                                                                                                                                                                                                                                                                                                 |
+| RDMADeviceQuarantined            | MAJOR    | A device reset did not return, so a worker can still be inside the device. Resets and new address handles are paused on the whole server until it returns. Cached handles keep working. New handles fall back to DPDK, and GDS cannot fall back.                                                                                                                           |
+| RDMADeviceSkipped                | MINOR    | The RDMA server or client of a process could not open an RDMA device and skipped it. The process keeps running on its other RDMA devices.                                                                                                                                                                                                                                  |
+| RDMANetspaceBindingsDown         | MAJOR    | Every RDMA binding in this netspace is flagged for a device reset. Traffic for the netspace falls back to DPDK where it can and fails where it cannot.                                                                                                                                                                                                                     |
+| RDMANetspaceBindingsRecovered    | INFO     | An RDMA binding in this netspace is no longer flagged for a device reset. Link state is reported separately.                                                                                                                                                                                                                                                               |
+| RDMAPortGidRestored              | INFO     | RDMA was restored on a port after its RoCE GID returned.                                                                                                                                                                                                                                                                                                                   |
+| RDMAPortNoGid                    | MINOR    | RDMA stopped on a port because its RoCE GID was removed. The IP address was removed from the network interface of the port.                                                                                                                                                                                                                                                |
+| RDMAResetNotDispatched           | MAJOR    | A device reset timed out and no worker was observed to start it. Check the worker pool before the device. The same server-wide pauses apply as for a device reset that did not return.                                                                                                                                                                                     |
+| RDMAServerBindingsDown           | MAJOR    | Every RDMA binding of this network type is flagged for a device reset, so none carries traffic of that type. Traffic falls back to DPDK where it can and fails where it cannot, and GDS cannot fall back. The condition clears when any binding of this type is no longer flagged. This event does not by itself identify a faulty NIC.                                    |
+| RDMAServerBindingsRecovered      | INFO     | An RDMA binding of this network type is no longer flagged for a device reset. The binding still needs its link up to carry traffic. Other bindings of this type can still be flagged.                                                                                                                                                                                      |
+| RDMAServerDisabled               | MINOR    | RDMA server optimization disabled.                                                                                                                                                                                                                                                                                                                                         |
+| UdpFallbackDisabled              | MINOR    | The UDP fallback path could not be enabled. The process continues without it.                                                                                                                                                                                                                                                                                              |
 
 ### NFS
 
@@ -568,6 +619,8 @@ description: >-
 | PersistentNoDataProtection           | CRITICAL | Cluster is without data protection for significant period.                                                                                                                                                              |
 | PersistentTooManyFailures            | CRITICAL | Cluster experiences excessive failures accessing drives for extended period.                                                                                                                                            |
 | QuorumGenerationNumberBug            | WARNING  | The system encountered an issue while advancing the applied quorum generation number report from a bucket.                                                                                                              |
+| RaidMaxFillRatioBoosted              | INFO     | The maximum SSD fill ratio of the cluster was raised.                                                                                                                                                                   |
+| RaidMaxFillRatioReverted             | MINOR    | The maximum SSD fill ratio of the cluster was lowered after drives were deactivated or hot-spare failure domains were added.                                                                                            |
 | RaidReadFreeBlock                    | CRITICAL | RAID reads block marked as free.                                                                                                                                                                                        |
 | RaidScannerFinished                  | DEBUG    | RAID scan finished.                                                                                                                                                                                                     |
 | RaidScrubbingRateUpdated             | INFO     | RAID scrubber limit updated.                                                                                                                                                                                            |
@@ -591,138 +644,152 @@ description: >-
 
 ### Resources
 
-| Type                                       | Severity | Description                                                                  |
-| ------------------------------------------ | -------- | ---------------------------------------------------------------------------- |
-| APIServerStarted                           | INFO     | API server started successfully.                                             |
-| APIServerStartFailed                       | WARNING  | Fails to start API server.                                                   |
-| BandwidthSelected                          | INFO     | Bandwidth set for host.                                                      |
-| CoreAllocated                              | INFO     | Core allocated.                                                              |
-| DeviceIsNotAValidNetworkDevice             | WARNING  | Device is not valid network device.                                          |
-| DisabledNumaBalancing                      | INFO     | Disabled NUMA Balancing.                                                     |
-| DriverLoaded                               | INFO     | Driver attached.                                                             |
-| FailedToLoadDriver                         | WARNING  | Fails to load WekaFS driver.                                                 |
-| FrontendNodeMemoryBelowMinimum             | MAJOR    | A frontend process was allocated fewer hugepages than the supported minimum. |
-| HangingHTTPRequest                         | MINOR    | Hanging HTTP request detected.                                               |
-| HttpServerFibersExhausted                  | MAJOR    | Hanging HTTP requests exhaust all available fibers.                          |
-| HugepagesAllocated                         | INFO     | Hugepages allocated.                                                         |
-| HugepagesAllocationRetries                 | WARNING  | Hugepages allocation retried.                                                |
-| HugepagesAllocationStarted                 | INFO     | Hugepages allocation started.                                                |
-| HugepagesAllocationTookTooLong             | WARNING  | Hugepages allocation takes unexpectedly long duration.                       |
-| InactiveHostCannotJoinCluster              | INFO     | Inactive host cannot join cluster.                                           |
-| LoadingStableResourcesFailed               | INFO     | Fails loading stable resources.                                              |
-| NetBufsExhausted                           | MAJOR    | Netbufs are exhausted.                                                       |
-| NetDevDriverReloadFailed                   | MINOR    | Net device driver reload failed                                              |
-| NetworkDeviceAllocated                     | INFO     | Network device allocated.                                                    |
-| NetworkDeviceHasNoIp                       | MAJOR    | Network device has no IP address.                                            |
-| NetworkDeviceNotUsedByAnySlots             | MINOR    | Network device not used by any slots.                                        |
-| NoIPsConfiguredForHostJoinWithNoDefaultNet | WARNING  | No IP configured for process {nid} with no default-net.                      |
-| RDMADeviceAllocated                        | INFO     | Allocated dedicated RDMA device                                              |
-| RevertToStableResources                    | INFO     | Reverts to stable resources.                                                 |
-| UnlimitedBandwidthSelected                 | INFO     | Bandwidth set to unlimited.                                                  |
-| WCGroupContainerEvent                      | MAJOR    | Container Status.                                                            |
-| WCGroupUsageMajorEvent                     | MAJOR    | Container {resource} status.                                                 |
-| WCGroupUsageWarningEvent                   | WARNING  | Container {resource} status.                                                 |
+| Type                                       | Severity | Description                                                                                                                  |
+| ------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| APIServerStarted                           | INFO     | API server started successfully.                                                                                             |
+| APIServerStartFailed                       | WARNING  | Fails to start API server.                                                                                                   |
+| BandwidthSelected                          | INFO     | Bandwidth set for host.                                                                                                      |
+| CoreAllocated                              | INFO     | Core allocated.                                                                                                              |
+| DeviceIsNotAValidNetworkDevice             | WARNING  | Device is not valid network device.                                                                                          |
+| DisabledNumaBalancing                      | INFO     | Disabled NUMA Balancing.                                                                                                     |
+| DriverLoaded                               | INFO     | Driver attached.                                                                                                             |
+| FailedToLoadDriver                         | WARNING  | Fails to load WekaFS driver.                                                                                                 |
+| FrontendNodeMemoryBelowMinimum             | MAJOR    | A frontend process was allocated fewer hugepages than the supported minimum.                                                 |
+| HangingHTTPRequest                         | MINOR    | Hanging HTTP request detected.                                                                                               |
+| HttpServerFibersExhausted                  | MAJOR    | Hanging HTTP requests exhaust all available fibers.                                                                          |
+| HugepagesAllocated                         | INFO     | Hugepages allocated.                                                                                                         |
+| HugepagesAllocationRetries                 | WARNING  | Hugepages allocation retried.                                                                                                |
+| HugepagesAllocationStarted                 | INFO     | Hugepages allocation started.                                                                                                |
+| HugepagesAllocationTookTooLong             | WARNING  | Hugepages allocation takes unexpectedly long duration.                                                                       |
+| HugepagesFallbackToPinnedMemory            | WARNING  | A client container could not allocate hugepages and fell back to pinned memory over UDP.                                     |
+| HugepagesPoolCappedForMaxMapCount          | WARNING  | The hugepages pool was reduced to fit the memory mapping limit of the server.                                                |
+| InactiveHostCannotJoinCluster              | INFO     | Inactive host cannot join cluster.                                                                                           |
+| LoadingStableResourcesFailed               | INFO     | Fails loading stable resources.                                                                                              |
+| NetBufsExhausted                           | MAJOR    | Netbufs are exhausted.                                                                                                       |
+| NetDevDriverReloadFailed                   | MINOR    | Net device driver reload failed                                                                                              |
+| NetworkDeviceAllocated                     | INFO     | Network device allocated.                                                                                                    |
+| NetworkDeviceHasNoIp                       | MAJOR    | Network device has no IP address.                                                                                            |
+| NetworkDeviceNotUsedByAnySlots             | MINOR    | Network device not used by any slots.                                                                                        |
+| NoIPsConfiguredForHostJoinWithNoDefaultNet | WARNING  | No IP configured for process {nid} with no default-net.                                                                      |
+| RDMADeviceAllocated                        | INFO     | Allocated dedicated RDMA device                                                                                              |
+| RDMADeviceDuplicateRemoved                 | INFO     | A configured RDMA device was removed because another configured RDMA device of the same NIC uses the same network interface. |
+| RDMADeviceNotFound                         | WARNING  | A configured RDMA device could not be used, so the container started without it.                                             |
+| RDMADeviceOffIdentifier                    | WARNING  | A configured RDMA device was used by its name, although its network interface is no longer at its recorded PCI address.      |
+| RDMASetupFailed                            | WARNING  | RDMA setup failed with an unexpected error, so the container started without RDMA on the affected devices.                   |
+| RevertToStableResources                    | INFO     | Reverts to stable resources.                                                                                                 |
+| UnlimitedBandwidthSelected                 | INFO     | Bandwidth set to unlimited.                                                                                                  |
+| WCGroupContainerEvent                      | MAJOR    | Container Status.                                                                                                            |
+| WCGroupUsageMajorEvent                     | MAJOR    | Container {resource} status.                                                                                                 |
+| WCGroupUsageWarningEvent                   | WARNING  | Container {resource} status.                                                                                                 |
 
 ### S3
 
-| Type                                    | Severity | Description                                                |
-| --------------------------------------- | -------- | ---------------------------------------------------------- |
-| S3AddBucketILMRuleEvent                 | INFO     | A new ILM rule is added to an S3 bucket.                   |
-| S3AfterUpgradeResult                    | INFO     | S3 after upgrade result.                                   |
-| S3AfterUpgradeStart                     | INFO     | S3 after upgrade started.                                  |
-| S3AsssumeRoleEvent                      | INFO     | An STS token is issued for temporary S3 access.            |
-| S3AttachIAMPolicyEvent                  | INFO     | An IAM policy is attached to an S3 bucket.                 |
-| S3AttachIAMPolicyToGroupEvent           | INFO     | An IAM policy is attached to an S3 group.                  |
-| S3AuditWebhookDisabledEvent             | INFO     | The S3 audit webhook is disabled.                          |
-| S3AuditWebhookEnabledEvent              | INFO     | The S3 audit webhook is enabled.                           |
-| S3BucketNotificationAdded               | INFO     | S3 bucket notification added.                              |
-| S3BucketNotificationRemoved             | INFO     | S3 bucket notification removed.                            |
-| S3BucketPerformanceConfigReset          | INFO     | S3 bucket performance configuration reset                  |
-| S3BucketPerformanceConfigSet            | INFO     | S3 bucket performance configuration set                    |
-| S3BucketTypeChangedEvent                | INFO     | The S3 bucket type changed                                 |
-| S3ClusterCreated                        | INFO     | A new S3 cluster is successfully created.                  |
-| S3ClusterDestroyed                      | INFO     | The S3 cluster is successfully destroyed.                  |
-| S3ClusterDestroyFailed                  | MAJOR    | The attempt to destroy the S3 cluster fails.               |
-| S3ClusterPerformanceConfigReset         | INFO     | S3 cluster performance configuration reset                 |
-| S3ClusterSetupEvent                     | INFO     | S3 cluster setup is updated.                               |
-| S3ClusterStatusActiveEvent              | INFO     | The S3 cluster returns to an operational state.            |
-| S3ClusterStatusInactiveEvent            | CRITICAL | The S3 cluster is currently non-operational.               |
-| S3ClusterUpdated                        | INFO     | Configuration of the S3 cluster is updated.                |
-| S3ContainerStateChangesEvent            | INFO     | The status of an S3 container changes.                     |
-| S3ContainerStatusActiveEvent            | INFO     | The S3 container returns to an operational state.          |
-| S3ContainerStatusInactiveEvent          | MAJOR    | The S3 container is currently non-operational.             |
-| S3ContainerStatusOnlineEvent            | INFO     | The S3 container returns to an online state.               |
-| S3ContainerStatusSaturatedEvent         | MAJOR    | The S3 container reaches saturation or capacity limits.    |
-| S3CreateBucketEvent                     | INFO     | A new S3 bucket is successfully created.                   |
-| S3CreateGroupEvent                      | INFO     | A new S3 group is created.                                 |
-| S3CreateIAMPolicyEvent                  | INFO     | A new IAM policy is created within S3.                     |
-| S3CreateServiceAccountEvent             | INFO     | A new S3 service account is created.                       |
-| S3DefaultFilesystemClearedEvent         | INFO     | S3 tenant default filesystem is cleared.                   |
-| S3DestroyBucketEvent                    | INFO     | The S3 bucket is deleted and all contents are removed.     |
-| S3DetachIAMPolicyEvent                  | INFO     | An IAM policy is detached from an S3 role.                 |
-| S3DetachIAMPolicyFromGroupEvent         | INFO     | An IAM policy is detached from an S3 group.                |
-| S3DrainEvent                            | INFO     | The S3 container is drained for maintenance or shutdown.   |
-| S3GlobalPerformanceConfigSet            | INFO     | S3 global performance configuration set                    |
-| S3ILMTaskProgress                       | INFO     | S3 Lifecycle task progress.                                |
-| S3KVAddedEvent                          | INFO     | S3 Config Add Key.                                         |
-| S3KVRemovedEvent                        | INFO     | S3 configuration remove key.                               |
-| S3KVResetEvent                          | INFO     | S3 KV store configuration reset.                           |
-| S3KwasFallback                          | DEBUG    | S3 KWAS fallback occurred.                                 |
-| S3MigrationAttachEvent                  | INFO     | S3 attach migration.                                       |
-| S3MigrationDetachEvent                  | INFO     | S3 detach migration.                                       |
-| S3MigrationUpdateEvent                  | INFO     | S3 update migration.                                       |
-| S3MultipleContainersStatusInactiveEvent | CRITICAL | Multiple S3 containers become inactive.                    |
-| S3NotificationDropped                   | CRITICAL | Some S3 notifications are lost or dropped.                 |
-| S3NotificationTargetAdded               | INFO     | S3 notification-target added.                              |
-| S3NotificationTargetCertificateAdded    | INFO     | S3 notification-target certificate added.                  |
-| S3NotificationTargetCertificateRemoved  | INFO     | S3 notification-target certificate removed.                |
-| S3NotificationTargetRemoved             | INFO     | S3 notification-target removed.                            |
-| S3NotificationTargetUpdated             | INFO     | S3 notification-target updated.                            |
-| S3NotSupportedInMixedVersion            | INFO     | Not supported on mixed version.                            |
-| S3OIDCAddedEvent                        | INFO     | The S3 OIDC configuration is added.                        |
-| S3OIDCRemovedEvent                      | INFO     | The S3 OIDC configuration is removed.                      |
-| S3OIDCUpdatedEvent                      | INFO     | The S3 OIDC configuration is updated.                      |
-| S3RemoveBucketILMRuleEvent              | INFO     | An ILM rule is removed from an S3 bucket.                  |
-| S3RemoveGroupEvent                      | INFO     | An S3 group is removed.                                    |
-| S3RemoveIAMPolicyEvent                  | INFO     | An IAM policy is deleted from the system.                  |
-| S3RemoveServiceAccountEvent             | INFO     | An S3 service account is removed.                          |
-| S3ResetBucketILMRuleEvent               | INFO     | All ILM rules for the S3 bucket are removed.               |
-| S3SetBucketPolicyEvent                  | INFO     | A bucket policy is set or updated for an S3 bucket.        |
-| S3XattrConversionAborted                | INFO     | S3 metadata conversion was aborted by an operator.         |
-| S3XattrConversionCompleted              | INFO     | S3 metadata conversion to xattr scheme has completed.      |
-| S3XattrConversionForceCompleted         | INFO     | S3 metadata conversion was force-completed by an operator. |
-| S3XattrConversionStarted                | INFO     | S3 metadata conversion to xattr scheme has started.        |
-| SLBContainerStatusActiveEvent           | INFO     | The SLB container is active and operational.               |
-| SLBContainerStatusInactiveEvent         | MAJOR    | The SLB container is inactive or stopped.                  |
+| Type                                    | Severity | Description                                                                                                    |
+| --------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
+| S3AddBucketILMRuleEvent                 | INFO     | A new ILM rule is added to an S3 bucket.                                                                       |
+| S3AfterUpgradeResult                    | INFO     | S3 after upgrade result.                                                                                       |
+| S3AfterUpgradeStart                     | INFO     | S3 after upgrade started.                                                                                      |
+| S3AsssumeRoleEvent                      | INFO     | An STS token is issued for temporary S3 access.                                                                |
+| S3AttachIAMPolicyEvent                  | INFO     | An IAM policy is attached to an S3 bucket.                                                                     |
+| S3AttachIAMPolicyToGroupEvent           | INFO     | An IAM policy is attached to an S3 group.                                                                      |
+| S3AuditWebhookDisabledEvent             | INFO     | The S3 audit webhook is disabled.                                                                              |
+| S3AuditWebhookEnabledEvent              | INFO     | The S3 audit webhook is enabled.                                                                               |
+| S3BucketNotificationAdded               | INFO     | S3 bucket notification added.                                                                                  |
+| S3BucketNotificationRemoved             | INFO     | S3 bucket notification removed.                                                                                |
+| S3BucketPerformanceConfigReset          | INFO     | S3 bucket performance configuration reset                                                                      |
+| S3BucketPerformanceConfigSet            | INFO     | S3 bucket performance configuration set                                                                        |
+| S3BucketTypeChangedEvent                | INFO     | The S3 bucket type changed                                                                                     |
+| S3ClusterCreated                        | INFO     | A new S3 cluster is successfully created.                                                                      |
+| S3ClusterDestroyed                      | INFO     | The S3 cluster is successfully destroyed.                                                                      |
+| S3ClusterDestroyFailed                  | MAJOR    | The attempt to destroy the S3 cluster fails.                                                                   |
+| S3ClusterPerformanceConfigReset         | INFO     | S3 cluster performance configuration reset                                                                     |
+| S3ClusterSetupEvent                     | INFO     | S3 cluster setup is updated.                                                                                   |
+| S3ClusterStatusActiveEvent              | INFO     | The S3 cluster returns to an operational state.                                                                |
+| S3ClusterStatusInactiveEvent            | CRITICAL | The S3 cluster is currently non-operational.                                                                   |
+| S3ClusterUpdated                        | INFO     | Configuration of the S3 cluster is updated.                                                                    |
+| S3ContainerStateChangesEvent            | INFO     | The status of an S3 container changes.                                                                         |
+| S3ContainerStatusActiveEvent            | INFO     | The S3 container returns to an operational state.                                                              |
+| S3ContainerStatusInactiveEvent          | MAJOR    | The S3 container is currently non-operational.                                                                 |
+| S3ContainerStatusOnlineEvent            | INFO     | The S3 container returns to an online state.                                                                   |
+| S3ContainerStatusSaturatedEvent         | MAJOR    | The S3 container reaches saturation or capacity limits.                                                        |
+| S3CreateBucketEvent                     | INFO     | A new S3 bucket is successfully created.                                                                       |
+| S3CreateGroupEvent                      | INFO     | A new S3 group is created.                                                                                     |
+| S3CreateIAMPolicyEvent                  | INFO     | A new IAM policy is created within S3.                                                                         |
+| S3CreateServiceAccountEvent             | INFO     | A new S3 service account is created.                                                                           |
+| S3DefaultFilesystemClearedEvent         | INFO     | S3 tenant default filesystem is cleared.                                                                       |
+| S3DestroyBucketEvent                    | INFO     | The S3 bucket is deleted and all contents are removed.                                                         |
+| S3DetachIAMPolicyEvent                  | INFO     | An IAM policy is detached from an S3 role.                                                                     |
+| S3DetachIAMPolicyFromGroupEvent         | INFO     | An IAM policy is detached from an S3 group.                                                                    |
+| S3DrainEvent                            | INFO     | The S3 container is drained for maintenance or shutdown.                                                       |
+| S3GlobalPerformanceConfigSet            | INFO     | S3 global performance configuration set                                                                        |
+| S3ILMTaskProgress                       | INFO     | S3 Lifecycle task progress.                                                                                    |
+| S3KVAddedEvent                          | INFO     | S3 Config Add Key.                                                                                             |
+| S3KVRemovedEvent                        | INFO     | S3 configuration remove key.                                                                                   |
+| S3KVResetEvent                          | INFO     | S3 KV store configuration reset.                                                                               |
+| S3KwasFallback                          | DEBUG    | S3 KWAS fallback occurred.                                                                                     |
+| S3MigrationAttachEvent                  | INFO     | S3 attach migration.                                                                                           |
+| S3MigrationDetachEvent                  | INFO     | S3 detach migration.                                                                                           |
+| S3MigrationUpdateEvent                  | INFO     | S3 update migration.                                                                                           |
+| S3MultipleContainersStatusInactiveEvent | CRITICAL | Multiple S3 containers become inactive.                                                                        |
+| S3NotificationDropped                   | CRITICAL | Some S3 notifications are lost or dropped.                                                                     |
+| S3NotificationTargetAdded               | INFO     | S3 notification-target added.                                                                                  |
+| S3NotificationTargetCertificateAdded    | INFO     | S3 notification-target certificate added.                                                                      |
+| S3NotificationTargetCertificateRemoved  | INFO     | S3 notification-target certificate removed.                                                                    |
+| S3NotificationTargetRemoved             | INFO     | S3 notification-target removed.                                                                                |
+| S3NotificationTargetUpdated             | INFO     | S3 notification-target updated.                                                                                |
+| S3NotSupportedInMixedVersion            | INFO     | Not supported on mixed version.                                                                                |
+| S3OIDCAddedEvent                        | INFO     | The S3 OIDC configuration is added.                                                                            |
+| S3OIDCRemovedEvent                      | INFO     | The S3 OIDC configuration is removed.                                                                          |
+| S3OIDCUpdatedEvent                      | INFO     | The S3 OIDC configuration is updated.                                                                          |
+| S3RemoveBucketILMRuleEvent              | INFO     | An ILM rule is removed from an S3 bucket.                                                                      |
+| S3RemoveGroupEvent                      | INFO     | An S3 group is removed.                                                                                        |
+| S3RemoveIAMPolicyEvent                  | INFO     | An IAM policy is deleted from the system.                                                                      |
+| S3RemoveServiceAccountEvent             | INFO     | An S3 service account is removed.                                                                              |
+| S3ResetBucketILMRuleEvent               | INFO     | All ILM rules for the S3 bucket are removed.                                                                   |
+| S3SetBucketPolicyEvent                  | INFO     | A bucket policy is set or updated for an S3 bucket.                                                            |
+| S3XattrConversionAborted                | INFO     | S3 metadata conversion was aborted by an operator.                                                             |
+| S3XattrConversionCompleted              | INFO     | S3 metadata conversion to xattr scheme has completed.                                                          |
+| S3XattrConversionCompletedWithErrors    | INFO     | S3 metadata xAttr conversion completed with errors that require operator attention.                            |
+| S3XattrConversionForceCompleted         | INFO     | S3 metadata conversion was force-completed by an operator.                                                     |
+| S3XattrConversionGraveyardPurged        | DEBUG    | Quarantined legacy S3 metadata trees were purged (permanently deleted) from the S3 xAttr conversion graveyard. |
+| S3XattrConversionQuarantined            | DEBUG    | Legacy S3 metadata for a bucket was quarantined instead of deleted during S3 xAttr conversion cleanup.         |
+| S3XattrConversionStarted                | INFO     | S3 metadata conversion to xattr scheme has started.                                                            |
+| SLBContainerStatusActiveEvent           | INFO     | The SLB container is active and operational.                                                                   |
+| SLBContainerStatusInactiveEvent         | MAJOR    | The SLB container is inactive or stopped.                                                                      |
+| SLBUpgradeRequiredEvent                 | WARNING  | The cluster software includes a newer S3 load balancer (SLB) version that requires a manual upgrade.           |
 
 ### Security
 
-| Type                                | Severity | Description                                                        |
-| ----------------------------------- | -------- | ------------------------------------------------------------------ |
-| BackendJoinTLSVerificationFailure   | MINOR    | Backend attempts to join cluster but fails TLS verification check. |
-| BackendNodeJoinSecurityPolicyDenied | WARNING  | Backend join denied due to security policy.                        |
-| CaCertSet                           | INFO     | CA certificate added to cluster.                                   |
-| CaCertUnset                         | INFO     | CA certificate unset.                                              |
-| ClientNodeJoinSecurityPolicyDenied  | WARNING  | Client join denied due to security policy.                         |
-| ContainerJoinSecretDenied           | WARNING  | Container fails to rejoin due to missing or incorrect join-secret. |
-| FileSystemSecurityPoliciesChange    | INFO     | Filesystem security policies changed.                              |
-| JoinSecurityPoliciesUpdated         | INFO     | Join Security Policies for {mode} configuration change             |
-| LocalTLSCertAdded                   | INFO     | CertificateChange configuration change                             |
-| LocalTLSCertRemoved                 | INFO     | CertificateChange configuration change                             |
-| LocalTLSCertUpdated                 | INFO     | CertificateChange configuration change                             |
-| MountAccessDenied                   | WARNING  | Mount access denied                                                |
-| MountSecurityPolicyAllowed          | INFO     | Mount access allowed by security policy.                           |
-| MountSecurityPolicyDenied           | WARNING  | Mount Access denied by security policy.                            |
-| SecurityPolicyAccessDenied          | WARNING  | Access denied due to security policy.                              |
-| SecurityPolicyCreated               | INFO     | Security policy configuration change                               |
-| SecurityPolicyDeleted               | INFO     | Security policy configuration change                               |
-| SecurityPolicyUpdated               | INFO     | Security policy configuration change                               |
-| TenantSecurityPoliciesChanged       | INFO     | Tenant security policies updated.                                  |
-| TenantTokensRevoked                 | INFO     | Tenant API tokens revoked.                                         |
-| TLSSet                              | INFO     | TLS set.                                                           |
-| TLSStrictnessUpdated                | INFO     | TLS strictness updated.                                            |
-| TLSUnset                            | INFO     | TLS unset.                                                         |
-| TokenTimeoutsChange                 | INFO     | Token timeouts for authentication updated.                         |
+| Type                                | Severity | Description                                                         |
+| ----------------------------------- | -------- | ------------------------------------------------------------------- |
+| BackendJoinTLSVerificationFailure   | MINOR    | Backend attempts to join cluster but fails TLS verification check.  |
+| BackendNodeJoinSecurityPolicyDenied | WARNING  | Backend join denied due to security policy.                         |
+| CaCertSet                           | INFO     | CA certificate added to cluster.                                    |
+| CaCertUnset                         | INFO     | CA certificate unset.                                               |
+| ClientNodeJoinSecurityPolicyDenied  | WARNING  | Client join denied due to security policy.                          |
+| ContainerJoinSecretDenied           | WARNING  | Container fails to rejoin due to missing or incorrect join-secret.  |
+| FileSystemSecurityPoliciesChange    | INFO     | Filesystem security policies changed.                               |
+| JoinSecurityPoliciesUpdated         | INFO     | Join Security Policies for {mode} configuration change              |
+| LocalTLSCertAdded                   | INFO     | CertificateChange configuration change                              |
+| LocalTLSCertRemoved                 | INFO     | CertificateChange configuration change                              |
+| LocalTLSCertUpdated                 | INFO     | CertificateChange configuration change                              |
+| MountAccessDenied                   | WARNING  | Mount access denied                                                 |
+| MountSecurityPolicyAllowed          | INFO     | Mount access allowed by security policy.                            |
+| MountSecurityPolicyDenied           | WARNING  | Mount Access denied by security policy.                             |
+| RbacRoleCreated                     | INFO     | A custom role was created.                                          |
+| RbacRoleDeleted                     | INFO     | A custom role was deleted.                                          |
+| RbacRoleUpdated                     | INFO     | A custom role was updated.                                          |
+| SecurityPolicyAccessDenied          | WARNING  | Access denied due to security policy.                               |
+| SecurityPolicyCreated               | INFO     | Security policy configuration change                                |
+| SecurityPolicyDeleted               | INFO     | Security policy configuration change                                |
+| SecurityPolicyUpdated               | INFO     | Security policy configuration change                                |
+| TenantSecurityPoliciesChanged       | INFO     | Tenant security policies updated.                                   |
+| TenantTokensRevoked                 | INFO     | Tenant API tokens revoked.                                          |
+| TLSAutogenerationFailure            | MAJOR    | Autogeneration of the cluster's self-signed TLS certificate failed. |
+| TLSSet                              | INFO     | TLS set.                                                            |
+| TLSStrictnessUpdated                | INFO     | TLS strictness updated.                                             |
+| TLSUnset                            | INFO     | TLS unset.                                                          |
+| TokenTimeoutsChange                 | INFO     | Token timeouts for authentication updated.                          |
 
 ### Smb
 
@@ -750,44 +817,48 @@ description: >-
 
 ### System
 
-| Type                               | Severity | Description                                                                         |
-| ---------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| BlockTaskAborted                   | INFO     | Bucket task aborted successfully.                                                   |
-| BlockTaskComplete                  | INFO     | Bucket task completes successfully.                                                 |
-| BucketsCreated                     | INFO     | System creates buckets.                                                             |
-| ClusterTaskAborted                 | INFO     | Cluster task aborted                                                                |
-| ClusterTaskAborting                | INFO     | Cluster task started aborting                                                       |
-| ClusterTaskPaused                  | INFO     | Cluster task paused                                                                 |
-| ClusterTaskResumed                 | INFO     | Cluster task resumed                                                                |
-| ClusterTasksCpuLimitUpdated        | INFO     | Cluster tasks CPU limit set.                                                        |
-| ClusterwideTaskChanged             | DEBUG    | Cluster-wide task changed.                                                          |
-| DataServiceLogWriterFlushFailed    | MAJOR    | Data service log writer flush failed                                                |
-| DataServiceTaskFailedWithError     | MINOR    | Data service task fails.                                                            |
-| DataServiceTaskWaitingForChildTask | INFO     | Data service task waiting.                                                          |
-| DSAsyncDeleteConfigUpdated         | INFO     | Data service async-delete config changed                                            |
-| DsShardViewChanged                 | INFO     | Change in data service shard view.                                                  |
-| GcHighExecutionTime                | MINOR    | GC execution time percent of total time is too high.                                |
-| GcTooManyScans                     | MINOR    | Too many GC scans in a short period.                                                |
-| HardwareCriticalLog                | MINOR    | Hardware Critical Log                                                               |
-| HardwareInfoLog                    | INFO     | Hardware Info Log                                                                   |
-| HardwareWarningLog                 | WARNING  | Hardware Warning Log                                                                |
-| HaveEnoughSSDCapacity              | MINOR    | Sufficient SSD capacity available for all provisioned filesystems.                  |
-| HostScanDrivesFailed               | MAJOR    | Call to host\_scan\_drives failed.                                                  |
-| IOStarted                          | INFO     | System starts.                                                                      |
-| IOStopped                          | INFO     | System stops.                                                                       |
-| LeaderFailedToReachBaseline        | CRITICAL | Reports from too many processes fail to reach newly elected cluster leader in time. |
-| NotEnoughSSDCapacity               | CRITICAL | Insufficient SSD capacity for all provisioned filesystems.                          |
-| OOMLog                             | MAJOR    | OOM killer has been triggered                                                       |
-| QOSConfigReset                     | INFO     | QoS configuration reset                                                             |
-| QOSConfigSet                       | INFO     | QoS configuration set                                                               |
-| S3ILMTaskManagerConfigUpdated      | INFO     | S3 ILM task manager config changed.                                                 |
-| SleepyDeusExFiber                  | MAJOR    | Deus-ex worker fiber is sleepy; deadlock likely.                                    |
-| StartIORequested                   | INFO     | User requests to start IO.                                                          |
-| StopIORequested                    | INFO     | User requests to stop IO.                                                           |
-| SystemInfoReport                   | INFO     | Management process starts, reporting OS info.                                       |
-| ThreadPoolCanNotStartThread        | MINOR    | Reactor's thread pool fails to start thread.                                        |
-| TooManyFibers                      | MINOR    | Too many fiber allocations.                                                         |
-| WekanodeCrashEvent                 | WARNING  | Wekanode process crashed, reporting crash info.                                     |
+| Type                               | Severity | Description                                                                              |
+| ---------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| BlockTaskAborted                   | INFO     | Bucket task aborted successfully.                                                        |
+| BlockTaskComplete                  | INFO     | Bucket task completes successfully.                                                      |
+| BucketsCreated                     | INFO     | System creates buckets.                                                                  |
+| ClusterTaskAborted                 | INFO     | Cluster task aborted                                                                     |
+| ClusterTaskAborting                | INFO     | Cluster task started aborting                                                            |
+| ClusterTaskPaused                  | INFO     | Cluster task paused                                                                      |
+| ClusterTaskResumed                 | INFO     | Cluster task resumed                                                                     |
+| ClusterTasksCpuLimitUpdated        | INFO     | Cluster tasks CPU limit set.                                                             |
+| ClusterwideTaskChanged             | DEBUG    | Cluster-wide task changed.                                                               |
+| DataServiceLogWriterFlushFailed    | MAJOR    | Data service log writer flush failed                                                     |
+| DataServiceTaskFailedWithError     | MINOR    | Data service task fails.                                                                 |
+| DataServiceTaskWaitingForChildTask | INFO     | Data service task waiting.                                                               |
+| DeferredTaskStuck                  | MAJOR    | A thread-pool task has been running for a long time and might be stuck.                  |
+| DeferredTaskStuckFinished          | INFO     | A thread-pool task that was reported as stuck has finished.                              |
+| DSAsyncDeleteConfigUpdated         | INFO     | Data service async-delete config changed                                                 |
+| DsShardViewChanged                 | INFO     | Change in data service shard view.                                                       |
+| GcHighExecutionTime                | MINOR    | GC execution time percent of total time is too high.                                     |
+| GcTooManyScans                     | MINOR    | Too many GC scans in a short period.                                                     |
+| GcTopAllocationSite                | INFO     | The garbage collector allocation histogram reported one of its largest allocation sites. |
+| HardwareCriticalLog                | MINOR    | Hardware Critical Log                                                                    |
+| HardwareInfoLog                    | INFO     | Hardware Info Log                                                                        |
+| HardwareWarningLog                 | WARNING  | Hardware Warning Log                                                                     |
+| HaveEnoughSSDCapacity              | MINOR    | Sufficient SSD capacity available for all provisioned filesystems.                       |
+| HostScanDrivesFailed               | MAJOR    | Call to host\_scan\_drives failed.                                                       |
+| IOStarted                          | INFO     | System starts.                                                                           |
+| IOStopped                          | INFO     | System stops.                                                                            |
+| LeaderFailedToReachBaseline        | CRITICAL | Reports from too many processes fail to reach newly elected cluster leader in time.      |
+| NotEnoughSSDCapacity               | CRITICAL | Insufficient SSD capacity for all provisioned filesystems.                               |
+| OOMLog                             | MAJOR    | OOM killer has been triggered                                                            |
+| QOSConfigReset                     | INFO     | QoS configuration reset                                                                  |
+| QOSConfigSet                       | INFO     | QoS configuration set                                                                    |
+| S3ILMTaskManagerConfigUpdated      | INFO     | S3 ILM task manager config changed.                                                      |
+| SleepyDeusExFiber                  | MAJOR    | Deus-ex worker fiber is sleepy; deadlock likely.                                         |
+| StartIORequested                   | INFO     | User requests to start IO.                                                               |
+| StopIORequested                    | INFO     | User requests to stop IO.                                                                |
+| SystemInfoReport                   | INFO     | Management process starts, reporting OS info.                                            |
+| ThreadPoolCanNotStartThread        | MINOR    | Reactor's thread pool fails to start thread.                                             |
+| ThreadPoolStuck                    | MAJOR    | The thread pool stopped taking queued work.                                              |
+| TooManyFibers                      | MINOR    | Too many fiber allocations.                                                              |
+| WekanodeCrashEvent                 | WARNING  | Wekanode process crashed, reporting crash info.                                          |
 
 ### Telemetry
 
@@ -804,75 +875,97 @@ description: >-
 
 ### Tenant
 
-| Type                    | Severity | Description                                     |
-| ----------------------- | -------- | ----------------------------------------------- |
-| TenantCreated           | INFO     | Tenant created.                                 |
-| TenantDeleted           | INFO     | Tenant deleted.                                 |
-| TenantQOSChanged        | INFO     | Tenant's quality of service terms have changed. |
-| TenantRenamed           | INFO     | Tenant renamed.                                 |
-| TenantSsdQuotaChanged   | INFO     | Tenant's SSD quota changed.                     |
-| TenantTotalQuotaChanged | INFO     | Tenant's total quota changed.                   |
+| Type                    | Severity | Description                                                                                 |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| PrivateTenantDeleted    | WARNING  | A private tenant was deleted.                                                               |
+| TenantCreated           | INFO     | Tenant created.                                                                             |
+| TenantDeleted           | INFO     | Tenant deleted.                                                                             |
+| TenantPrivacyBypassed   | WARNING  | WEKA Support lifted the privacy of a tenant by using the support override.                  |
+| TenantPrivacyDisabled   | WARNING  | A tenant's privacy was turned off, so cluster administrators can again access its contents. |
+| TenantPrivacyEnabled    | INFO     | A tenant was made private, hiding its contents from cluster administrators.                 |
+| TenantQOSChanged        | INFO     | Tenant's quality of service terms have changed.                                             |
+| TenantRenamed           | INFO     | Tenant renamed.                                                                             |
+| TenantSsdQuotaChanged   | INFO     | Tenant's SSD quota changed.                                                                 |
+| TenantTotalQuotaChanged | INFO     | Tenant's total quota changed.                                                               |
 
 ### Traces
 
-| Type                               | Severity | Description                                  |
-| ---------------------------------- | -------- | -------------------------------------------- |
-| RemoteTracesDisabled               | INFO     | Remote traces disabled.                      |
-| RemoteTracesEnabled                | INFO     | Remote traces enabled.                       |
-| RemoteTraceStreamerEndpointInvalid | INFO     | Invalid remote trace streamer endpoint.      |
-| TracesConfigurationActivated       | INFO     | Traces configuration change                  |
-| TracesConfigurationDeactivated     | INFO     | Traces configuration change                  |
-| TracesConfigurationReset           | INFO     | Traces configuration change                  |
-| TracesConfigurationUpdated         | INFO     | Traces configuration change                  |
-| TracesFreezeOnEventOfInterest      | MAJOR    | Traces frozen on event of interest.          |
-| TracesFreezePeriodReset            | INFO     | Traces freeze period reset.                  |
-| TracesFreezePeriodSet              | INFO     | Traces freeze period set.                    |
-| TracesVerbosityLevelChange         | MAJOR    | The Traces Verbosity level has been modified |
+| Type                                   | Severity | Description                                                                                 |
+| -------------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| RemoteTraceAutoUnfreezeDeadlineReached | WARNING  | A remote-trace freeze reached its automatic unfreeze deadline.                              |
+| RemoteTraceFreezeApplied               | INFO     | A remote-trace freeze window requested by WEKA Home was applied.                            |
+| RemoteTraceFreezeReleased              | INFO     | A WEKA Home remote-trace freeze was released.                                               |
+| RemoteTraceLocalFreezeCleared          | INFO     | WEKA Home cleared a remote-trace freeze that was set locally.                               |
+| RemoteTraceOperatorS3ConfigReplaced    | WARNING  | WEKA Home replaced a secondary S3 target that an operator configured.                       |
+| RemoteTracesDisabled                   | INFO     | Remote traces disabled.                                                                     |
+| RemoteTracesEnabled                    | INFO     | Remote traces enabled.                                                                      |
+| RemoteTraceStreamerEndpointInvalid     | INFO     | Invalid remote trace streamer endpoint.                                                     |
+| RemoteTraceUploadAborted               | WARNING  | A remote-trace upload was aborted because remote upload was disabled or its target changed. |
+| RemoteTraceUploadCompleted             | INFO     | A remote-trace upload to WEKA-managed S3 storage completed.                                 |
+| RemoteTraceUploadFailed                | WARNING  | A remote-trace upload to WEKA-managed S3 storage failed.                                    |
+| RemoteTraceUploadStarted               | INFO     | A remote-trace upload to WEKA-managed S3 storage started.                                   |
+| RemoteTraceWekaHomeSilent              | WARNING  | WEKA Home stopped answering while a freeze that it requested is still held.                 |
+| TracesConfigurationActivated           | INFO     | Traces configuration change                                                                 |
+| TracesConfigurationDeactivated         | INFO     | Traces configuration change                                                                 |
+| TracesConfigurationReset               | INFO     | Traces configuration change                                                                 |
+| TracesConfigurationUpdated             | INFO     | Traces configuration change                                                                 |
+| TracesFreezeOnEventOfInterest          | MAJOR    | Traces frozen on event of interest.                                                         |
+| TracesFreezePeriodReset                | INFO     | Traces freeze period reset.                                                                 |
+| TracesFreezePeriodSet                  | INFO     | Traces freeze period set.                                                                   |
+| TracesS3PrimaryTargetConfigured        | INFO     | The primary S3 target for traces was configured or updated.                                 |
+| TracesS3SecondaryTargetConfigured      | INFO     | The secondary S3 target for traces was configured or updated.                               |
+| TracesS3TargetUnconfigured             | INFO     | An S3 target for traces was removed.                                                        |
+| TracesVerbosityLevelChange             | MAJOR    | The Traces Verbosity level has been modified                                                |
 
 ### Upgrade
 
-| Type                         | Severity | Description                                              |
-| ---------------------------- | -------- | -------------------------------------------------------- |
-| CleanupUpgradePhaseSkipped   | MAJOR    | Skips cleanup in upgrade phase: {currentPhase}.          |
-| ClientUpgradeRequested       | INFO     | Client upgrade requested.                                |
-| ComputeUpgradeFinished       | INFO     | Compute containers upgrade finished.                     |
-| ComputeUpgradeInvoked        | INFO     | Compute containers upgrade invoked.                      |
-| ComputeUpgradeStarted        | INFO     | Compute containers upgrade started.                      |
-| ContainerUpgradeFailed       | MAJOR    | Container upgrade fails.                                 |
-| ContainerUpgradeFinished     | INFO     | Container upgrade finished.                              |
-| ContainerUpgradeStarted      | INFO     | Container upgrade started.                               |
-| DataservUpgradeFinished      | INFO     | Dataserv containers upgrade finished.                    |
-| DataservUpgradeStarted       | INFO     | Dataserv containers upgrade started.                     |
-| DrivesUpgradeFinished        | INFO     | Drives containers upgrade finished.                      |
-| DrivesUpgradeStarted         | INFO     | Drives containers upgrade started.                       |
-| EventGeneratorTestWithReport | INFO     | An event for the Event Generator Utility, with reporting |
-| FailureDomainUpgradeStarted  | INFO     | Starts to upgrade containers of failure domain.          |
-| FrontendUpgradeFinished      | INFO     | Frontend containers upgrade finished.                    |
-| FrontendUpgradeStarted       | INFO     | Frontend containers upgrade started.                     |
-| TargetVersionChange          | DEBUG    | Target version changed.                                  |
-| UpgradePaused                | INFO     | Upgrade paused.                                          |
-| UpgradeResumed               | INFO     | Upgrade resumed.                                         |
-| UpgradeStateChange           | DEBUG    | Upgrade state changed.                                   |
-| UpgradeStatusChange          | DEBUG    | Upgrade status has changed.                              |
-| WekaVersionDowngraded        | WARNING  | The cluster is running a lower version.                  |
+| Type                              | Severity | Description                                                            |
+| --------------------------------- | -------- | ---------------------------------------------------------------------- |
+| AbiIdenticalDowngradeAllowed      | WARNING  | Upgrade to an earlier, ABI-identical version was allowed.              |
+| CleanupUpgradePhaseSkipped        | MAJOR    | Skips cleanup in upgrade phase: {currentPhase}.                        |
+| ClientUpgradeRequested            | INFO     | Client upgrade requested.                                              |
+| ComputeUpgradeFinished            | INFO     | Compute containers upgrade finished.                                   |
+| ComputeUpgradeInvoked             | INFO     | Compute containers upgrade invoked.                                    |
+| ComputeUpgradeStarted             | INFO     | Compute containers upgrade started.                                    |
+| ContainerUpgradeFailed            | MAJOR    | Container upgrade fails.                                               |
+| ContainerUpgradeFinished          | INFO     | Container upgrade finished.                                            |
+| ContainerUpgradeStarted           | INFO     | Container upgrade started.                                             |
+| DataservUpgradeFinished           | INFO     | Dataserv containers upgrade finished.                                  |
+| DataservUpgradeStarted            | INFO     | Dataserv containers upgrade started.                                   |
+| DrivesUpgradeFinished             | INFO     | Drives containers upgrade finished.                                    |
+| DrivesUpgradeStarted              | INFO     | Drives containers upgrade started.                                     |
+| EventGeneratorTestWithReport      | INFO     | An event for the Event Generator Utility, with reporting               |
+| FailureDomainUpgradeStarted       | INFO     | Starts to upgrade containers of failure domain.                        |
+| FrontendUpgradeFinished           | INFO     | Frontend containers upgrade finished.                                  |
+| FrontendUpgradeStarted            | INFO     | Frontend containers upgrade started.                                   |
+| StartIoRefusedAfterComputeUpgrade | MAJOR    | IO could not be restarted after the compute upgrade switched versions. |
+| TargetVersionChange               | DEBUG    | Target version changed.                                                |
+| UpgradePaused                     | INFO     | Upgrade paused.                                                        |
+| UpgradeResumed                    | INFO     | Upgrade resumed.                                                       |
+| UpgradeStateChange                | DEBUG    | Upgrade state changed.                                                 |
+| UpgradeStatusChange               | DEBUG    | Upgrade status has changed.                                            |
+| WekaVersionDowngraded             | WARNING  | The cluster is running a lower version.                                |
 
 ### User
 
-| Type                             | Severity | Description                                  |
-| -------------------------------- | -------- | -------------------------------------------- |
-| GuiIdleTimeoutChanged            | INFO     | GUI idle timeout changed                     |
-| LDAPAuthDisabled                 | INFO     | LDAP authentication disabled                 |
-| LDAPAuthEnabled                  | INFO     | LDAP authentication enabled                  |
-| LDAPConfigUpdated                | INFO     | LDAP configuration updated                   |
-| LdapS3AuthFailed                 | MAJOR    | LDAP S3 authentication failed                |
-| LdapS3UserCreated                | INFO     | LDAP S3 user created                         |
-| LdapS3UserDeleted                | INFO     | LDAP S3 user deleted                         |
-| LdapS3UserUpdated                | INFO     | LDAP S3 user updated                         |
-| UserCreated                      | INFO     | The user is created.                         |
-| UserDeleted                      | INFO     | The user is deleted.                         |
-| UserLoggedIn                     | INFO     | User logged in                               |
-| UserLoginFailed                  | INFO     | User login failed                            |
-| UserLoginLocked                  | MINOR    | User login locked                            |
-| UserPasswordChanged              | INFO     | The user changed the password.               |
-| UserPasswordChangedByAnotherUser | INFO     | The administrator changed the user password. |
-| UserRoleChanged                  | INFO     | The user role is changed.                    |
+| Type                             | Severity | Description                                        |
+| -------------------------------- | -------- | -------------------------------------------------- |
+| GuiIdleTimeoutChanged            | INFO     | GUI idle timeout changed                           |
+| LDAPAuthDisabled                 | INFO     | LDAP authentication disabled                       |
+| LDAPAuthEnabled                  | INFO     | LDAP authentication enabled                        |
+| LDAPConfigUpdated                | INFO     | LDAP configuration updated                         |
+| LdapS3AuthFailed                 | MAJOR    | LDAP S3 authentication failed                      |
+| LdapS3UserCreated                | INFO     | LDAP S3 user created                               |
+| LdapS3UserDeleted                | INFO     | LDAP S3 user deleted                               |
+| LdapS3UserUpdated                | INFO     | LDAP S3 user updated                               |
+| TenantAssumed                    | WARNING  | A user assumed a tenant.                           |
+| TenantAssumeDenied               | WARNING  | A user was refused when assuming a private tenant. |
+| UserCreated                      | INFO     | The user is created.                               |
+| UserCustomRolesChanged           | INFO     | The roles of the user changed.                     |
+| UserDeleted                      | INFO     | The user is deleted.                               |
+| UserLoggedIn                     | INFO     | User logged in                                     |
+| UserLoginFailed                  | INFO     | User login failed                                  |
+| UserLoginLocked                  | MINOR    | User login locked                                  |
+| UserPasswordChanged              | INFO     | The user changed the password.                     |
+| UserPasswordChangedByAnotherUser | INFO     | The administrator changed the user password.       |
+| UserRoleChanged                  | INFO     | The user role is changed.                          |

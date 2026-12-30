@@ -1,5 +1,6 @@
 ---
 description: Manage local WEKA container resources and services.
+coverY: 0
 ---
 
 # weka local
@@ -17,12 +18,14 @@ Collect diagnostics from the local machine.
 ```sh
 weka local diags [--collect-cluster-info] [--core-dump-limit <uint>] [--id <string>] [--output-dir <string>] [--tar]
 ```
-| Parameter | Description |
-| `-s`, `--collect-cluster-info` | Collect cluster-related information. Warning: use this flag on one container at a time to avoid straining the cluster. |
-| `-c`, `--core-dump-limit` \<uint> | Limit to processing this number of core dumps, if found. The default is 1. |
-| `-i`, `--id` \<string> | ID for this dump. If not given, a random ID is generated. |
-| `-d`, `--output-dir` \<string> | Directory to save the diags dump to. The default is /opt/weka/diags/local. |
-| `-t`, `--tar` | Create a TAR of all collected diags. |
+
+| Parameter                     | Description                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| -s, --collect-cluster-info    | Collect cluster-related information. Warning: use this flag on one container at a time to avoid straining the cluster. |
+| -c, --core-dump-limit \<uint> | Limit to processing this number of core dumps, if found. The default is 1.                                             |
+| -i, --id \<string>            | ID for this dump. If not given, a random ID is generated.                                                              |
+| -d, --output-dir \<string>    | Directory to save the diags dump to. The default is /opt/weka/diags/local.                                             |
+| -t, --tar                     | Create a TAR of all collected diags.                                                                                   |
 
 ## weka local disable
 
@@ -86,11 +89,17 @@ weka local enable [<container>…] [--type <strings>…]
 List local events. Does not require authentication and can be used when the cluster is not running.
 
 ```sh
-weka local events [--container-name <string>] [--path <string>]
+weka local events [--container <string>] [--count <uint>] [--path <string>]
 ```
-| Parameter | Description |
-| `--container-name` \<string> | Container whose events are listed (default: "default"). |
-| `--path` \<string> | Directory the local events are stored in. |
+
+&#x20;
+
+| Parameter                    | Description                                                         |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `-C`, `--container <string>` | Container whose events are listed (default: "default").             |
+| `-n`, `--count <uint>`       | Show only the latest N events (counted before --filter is applied). |
+| `--path <string>`            | Directory the local events are stored in.                           |
+
 **Columns:** `time`, `uuid`, `category`, `severity`, `permission`, `type`, `entity`, `process`, `parameters`, `hash`
 
 ## weka local exec
@@ -644,12 +653,12 @@ Setup a local container with the full set of container options.
 weka local setup container
 ```
 
-### weka local setup drives
+### weka local setup drive
 
 Setup a container with only drives-role cores.
 
 ```sh
-weka local setup drives [--allow-mix-setting] [--bandwidth <float>] [--base-port <uint16>] [--clusterize] [--container-id <uint16>] [--core-ids <ints>…] [--cores <uint>] [--dedicate] [--dedicated-mode <string>] [--disable] [--disable-nvidia-vf-single-ip] [--drive-uuids <strings>…] [--failure-domain <string>] [--force] [--fqdn <string>] [--ignore-used-ports] [--join-fqdns <strings>…] [--join-ips <strings>…] [--management-ips <strings>…] [--management-net <string>] [--memory <capacity>] [--name <string>] [--net <strings>…] [--no-start] [--resources-path <string>] [--scan-drives] [--scan-rdma <string>] [--skip-management-ips-check] [--timeout <string>] [--weka-version <string>]
+weka local setup drive [--allow-mix-setting] [--bandwidth <float>] [--base-port <uint16>] [--clusterize] [--container-id <uint16>] [--core-ids <ints>…] [--cores <uint>] [--dedicate] [--dedicated-mode <string>] [--disable] [--disable-nvidia-vf-single-ip] [--drive-uuids <strings>…] [--failure-domain <string>] [--force] [--fqdn <string>] [--ignore-used-ports] [--join-fqdns <strings>…] [--join-ips <strings>…] [--management-ips <strings>…] [--management-net <string>] [--memory <capacity>] [--name <string>] [--net <strings>…] [--no-start] [--resources-path <string>] [--scan-drives] [--scan-rdma <string>] [--skip-management-ips-check] [--timeout <string>] [--weka-version <string>]
 ```
 
 | Parameter                       | Description                                                                                                                          |

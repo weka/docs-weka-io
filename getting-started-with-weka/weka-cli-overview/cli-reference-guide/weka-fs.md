@@ -329,19 +329,20 @@ weka fs quota enable-users <filesystem> [--force] [--snap-name <string>]
 List filesystem quotas (by default, only exceeding ones).
 
 ```sh
-weka fs quota list [<filesystem>] [--all] [--over <uint8>] [--path <string>] [--quick] [--snap-name <string>] [--type <quota-type>] [--under <string>]
+weka fs quota list [<filesystem>] [--all] [--inode <uint>] [--over <uint8>] [--path <string>] [--quick] [--snap-name <string>] [--type <quota-type>] [--under <string>]
 ```
 
-| Parameter                 | Description                                                                               |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| `filesystem`              | Filesystem name or path to list quotas for. If not specified, all filesystems are listed. |
-| `--all`                   | Include all quotas, not just those over limit.                                            |
-| `--over` \<uint8>         | Show only quotas over this percentage of usage.                                           |
-| `-p`, `--path` \<string>  | Show only the quota for this path.                                                        |
-| `-q`, `--quick`           | Skip resolving inodes to paths.                                                           |
-| `--snap-name` \<string>   | Optional snapshot name.                                                                   |
-| `--type` \<quota-type>    | Quota type (directory, user, or group). Valid values: directory, user, group.             |
-| `-u`, `--under` \<string> | List quotas under (and including) this path.                                              |
+| Parameter                | Description                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| `filesystem`             | Filesystem name or path to list quotas for. If not specified, all filesystems are listed. |
+| `--all`                  | Include all quotas, not just those over limit.                                            |
+| `--inode <uint>`         | Show only the directory quota of this inode context, without listing the filesystem.      |
+| `--over <uint8>`         | Show only quotas over this percentage of usage.                                           |
+| `-p`, `--path <string>`  | Show only the quota for this path.                                                        |
+| `-q`, `--quick`          | Skip resolving inodes to paths.                                                           |
+| `--snap-name <string>`   | Optional snapshot name.                                                                   |
+| `--type <quota-type>`    | Quota type (directory, user, or group). Valid values: directory, user, group.             |
+| `-u`, `--under <string>` | List quotas under (and including) this path.                                              |
 
 **Columns:** `name`, `quota_id`, `fs_name`, `snap_name`, `path`, `total_bytes`, `data_blocks`, `metadata_blocks`, `soft_limit_bytes`, `hard_limit_bytes`, `usage`, `owner`, `grace_seconds`, `time_over_soft_limit`, `status`
 

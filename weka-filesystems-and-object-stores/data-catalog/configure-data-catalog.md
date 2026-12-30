@@ -14,7 +14,7 @@ Gain insights into how data catalog components collaboratively function to index
 
 The catalog feature integrates several components within the WEKA cluster to manage and query metadata:
 
-* **Data service containers:** The compute units that power catalog services. The catalog requires a minimum of five data service containers: one serves as the coordinator and the others function as workers.
+* **Data service containers:** The compute units that power catalog services. The catalog runs on every data service container: one serves as the coordinator and the others function as workers.
 * **Difflist:** A service that runs on the data service containers to detect changes in the filesystems.
 * **Data manager:** The component that manages rolling snapshots used by the difflist to track data changes.
 * **Index database:** The central repository that receives indexed fields and stores results for metadata queries.
@@ -37,14 +37,32 @@ The data catalog maintains synchronization through a structured three-step proce
 
 <div data-with-frame="true"><figure><img src="../../.gitbook/assets/Data_catalog_arch.png" alt=""><figcaption><p>Catalog architecture</p></figcaption></figure></div>
 
+## Access by role
+
+The data catalog works in the Root tenant. It indexes the filesystems of the Root tenant, and only users in the Root tenant query the indexed metadata.
+
+What you can do with the data catalog depends on your role:
+
+* **Cluster Admin:** Read catalog data, change indexing, delete metadata and query jobs, and change the catalog configuration.
+* **Tenant Admin of the Root tenant:** Read catalog data, change indexing, and delete the metadata of one filesystem at a time.
+* **Read-only:** Read catalog data, including the query results of other users.
+* **Tenant Admin of another tenant:** View the catalog status and configuration.
+
+The Regular, S3, and CSI roles have no access to the data catalog.
+
 ## Deploy the catalog services
 
 Configure the infrastructure and filesystems required to activate catalog services for your data.
 
 #### Before you begin
 
-* The catalog services require at least five backend servers. Ensure each server has 32 GB for the data catalog service plus 5.5 GB for the data services, and connectivity on port 14400.
-* Each server that runs catalog services must also run a frontend container. The catalog feature requires a frontend container and a data service container on the same server.
+* The catalog runs on every data service container.&#x20;
+* Each DataService process on a server needs free memory for the catalog: 4.5 GB by default, up to 64 GB, set with `--memory`. Each core of a data service container runs one DataService process. If a server runs more than one DataService process, it needs the catalog memory for each process.
+* In addition, each data service container requires at least 6.5 GB of free memory for the operating system. With the default setting, a server with 1 core needs 11 GB of free memory, and a server with 4 cores needs 24 GB. A process that does not find enough free memory stops and is not restarted. For 1 core, the recommended total is 16 GB, including the free memory for the operating system. Leave this memory free on the server, and do not add it to the memory of the data service container.
+* Each process takes it when it starts and holds it for as long as the catalog exists. We don't recommend installing on protocol servers where you are running NFS, SMB and S3.&#x20;
+* The catalog memory that you set with `--memory` is in addition to the memory already allocated to the data service container.
+* On Kubernetes, the operator adds 16 GB to the container memory. Set the catalog memory with `spec.additionalMemory.dataServices`.
+* The catalog does not require frontend containers.
 * For optimal operation, ensure a minimum of 500 GB of available storage for the index filesystem (`.indexfs`). See [#sizing-guidelines](configure-data-catalog.md#sizing-guidelines "mention").
 
 #### Procedure
@@ -52,21 +70,31 @@ Configure the infrastructure and filesystems required to activate catalog servic
 1. **Create the configuration filesystem:** New clusters do not create `.config_fs` by default. Create it if it does not already exist. Existing clusters already include this filesystem.
 
 ```bash
-weka fs add .config_fs default 50GB
+weka fs add .config_fs default 55GB
 ```
 
 {% hint style="info" %}
-For details about the .config\_fs sizing, see the [Dedicated filesystem requirement for cluster-wide persistent protocol configurations](../../additional-protocols/additional-protocols-overview.md#dedicated-filesystem-requirement-for-cluster-wide-persistent-protocol-configurations).
+The catalog runs on Data Services containers, which need 22 GB in `.config_fs` for background tasks, so 55 GB is enough for a cluster that runs only the catalog. If the cluster also runs protocol containers, set `.config_fs` to at least 122 GB.
 {% endhint %}
 
-2. **Create the index filesystem:** Add the `.indexfs`.
+2. **Create the index filesystem:** Add the `.indexfs` filesystem. Use the command that matches your environment. Do not attach an object store to it. Tiering `.indexfs` is not supported.
+
+**Test and development clusters:** Use 500 GB.
 
 <pre class="language-bash"><code class="lang-bash"><strong>weka fs add .indexfs default 500GB
 </strong></code></pre>
 
+**Production clusters:** Size the filesystem according to the [sizing guideline](configure-data-catalog.md#sizing-guidelines). Use thin provisioning to make better use of SSD capacity and leave room for data growth. The following example suits up to 1 billion objects:
+
+<pre class="language-bash"><code class="lang-bash"><strong>weka fs add .indexfs default 5TB --thin-provision-min-ssd 3TB --thin-provision-max-ssd 5TB
+</strong></code></pre>
+
 3. **Deploy data service containers:**
 
-Run the following command on each server, whether dedicated backend servers or existing backend servers:
+Run the following command on each server that runs catalog services. To improve catalog performance:
+
+* Configure every Data Services container with the same number of cores. Increase the allocation from 1 to N cores (maximum 4 cores).
+* Set the DPDK network interface by using the `--net` option. For details, see [Networking](../../weka-system-overview/networking-in-wekaio.md).
 
 ```bash
 sudo weka local setup container \
@@ -74,23 +102,12 @@ sudo weka local setup container \
   --base-port 14400 \
   --join-ips <CLUSTER_LEADER_IP> \
   --only-dataserv-cores \
-  --allow-mix-setting
+  --allow-mix-setting \
+  --cores 1 \
+  --net <INTERFACE>
 ```
 
-You can use the same name on all servers or increment it across servers (for example, `dataserv0`, `dataserv1`, and so on).<br>
-
-**Dedicated backend servers only:** To avoid impact on client workload I/Os, also run the following command on each dedicated backend server to add a frontend container (existing backend servers already contain frontend containers):
-
-{% code overflow="wrap" %}
-```bash
-sudo weka local setup container \
-   --name frontend0 \
-   --cores 1 \
-   --frontend-dedicated-cores 1 \
-   --join-ips <CLUSTER_LEADER_IP> \
-   --net <INTERFACE>
-```
-{% endcode %}
+You can use the same name on all servers or increment it across servers (for example, `dataserv0`, `dataserv1`, and so on).Run the container setup command again after removal.
 
 4. Set **global configuration of data service** container by running the following command on any of the cluster servers.
 
@@ -101,30 +118,24 @@ weka dataservice global-config set --config-fs .config_fs
 {% endcode %}
 
 5. **Initialize the catalog services:**
-6.  Add the newly created `dataserv` container IDs to the catalog cluster. You can specify the container IDs or provide the `--all-servers` flag.
+   1.  Create the catalog cluster on the index filesystem. The catalog runs on every data service container, so you do not specify containers. Optionally, use `--memory` to set the memory that each DataService process sets aside for the catalog. The default is 4 GiB (about 4.5 GB), and the maximum is 64 GiB.
 
-    ```bash
-    weka catalog cluster add .indexfs --containers <ID1>,<ID2>,<ID3>,<ID4>,<ID5>
-    #or
-    weka catalog cluster add .indexfs --all-servers
-    ```
-7.  Wait for 30 seconds and then check if the catalog services are active:
+       ```bash
+       weka catalog cluster add .indexfs
+       ```
+6.  Wait for 30 seconds and then check if the catalog services are active:
 
-    ```bash
-    weka catalog cluster status
-    ```
+    <pre class="language-bash"><code class="lang-bash"><strong>weka catalog cluster status
+    </strong></code></pre>
 
     Output example:
 
     ```bash
-    SERVICE NAME         CONTAINER ID  HOSTNAME  CONTAINER  IP             STATUS  ROLE
-    catalog-coordinator  23            sphere-3  dataserv0  10.121.43.123  active  COORDINATOR
-    catalog-worker-2     25            sphere-2  dataserv0  10.121.74.183  active  WORKER
-    catalog-worker-4     22            sphere-4  dataserv0  10.121.101.84  active  WORKER
-    catalog-worker-5     21            sphere-5  dataserv0  10.121.10.21   active  WORKER
-    catalog-worker-6     24            sphere-6  dataserv0  10.121.97.143  active  WORKER
+    SERVICE NAME         CONTAINER ID HOSTNAME                    CONTAINER IP          STATUS ROLE        MEMORY MEMORY REASON MEMORY TARGET MEMORY MAPPED
+    catalog-coordinator  18           ip-10-0-14-241.ec2.internal dataserv  10.0.14.241 active COORDINATOR UP     NONE          4 GiB     4 GiB
+    catalog-worker-2     19           ip-10-0-7-231.ec2.internal  dataserv  10.0.7.231  active WORKER      UP     NONE          4 GiB     4 GiB
     ```
-8. **Enable indexing:**
+7. **Enable indexing:**
    1.  Enable the catalog feature on your specified filesystem. Replace `fs-name` with the name of the filesystem you want to index.
 
        ```bash
@@ -139,9 +150,8 @@ weka dataservice global-config set --config-fs .config_fs
        Output example:
 
        ```bash
-       FILESYSTEM   INDEXING  HAS METADATA  SNAPSHOTS  LATEST SNAPSHOT         OLDEST SNAPSHOT         LAST INGEST  LAST ERROR
-       catalogtest  Enabled   Yes           7          cat-ingest-3.2604061605  cat-ingest-3.2604061553 Never       -
-       fs1          Enabled   Yes           6          cat-ingest-5.2604061605  cat-ingest-5.2604061555 Never       -
+       FILESYSTEM  INDEXING  HAS METADATA  SNAPSHOTS  LATEST SNAPSHOT          OLDEST SNAPSHOT          LAST INGEST          LAST ERROR
+       fs1         Enabled   Yes                  10  cat-ingest-2.2612241402  cat-ingest-2.2612241059  2026-12-24 12:03:02  -
        ```
    3.  Verify catalog configuration:
 
@@ -153,24 +163,28 @@ weka dataservice global-config set --config-fs .config_fs
 
        ```bash
        Indexing enabled: true
-       Index filesystem: .indexfs (ID: FSId<4>)
-       Coordinator: test-catalog (ID: HostId<23>)
-       IP: 10.121.43.123
-       Port: 14511
-       Indexing interval: 1d 0:00:00h
-       Retention period: 30d 0:00:00h
-       Max ingest tasks: 1
+         Index filesystem: .indexfs (ID: FSId<2>)
+              Coordinator: ip-10-0-14-241.ec2.internal (ID: HostId<18>)
+                       IP: 10.0.14.241
+                   Memory: 4 GiB
+        Indexing interval: 1d 0:00:00h
+                Retention: hourly 6, daily 6, weekly 2, monthly 6
+       Max retained points: 32
+         Max ingest tasks: 1
+       Query jobs at once: 10
+         Results capacity: unset (no limit)
+          Max result size (diffs): 1 GiB 
        ```
-9.  **Configure index interval and snapshot retention period:** Adjust these settings to match your workload needs. They dictate how often data is indexed and the duration for which point-in-time snapshots are kept. By default, the `--index-interval` is set to 1 day, and the `--retention-period` is 30 days. Use the following command to update these configurations:
+8.  **Configure index interval and snapshot retention period:** Adjust these settings to match your workload needs. They determine how often data is indexed and how many point-in-time access points are kept. By default, the index interval is 1 day, and the catalog keeps 6 hourly, 6 daily, 2 weekly, and 6 monthly points, up to a maximum of 32 retained points. Use the following command to update these configurations:
 
     ```shell
-    weka catalog config update --index-interval <time> --retention-period <time>
+    weka catalog config update --index-interval <time> --keep-hourly <hours> --keep-daily <days> --keep-weekly <weeks> --keep-monthly <months>
     ```
 
     Supported time units:
 
-    * `--index-interval`: Accepts values in minutes, hours, or days (for example: `30m`, `2h`, `1d5h` , `3d8h30m`, `7d`). Valid range: `30m`–`7d`.
-    * `--retention-period`: Accepts values in minutes, hours, or days (for example: `30d, 45d, 90d, 180d or 366d`). Must be at least `--index-interval` and no more than `366d`.
+    * `--index-interval`: Accepts values in minutes, hours, days, or weeks (for example: `2h`, `1d5h` , `3d8h30m`, `7d`). Valid range: 1h–7d. Default: 1d.
+    * `--keep-hourly`, `--keep-daily`, `--keep-weekly`, `--keep-monthly`: The number of the newest hours, days, weeks, or months whose last access point is kept. The defaults are 6, 6, 2, and 6.
 
 {% hint style="info" %}
 The duration of the initial Data Catalog snapshot creation is proportional to the total number of objects (files and directories) in the filesystem. For approximate baseline and differential snapshot creation times, refer to **Sizing for baseline indexing time** below. The Data Catalog UI remains unpopulated until the first snapshot has been successfully created.
@@ -189,7 +203,7 @@ Resolve issues related to container deployment and catalog services operations b
 **Resolution:**
 
 1. If a container exists but is not functional, remove it manually by running `weka local stop <name>` and `weka local rm <name>`.
-2. Re-run the script after removal.
+2. Run the container setup command again after removal.
 
 </details>
 
@@ -197,7 +211,7 @@ Resolve issues related to container deployment and catalog services operations b
 
 <summary>Container not found after creation</summary>
 
-**Resolution:** The system waits 30 seconds and retries after 15 seconds. If containers do not appear in `weka cluster container`, verify the following:
+**Resolution:** Wait 30 seconds, and then check again. If containers do not appear in `weka cluster container`, verify the following:
 
 * Network connectivity to the cluster leader process.
 * The accuracy of the `--join-ips` value.
@@ -256,6 +270,26 @@ weka local start <name>
 
 </details>
 
+<details>
+
+<summary>Queries are refused when too many run at once</summary>
+
+The cluster runs or queues up to 10 query jobs at once. A further query is refused with HTTP 503 and the message `Too many query jobs: 10 queued or running (at most 10); retry later`. Send the query again after one of the running queries finishes.
+
+Repeating a query that is still running does not start a second job. The repeated request joins the one already in progress and returns the same result.
+
+</details>
+
+<details>
+
+<summary>Adding memory does not increase how many queries run at once</summary>
+
+Queries run inside the catalog memory. They do not need memory beyond it.
+
+Raising `--memory` lets each server run more query work and more ingests at the same time. It does not change the limit of 10 query jobs at once.
+
+</details>
+
 ### Catalog diagnostic command reference
 
 To monitor and diagnose the health of the catalog cluster, use these CLI commands. Review the example outputs to understand the expected results for these diagnostic commands.
@@ -272,12 +306,9 @@ Check the overall health of the catalog services. Ensure each container displays
 
 ```bash
 $ weka catalog cluster status
-SERVICE NAME         CONTAINER ID  HOSTNAME  CONTAINER  IP             STATUS  ROLE
-catalog-coordinator  23            sphere-3  dataserv0  10.121.43.123  active  COORDINATOR
-catalog-worker-2     25            sphere-2  dataserv0  10.121.74.183  active  WORKER
-catalog-worker-4     22            sphere-4  dataserv0  10.121.101.84  active  WORKER
-catalog-worker-5     21            sphere-5  dataserv0  10.121.10.21   active  WORKER
-catalog-worker-6     24            sphere-6  dataserv0  10.121.97.143  active  WORKER
+SERVICE NAME         CONTAINER ID  HOSTNAME                     CONTAINER  IP           STATUS  ROLE         MEMORY  MEMORY REASON  MEMORY TARGET  MEMORY MAPPED
+catalog-coordinator  18            ip-10-0-14-241.ec2.internal  dataserv   10.0.14.241  active  COORDINATOR  UP      NONE           4 GiB          4 GiB
+catalog-worker-2     19            ip-10-0-7-231.ec2.internal   dataserv   10.0.7.231   active  WORKER       UP      NONE           4 GiB          4 GiB
 ```
 
 </details>
@@ -341,13 +372,17 @@ Displays the catalog configuration settings, including the index filesystem stat
 ```bash
 $ weka catalog config show
 Indexing enabled: true
-Index filesystem: .indexfs (ID: FSId<4>)
-Coordinator: test-catalog (ID: HostId<23>)
-IP: 10.121.43.123
-Port: 14511
-Indexing interval: 0:30:00h
-Retention period: 1d 0:00:00h
-Max ingest tasks: 1
+  Index filesystem: .indexfs (ID: FSId<2>)
+       Coordinator: ip-10-0-14-241.ec2.internal (ID: HostId<18>)
+                IP: 10.0.14.241
+            Memory: 4 GiB
+ Indexing interval: 1d 0:00:00h
+         Retention: hourly 6, daily 6, weekly 2, monthly 6
+Max retained points: 32
+  Max ingest tasks: 1
+Query jobs at once: 10
+  Results capacity: unset (no limit)
+   Max result size (diffs): 1 GiB
 ```
 
 </details>
@@ -388,10 +423,8 @@ Use this essential diagnostic command to monitor catalog ingestion progress. It 
 
 ```bash
 $ weka cluster task --show-catalog
-TASK ID  TYPE           STATE    PHASE                PROGRESS  USER PAUSED  DESCRIPTION                                                                                               TIME
-340      FSCK           RUNNING  CHECK_REGISTRY 0/2   98.49     False        Checking metadata integrity                                                                              0:09:49h
-341      RAID_SCANNER   RUNNING  RUN 0/1              96.78     False        Checking data integrity of the RAID BucketId<INVALID> PlacementIdx<0> PlacementIdx<12288>                 0:05:28h
-343      CATALOG_INGEST RUNNING  UPDATE_VIEW 2/3      80        False        catalogtest/cat-ingest-3.2604061637 (ref: cat-ingest-3.2604061605): Computing recursive statistics (staging) depth 28, chunk 1...  0:04:26h
+TASK ID  TYPE            STATE    PHASE          PROGRESS  USER PAUSED  DESCRIPTION                                                   TIME
+245      CATALOG_INGEST  RUNNING  RESOLVING 2/6        0%  False        Indexing snapshot changes of filesystem fs1 into the catalog  3.35s
 ```
 
 </details>
@@ -551,528 +584,51 @@ Structure Type: DEEP / SKYSCRAPER (High Depth)
 
 The table below maps filesystem scale to the minimum recommended resources. These values are tested sizing guidance based on a typical dataset (files and directories).
 
-Each specification assumes approximately 10% monthly data growth over a 12 to 18 month horizon and a directory-to-file ratio between 0.05 and 0.50.
+Each specification assumes approximately 10% monthly data growth over a 6-month horizon and an average directory-to-file ratio of either 1:10 (best case) or 1:1 (worst case).
 
-* 0.05 means about 1 directory for every 20 files.
-* 0.50 means about 1 directory for every 2 files.
+* 1:10 means that each directory has 10 files on average.
+* 1:1 means that each directory has 1 file on average.
 
-Review and adjust catalog resource allocations every 6–9 months to account for filesystem growth. Run the `filestats.sh` script to get the current object count per filesystem, then use the sizing table to determine whether your existing resources still meet the requirements.
+Review and adjust catalog resource allocations every 6 months to account for filesystem growth. For example, add data service containers or increase the index filesystem size.
 
 {% hint style="info" %}
 **Capacity estimate:** With an average file size of 1 MB, 1 TB holds approximately 1 million files. Directories add to the total object count. The capacity values in the table are based on this estimate.
 {% endhint %}
 
-| Filesystem size                    | Data service containers         | Memory per dedicated server | Free memory per backend server | Index filesystem disk |
-| ---------------------------------- | ------------------------------- | --------------------------- | ------------------------------ | --------------------- |
-| Up to 200 million objects (200 TB) | 5 (4 workers + 1 coordinator)   | 64 GB                       | 37.5 GB                        | 200 GB – 1 TB         |
-| Up to 500 million objects (500 TB) | 10 (9 workers + 1 coordinator)  | 64 GB                       | 37.5 GB                        | 500 GB – 2.5 TB       |
-| Up to 1 billion objects (1 PB)     | 10 (9 workers + 1 coordinator)  | 128 GB                      | 69.5 GB                        | 1 TB – 5 TB           |
-| Up to 5 billion objects (5 PB)     | 25 (24 workers + 1 coordinator) | 128 GB                      | 69.5 GB                        | 5 TB – 25 TB          |
+| Filesystem size                    | Data service containers | Index filesystem disk |
+| ---------------------------------- | ----------------------- | --------------------- |
+| Up to 500 million objects (500 TB) | 4                       | 1.5 TB – 2.5 TB       |
+| Up to 1 billion objects (1 PB)     | 6                       | 3 TB – 5 TB           |
+| Up to 5 billion objects (5 PB)     | 6-8                     | 15 TB – 25 TB         |
+| Up to 10 billion objects (10 PB)   | 6-10                    | 30 TB – 50 TB         |
 
-Keep the following in mind when sizing the deployment:
+Memory requirements are the same for every filesystem size and depend on the number of cores. With 1 core and the default catalog memory, a dedicated server needs 16 GB, and a backend server needs 11 GB of free memory: 4.5 GB for the catalog and 6.5 GB for the operating system. Each additional core needs another 4.5 GB.
 
-* Each server requires at least 2 spare CPU cores.
-* Deploy one data service container per server.
-* The index filesystem disk range covers a snapshot retention period of 30 days (lower value) to 1 year (upper value). Set the retention period with `--retention-period`.
-* The catalog supports selective manual assignment of data service containers or automatic assignment of all backend servers. Coordinator and worker servers cannot be assigned manually.
-* For filesystems larger than 5 PB, use the 5 PB row as the baseline and scale proportionally. For example, 10 PB requires twice the 5 PB resources, and 15 PB requires three times.
+**Re-baseline:** The catalog indexes a filesystem again from the start because it cannot continue from an earlier snapshot, for example, because the snapshot was deleted, accidentally or on purpose. Catalog snapshot names start with `cat-ingest-`. A re-baseline needs extra index filesystem space: about 1 TB for every 1 billion objects (1 PB of data).
+
+Apply these guidelines when you size the deployment:
+
+* **CPU cores:** Each server requires at least 1 dedicated CPU core. For better performance, use up to 4 cores. Each core needs its own catalog memory.
+* **Containers per server:** Deploy one data service container on each server.
+* **Container assignment:** The catalog uses all data service containers and assigns the coordinator and worker roles automatically. You cannot select containers manually.
+* **Index filesystem size:** The disk range in the table assumes 6 months of snapshot retention. The lower value applies to a 1:10 directory-to-file ratio, and the upper value to a 1:1 ratio.
+* **Query result space:** Query results are stored on the index filesystem, and no space is reserved for them. The catalog runs or queues up to 10 query jobs at once and keeps the last 64 finished jobs. When the index filesystem is 80% full, the catalog deletes old results, and at 90% full it refuses new query jobs. For 64 kept results, results of up to 10 million rows each need 10–50 GB in total. If every query returns the entire index of 1 billion objects, the results need 1–5 TB in total. By default, diff results are limited to 1 GiB per job, so they need up to 64 GiB in total.
+* **Larger filesystems:** For filesystems larger than 10 PB, use the 10 PB row as the baseline and scale proportionally. For example, 20 PB requires twice the 10 PB resources.
 
 ### Sizing for baseline indexing time
 
 The table below provides estimated durations for the initial full ingest and ongoing incremental (delta) indexing.
 
 * Baseline ingest time depends on the directory-to-file ratio: a lower ratio means fewer directory scans and faster ingestion.
-* Delta estimates assume 1% change per day.
+* Delta estimates assume 2% change per day.
 
-| Operation                                                          | 200+ million objects | 500+ million objects | 1+ billion objects |
-| ------------------------------------------------------------------ | -------------------- | -------------------- | ------------------ |
-| <p><strong>Baseline</strong><br><strong>(full ingest)</strong></p> | 8–22 hours           | 24–40 hours          | 48–60 hours        |
-| **Delta (incremental changes)**                                    | 40–50 minutes        | 1–2 hours            | 3–5 hours          |
+| Operation                                                          | Up to 1 billion objects | Up to 5 billion objects | Up to 10 billion objects |
+| ------------------------------------------------------------------ | ----------------------- | ----------------------- | ------------------------ |
+| <p><strong>Baseline</strong><br><strong>(full ingest)</strong></p> | 30 minutes              | 5 hours                 | 18 hours                 |
+| **Delta (incremental changes)**                                    | 5 minutes               | 20 minutes              | 2 hours                  |
 
 To monitor ingest progress in real time, run:
 
 ```bash
 weka cluster task --show-catalog
 ```
-
-## Catalog REST API examples
-
-The following examples show request and response payloads for each catalog REST API endpoint.
-
-{% hint style="info" %}
-For the catalog REST API reference, see [Catalog](../../getting-started-with-weka/weka-rest-api-and-equivalent-cli-commands.md#catalog).
-{% endhint %}
-
-### Run a catalog query
-
-Query the catalog index to retrieve files and directories that match the specified conditions. This is the API equivalent of the Catalog Discovery feature. Use the `criteria` field to filter results with nested `AND` and `OR` conditions.
-
-Results are paginated. When the response includes a `next_cookie` value, pass it as `resume_cookie` in the next request to retrieve the following page. Repeat until `next_cookie` is empty, which indicates the last page.
-
-`POST /catalog/query`
-
-The following fields are available in `select_fields`:
-
-`inode`, `filepath`, `filename`, `size`, `file_type`, `uid`, `gid`, `file_extension`, `mode`, `birth_time`, `access_time`, `modify_time`, `change_time`
-
-#### Basic example with pagination
-
-This example searches for all files named `test.log` across the filesystem, returning 100 results per page.
-
-<details>
-
-<summary>Request example</summary>
-
-```json
-{
-  "fs_uuid": "1f66f596-d0fb-7adf-06de-e8e2332f98d0",
-  "point_in_time": "@GMT-2026.02.03-14.43.18",
-  "select_fields": ["inode", "filepath", "filename"],
-  "page_size": 100,
-  "criteria": {
-    "operator": "AND",
-    "conditions": [
-      { "field": "filename", "operation": "LIKE", "value": "test.log" }
-    ]
-  },
-  "resume_cookie": ""
-}
-```
-
-</details>
-
-<details>
-
-<summary>Response example. Page 1</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "inode": "649301521884840177", "filepath": "/var/log", "filename": "test.log" },
-    { "inode": "2081169670824263921", "filepath": "/data/logs", "filename": "test.log" },
-    { "inode": "2594795838286135537", "filepath": "/data/tmp", "filename": "test.log" }
-  ],
-  "page_size": 100,
-  "next_cookie": "eyJzb3J0RmllbGQiOiJmaWxlbmFtZSJ9..."
-}
-```
-
-</details>
-
-To retrieve the next page, resubmit the same request body with `resume_cookie` set to the value of `next_cookie` from the previous response:
-
-<details>
-
-<summary>Request example. Next page</summary>
-
-```json
-{
-  "fs_uuid": "1f66f596-d0fb-7adf-06de-e8e2332f98d0",
-  "point_in_time": "@GMT-2026.02.03-14.43.18",
-  "select_fields": ["inode", "filepath", "filename"],
-  "page_size": 100,
-  "criteria": {
-    "operator": "AND",
-    "conditions": [
-      { "field": "filename", "operation": "LIKE", "value": "test.log" }
-    ]
-  },
-  "resume_cookie": "eyJzb3J0RmllbGQiOiJmaWxlbmFtZSJ9..."
-}
-```
-
-</details>
-
-When `next_cookie` is empty in the response, all pages have been retrieved.
-
-#### Complex example 1: AND query with multiple field filters
-
-This example filters for regular files named `test.log` under `/data/logs` that are larger than 1024 bytes, sorted by filename ascending.
-
-<details>
-
-<summary>Request example</summary>
-
-```json
-{
-  "fs_uuid": "1f66f596-d0fb-7adf-06de-e8e2332f98d0",
-  "point_in_time": "@GMT-2026.02.03-14.43.18",
-  "select_fields": ["inode", "filepath", "filename", "size", "uid", "gid"],
-  "page_size": 100,
-  "sort": { "field": "filename", "order": "ASC" },
-  "criteria": {
-    "operator": "AND",
-    "conditions": [
-      { "field": "filepath", "operation": "LIKE", "value": "/data/logs" },
-      { "field": "filename", "operation": "LIKE", "value": "test.log" },
-      { "field": "size", "operation": "GREATER_THAN", "value": 1024 },
-      { "field": "file_type", "operation": "IN", "value": "regular file" }
-    ]
-  },
-  "resume_cookie": ""
-}
-```
-
-</details>
-
-#### Complex example 2: OR query across multiple paths
-
-This example retrieves files from two directories, `/data/logs` and `/data/tmp`, in a single query using an `OR` operator.
-
-<details>
-
-<summary>Request example</summary>
-
-```json
-{
-  "fs_uuid": "1f66f596-d0fb-7adf-06de-e8e2332f98d0",
-  "point_in_time": "@GMT-2026.02.03-14.43.18",
-  "select_fields": ["inode", "filepath", "filename", "size"],
-  "page_size": 100,
-  "criteria": {
-    "operator": "OR",
-    "conditions": [
-      { "field": "filepath", "operation": "LIKE", "value": "/data/logs" },
-      { "field": "filepath", "operation": "LIKE", "value": "/data/tmp" }
-    ]
-  },
-  "resume_cookie": ""
-}
-```
-
-</details>
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "inode": "2081169670824263921", "filepath": "/data/logs", "filename": "test.log", "size": 1024 },
-    { "inode": "2594795838286135537", "filepath": "/data/tmp", "filename": "test.log", "size": 4096 },
-    { "inode": "3149782970401030385", "filepath": "/data/logs", "filename": "test_5.log", "size": 1024 }
-  ],
-  "page_size": 100,
-  "next_cookie": ""
-}
-```
-
-</details>
-
-### Get changes between two point-in-time snapshots
-
-Return the files and directories added, deleted, or modified between two point-in-time snapshots. This is the API equivalent of Comparison Insights.
-
-`POST /catalog/query/diff`
-
-<details>
-
-<summary>Request example</summary>
-
-```json
-{
-  "fs_uuid": "326933be-23fe-b497-a50f-58774d6cbe4b",
-  "old_point_in_time": "@GMT-2025.01.01-00.00.00",
-  "new_point_in_time": "@GMT-2025.02.01-00.00.00",
-  "select_fields": ["size", "modify_time"],
-  "change_types": ["FILE_CREATE", "FILE_MODIFY"],
-  "filepath": "/data/",
-  "show_changed_fields": false,
-  "page_size": 1000
-}
-```
-
-</details>
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "old_snapshot": "@GMT-2025.01.01-00.00.00",
-  "new_snapshot": "@GMT-2025.02.01-00.00.00",
-  "data": [
-    { "inode": "12345", "change_type": "FILE_CREATE", "parent_inode": "100", "filepath": "/data/new", "filename": "file.txt", "size": 1024, "modify_time": "2025-02-01T10:00:00Z" },
-    {
-      "inode": "67890", "change_type": "FILE_MODIFY", "parent_inode": "100", "filepath": "/data/existing", "filename": "doc.txt", "size": 2048, "modify_time": "2025-02-01T12:00:00Z",
-      "changed_fields": {
-        "size": { "old": 1024, "new": 2048 },
-        "modify_time": { "old": "2025-01-15T10:00:00Z", "new": "2025-02-01T12:00:00Z" }
-      }
-    }
-  ],
-  "summary": { "file_create": 150, "file_delete": 10, "file_modify": 25, "dir_create": 5, "dir_delete": 2, "dir_modify": 3, "symlink_create": 0, "symlink_delete": 0, "symlink_modify": 0 },
-  "next_cookie": "eyJsYXN0SW5vZGUiOiIxMjM0NTY3ODkwIn0"
-}
-```
-
-</details>
-
-### Get data usage by user ID
-
-Query filesystem usage statistics grouped by user, returning file count and total size per User ID (UID).
-
-`GET /catalog/stats/usageByUser`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "uid": 1000, "username": "john.doe", "file_count": 15234, "total_size": 52428800000 },
-    { "uid": 1001, "username": "jane.smith", "file_count": 8456, "total_size": 21474836480 },
-    { "uid": 0, "username": "root", "file_count": 342, "total_size": 1073741824 }
-  ]
-}
-```
-
-</details>
-
-### Get data usage by group ID
-
-Query filesystem usage statistics grouped by group name, returning file count and total size per Group ID (GID).
-
-`GET /catalog/stats/usageByGroup`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "gid": 100, "groupname": "engineering", "file_count": 45678, "total_size": 107374182400 },
-    { "gid": 101, "groupname": "research", "file_count": 23456, "total_size": 53687091200 },
-    { "gid": 0, "groupname": "root", "file_count": 1024, "total_size": 5368709120 }
-  ]
-}
-```
-
-</details>
-
-### Get list of snapshot metadata available for a filesystem
-
-List the catalog snapshots available for a filesystem, including the start and end timestamps of each data ingestion cycle into the index filesystem.
-
-`GET /catalog/snapshots/{fs_uuid}`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "filesystem_uuid": "326933be-23fe-b497-a50f-58774d6cbe4b",
-  "filesystem_name": "default",
-  "latest_snapshot": { "access_point": "@GMT-2025.10.20-12.00.00", "snapshot_id": "snap-001234", "snapshot_name": "daily-backup-2025-10-20", "sequence_number": 1542 },
-  "snapshots": [
-    { "access_point": "@GMT-2025.10.20-12.00.00", "snapshot_name": "daily-backup-2025-10-20", "snapshot_id": "snap-001234", "sequence_number": 1542, "completion_timestamp": "2025-10-20T12:05:23Z" },
-    { "access_point": "@GMT-2025.10.19-12.00.00", "snapshot_name": "daily-backup-2025-10-19", "snapshot_id": "snap-001233", "sequence_number": 1541, "completion_timestamp": "2025-10-19T12:04:56Z" },
-    { "access_point": "@GMT-2025.10.18-12.00.00", "snapshot_name": "daily-backup-2025-10-18", "snapshot_id": "snap-001232", "sequence_number": 1540, "completion_timestamp": "2025-10-18T12:05:01Z" }
-  ],
-  "total_count": 3
-}
-```
-
-</details>
-
-### Get file distribution by extension types
-
-Query file count and total size grouped by file extension types across the filesystem.
-
-`GET /catalog/stats/distributionByExtension`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "extension": "pdf", "file_count": 12500, "total_size": 26843545600 },
-    { "extension": "jpg", "file_count": 45000, "total_size": 13421772800 },
-    { "extension": "log", "file_count": 8900, "total_size": 5368709120 },
-    { "extension": "", "file_count": 2300, "total_size": 1073741824 }
-  ]
-}
-```
-
-</details>
-
-### Get data by file size ranges
-
-Query file distribution grouped by size ranges, from 0–1 KB up to 10 TB and above.
-
-`GET /catalog/stats/filesBySize`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "size_bucket": "0-1KB", "file_count": 125000, "total_size_bytes": 64000000, "total_size_formatted": "61.04 MB" },
-    { "size_bucket": "1KB-10KB", "file_count": 450000, "total_size_bytes": 2250000000, "total_size_formatted": "2.10 GB" },
-    { "size_bucket": "10KB-100KB", "file_count": 320000, "total_size_bytes": 16000000000, "total_size_formatted": "14.90 GB" },
-    { "size_bucket": "100KB-1MB", "file_count": 180000, "total_size_bytes": 90000000000, "total_size_formatted": "83.82 GB" },
-    { "size_bucket": "1MB-10MB", "file_count": 95000, "total_size_bytes": 475000000000, "total_size_formatted": "442.38 GB" },
-    { "size_bucket": "10MB-100MB", "file_count": 45000, "total_size_bytes": 2250000000000, "total_size_formatted": "2.05 TB" },
-    { "size_bucket": "100MB-1GB", "file_count": 12000, "total_size_bytes": 6000000000000, "total_size_formatted": "5.46 TB" },
-    { "size_bucket": "1GB-10GB", "file_count": 2500, "total_size_bytes": 12500000000000, "total_size_formatted": "11.37 TB" },
-    { "size_bucket": "10GB-100GB", "file_count": 150, "total_size_bytes": 7500000000000, "total_size_formatted": "6.82 TB" },
-    { "size_bucket": "100GB-1TB", "file_count": 5, "total_size_bytes": 2500000000000, "total_size_formatted": "2.27 TB" },
-    { "size_bucket": "1TB-10TB", "file_count": 0, "total_size_bytes": 0, "total_size_formatted": "0 B" },
-    { "size_bucket": "10TB+", "file_count": 0, "total_size_bytes": 0, "total_size_formatted": "0 B" }
-  ]
-}
-```
-
-</details>
-
-### Get capacity by file age
-
-Query total file capacity grouped by file age based on modification time, from under one week to five years and older.
-
-`GET /catalog/stats/capacityByFileAge`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "age_bucket": "< 1 week", "file_count": 85000, "total_size_bytes": 425000000000, "total_size_formatted": "395.81 GB" },
-    { "age_bucket": "1 week - 1 month", "file_count": 120000, "total_size_bytes": 600000000000, "total_size_formatted": "558.79 GB" },
-    { "age_bucket": "1-3 months", "file_count": 180000, "total_size_bytes": 900000000000, "total_size_formatted": "838.19 GB" },
-    { "age_bucket": "3-6 months", "file_count": 250000, "total_size_bytes": 1250000000000, "total_size_formatted": "1.14 TB" },
-    { "age_bucket": "6-12 months", "file_count": 320000, "total_size_bytes": 1600000000000, "total_size_formatted": "1.46 TB" },
-    { "age_bucket": "1-2 years", "file_count": 180000, "total_size_bytes": 900000000000, "total_size_formatted": "838.19 GB" },
-    { "age_bucket": "2-5 years", "file_count": 95000, "total_size_bytes": 475000000000, "total_size_formatted": "442.38 GB" },
-    { "age_bucket": "5+ years", "file_count": 20000, "total_size_bytes": 100000000000, "total_size_formatted": "93.13 GB" }
-  ]
-}
-```
-
-</details>
-
-### Get dashboard statistics
-
-Get a top-level summary of filesystem statistics, including total file count, directory count, capacity, and the top users ranked by file count and total size.
-
-`GET /catalog/stats/dashboard`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "quick_stats": { "total_files": 1250000, "total_directories": 85000, "total_size": 5368709120000 },
-  "top_users": [
-    { "uid": 1000, "username": "john.doe", "file_count": 150000, "total_size": 536870912000 },
-    { "uid": 1001, "username": "jane.smith", "file_count": 120000, "total_size": 429496729600 }
-  ],
-  "top_extensions": [
-    { "extension": "parquet", "file_count": 45000, "total_size": 1073741824000 },
-    { "extension": "csv", "file_count": 89000, "total_size": 214748364800 }
-  ]
-}
-```
-
-</details>
-
-### Get hierarchical directory tree with size statistics
-
-Retrieve a directory tree up to a specified depth, showing direct and recursive size aggregations for each node. All sizes are returned in bytes.
-
-`GET /catalog/stats/directoryTree`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "path": "/",
-  "levels": 2,
-  "tree": {
-    "path": "/", "depth": 0, "direct_size": 1048576, "direct_file_count": 5,
-    "recursive_size": 1099511627776, "recursive_file_count": 1250000, "subdirectory_count": 4,
-    "subdirs": {
-      "data": {
-        "path": "/data", "depth": 1, "direct_size": 0, "direct_file_count": 0,
-        "recursive_size": 824633720832, "recursive_file_count": 950000, "subdirectory_count": 3,
-        "subdirs": {
-          "projects": { "path": "/data/projects", "depth": 2, "direct_size": 52428800, "direct_file_count": 10, "recursive_size": 549755813888, "recursive_file_count": 650000, "subdirectory_count": 25 }
-        }
-      },
-      "logs": { "path": "/logs", "depth": 1, "direct_size": 0, "direct_file_count": 0, "recursive_size": 214748364800, "recursive_file_count": 250000, "subdirectory_count": 12 }
-    }
-  }
-}
-```
-
-</details>
-
-### Get filesystem capacity metadata history
-
-Query filesystem capacity metadata showing SSD and total capacity trends across multiple snapshots over time.
-
-`GET /catalog/filesystem/metadata`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "used_ssd_capacity": 524288000000, "used_total_capacity": 1099511627776, "ssd_capacity": 1099511627776, "total_capacity": 10995116277760, "access_point": "@GMT-2025.10.20-12.00.00", "timestamp": "2025-10-20T12:00:00Z" },
-    { "used_ssd_capacity": 520093696000, "used_total_capacity": 1090921693184, "ssd_capacity": 1099511627776, "total_capacity": 10995116277760, "access_point": "@GMT-2025.10.19-12.00.00", "timestamp": "2025-10-19T12:00:00Z" },
-    { "used_ssd_capacity": 515899392000, "used_total_capacity": 1082331758592, "ssd_capacity": 1099511627776, "total_capacity": 10995116277760, "access_point": "@GMT-2025.10.18-12.00.00", "timestamp": "2025-10-18T12:00:00Z" }
-  ]
-}
-```
-
-</details>
-
-### Get point-in-time filesystem capacity metadata
-
-Query filesystem capacity metadata for a specific snapshot access point. If `access_point` is provided, the response returns metadata for that snapshot. If `access_point` is omitted, the response returns the most recent metadata.
-
-`GET /catalog/filesystem/metadata/point-in-time`
-
-<details>
-
-<summary>Response example</summary>
-
-```json
-{
-  "success": true,
-  "data": [
-    { "used_ssd_capacity": 524288000000, "used_total_capacity": 1099511627776, "ssd_capacity": 1099511627776, "total_capacity": 10995116277760, "access_point": "@GMT-2025.10.16-06.48.29" }
-  ]
-}
-```
-
-</details>
-
-Use the returned capacity values to compare current usage with the configured filesystem capacity. Specify an `access_point` to retrieve values from a retained catalog snapshot.

@@ -14,14 +14,14 @@ Explore filesystem metadata to identify usage patterns and discover specific dat
 * **Monitor storage distribution and trends:** Observe how files are distributed by size and age, and track capacity growth.
 * **Search files with discovery queries:** Build custom queries to locate files based on metadata attributes.
 * **Use discovery templates:** Apply pre-defined query patterns for common analysis tasks.
-* **Export catalog data:** Save capacity reports and query results as CSV or JSON files.
+* **Export catalog data:** Save capacity reports and query results as CSV files.
 * **Compare storage activity:** Compare added, modified, and deleted files and directories between two points in time using the Comparison Insights tab.
 
 ## Analyze capacity usage
 
 Explore the distribution of storage across different directory levels to identify large data sets and review high-level filesystem metrics.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog_sunburst_example.png" alt=""><figcaption><p>Capacity usage: Sunburst and File Statistics charts</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-fs-analytics-capacity (1).png" alt=""><figcaption><p>Capacity usage: Directory Hierarchy and File Statistics charts</p></figcaption></figure></div>
 
 **Before you begin**
 
@@ -42,26 +42,35 @@ Verify that the target filesystem is indexed by the data catalog.
    * Select a sector to zoom into a specific directory.
    * Hover over a sector to view the directory path, total size, and percentage of the total filesystem capacity. Dark purple sectors represent directories, while light purple sectors represent individual files or groups of smaller items.
    * Select the center of the chart to move up one directory level.
-8. Use the **File Statistics** chart to view data distribution.
-   1. Select an option from the dropdown menu:
-      * File Count by Extension
-      * Usage Statistics by Group
-      * Usage Statistics by User
-   2.  Select a bar, then select **Deep Dive** to explore the individual files within that segment.
+8.  Use the **File Statistics** chart to view data distribution.
 
-       **Deep Dive** appears only after you select a bar. It leaves the **Capacity Usage** report, opens **Discovery** with the relevant query parameters populated, and runs the query. The results appear without further action.
+    1. Select an option from the dropdown menu:
+       * File Count by Extension
+       * Usage Statistics by Group
+       * Usage Statistics by User
+    2.  Select a bar, then select **Deep Dive** to explore the individual files within that segment.
 
-       To refine the results, expand **Build a New Query**, adjust the conditions or the **Sort** and **Sort Order** settings, and select **Run Query**. Sorting is set in the query panel; the result table headers are not sort controls.
 
-       The same **Deep Dive** action is available on the **File Size Distribution** and **Capacity by File Age** charts described below.
+
+        *   **Deep Dive** appears only after you select a bar. It leaves the **Capacity Usage** report, opens **Discovery** with the relevant query parameters populated, and runs the query. The results appear without further action.
+
+
+        *   To refine the results, select **Build a query**, adjust the conditions or the **Limit rows** setting, and select **Run Query**.
+
+
+        * The same **Deep Dive** action is available on the **File Size Distribution** and **Capacity by File Age** charts described below.
+
+
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog_file_stats.png" alt=""><figcaption><p>File Statistics chart: Select a statistic from the dropdown menu</p></figcaption></figure></div>
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-fs-analytics-drilldown.png" alt=""><figcaption><p>Directory Hierarchy chart: Drill down into a directory</p></figcaption></figure></div>
 
 ## Monitor storage distribution and trends
 
 Observe how files are distributed by size and age, and track capacity growth over time to forecast future storage needs.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Catalog_fs_analytics.png" alt=""><figcaption><p>File Size Distribution and Capacity by File Age charts</p></figcaption></figure></div>
-
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog_fs_forecast.png" alt=""><figcaption><p>Filesystem Capacity Over Time and Forecast chart</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-fs-analytics-files.png" alt=""><figcaption><p>File Size Distribution and Capacity by File Age charts</p></figcaption></figure></div>
 
 **Before you begin**
 
@@ -82,13 +91,16 @@ Scroll down to view additional distribution metrics.
 3. Analyze the **Filesystem Capacity Over Time** chart:
    * Observe historical trends for Total Capacity and Used Capacity.
    * Toggle the **Forecast** switch to ON to view projected storage needs. The chart displays Total Forecast and Used Forecast lines based on current data patterns. This requires at least 24 hours of historical snapshot data.
-4. Select the **Download** icon in the top right corner of any chart to export the specific chart data as a CSV file.
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog_fs_forecast.png" alt=""><figcaption><p>Filesystem Capacity Over Time and Forecast chart</p></figcaption></figure></div>
+
+5. Select the **Download** icon in the top right corner of any chart to export the specific chart data as a CSV file.
 
 ## Search files with discovery queries
 
 Filter and locate specific files by defining complex metadata conditions such as file size, access time, or owner.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Discovery_query.png" alt=""><figcaption><p>Discovery query</p></figcaption></figure></div>
+<figure><img src="../../.gitbook/assets/catalog-build-a-query-dialog.png" alt=""><figcaption><p>Build A Query dialog</p></figcaption></figure>
 
 **Before you begin**
 
@@ -97,21 +109,29 @@ Access the **Discovery** tab within the **Filesystem Analytics** view.
 **Procedure**
 
 1. Select the **Filesystem** and **Data Collection** date.
-2. In the **Show** section, select the columns to display in the results table, for example: File Name, Size, and Created At.
-3. In the **Conditions** section, define the search criteria:
+2. Select **Build a query**.
+3. In the **Build A Query** dialog, under **Conditions**, define the search criteria:
    * Select a metadata field (for example: File Size, Access Time, or UID).
-   * Select an operator (for example: In, Between, >, or Regular File).
+   * Select an operation (for example: In, Between, >, or Regular File).
    * Enter or select the value for the condition.
 4. Select the **+** icon to add more conditions. Use the Operator dropdown to select AND or OR logic between conditions.
-5. In the **Sort** section, select a field and the sort order (ASC or DESC).
-6. Set the number of **Rows per Page** to display.
-7. Select **Run Query**.
+5. In **Limit rows**, select the maximum number of rows to return.
+6. Select **Run Query**.
+7. Review the results in the **Query Results** tab. To save the results, select **Download CSV**.
+
+To reuse the query in scripts, select **cURL** in the **Build A Query** dialog. The **cURL** option saves the query as a script that contains the REST API request with the query in JSON format. Set the WEKA\_TOKEN environment variable to a valid access token before you run the script.
+
+To review the conditions, row limit, and run time of a completed query, select **Query info** above the results table.
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-query-info.png" alt=""><figcaption><p>Query info panel</p></figcaption></figure></div>
 
 ## Compare storage insights
 
 Compare a filesystem between two points in time to identify what changed and which directories drove the change.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Compare_storage_insights.png" alt=""><figcaption><p>Compare storage insights</p></figcaption></figure></div>
+Comparison Insights reads about 20 million objects per minute on average. The more data that changes between the two points in time, the longer the results take.
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-comparison-insights.png" alt=""><figcaption><p>Comparison Insights tab</p></figcaption></figure></div>
 
 **Before you begin**
 
@@ -138,7 +158,7 @@ Verify that the target filesystem is indexed by the data catalog and has at leas
 
 Use pre-configured templates to quickly identify common file categories like cold data or recently modified files.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Discovery_query_templates.png" alt=""><figcaption><p>Discovery query templates</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-query-templates.png" alt=""><figcaption><p>Discovery query templates</p></figcaption></figure></div>
 
 **Before you begin**
 
@@ -146,7 +166,7 @@ Access the **Discovery** tab within the **Filesystem Analytics** view.
 
 **Procedure**
 
-1. Select **Templates** in the **Build a New Query** section.
+1. Select **Build a query**, and then select **Templates** in the **Build A Query** dialog.
 2. Select a template from the list, for example: Files Not Accessed in Last 90 Days (Cold Data).
 3. Review the auto-populated conditions.
 4. Modify the values if required, for example: change the date range or the file size threshold.
@@ -162,7 +182,7 @@ The GUI exports up to 10,000 records per query. To retrieve more records, use th
 
 Save the results of a capacity analysis or a discovery query for external reporting or further processing.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Catalog_download_csv.png" alt=""><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/Capacity_download_CSV_icons.png" alt=""><figcaption></figcaption></figure></div>
 
 **Before you begin**
 
@@ -178,11 +198,13 @@ The exported CSV reflects the current visualization scope. It includes the top-l
 **To export discovery results:**
 
 1. Navigate to the **Discovery** tab.
-2. Select **Export** above the results table.
-3. Select the preferred format and scope:
-   * **CSV (current page results)**
-   * **JSON (current page results)**
-   * **CSV (all results)**
-   * **JSON (all results)**
+2. Build and run a query. The results appear in the **Query Results** tab.
+3. Select **Download CSV** above the results table.
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-query-results-download-csv.png" alt=""><figcaption><p>Query results exported as a CSV file</p></figcaption></figure></div>
 
 Retrieve the file from the default downloads folder of the browser.
+
+The Comparison Insights tab and the Background jobs tab also provide a download icon to export their results as CSV files.
+
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-comparison-export-csv.png" alt=""><figcaption><p>Comparison Insights results exported as a CSV file</p></figcaption></figure></div>

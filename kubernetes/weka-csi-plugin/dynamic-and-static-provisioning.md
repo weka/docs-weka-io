@@ -1,5 +1,8 @@
 ---
 description: Provision WEKA storage dynamically or statically with the CSI Plugin.
+metaLinks:
+  alternates:
+    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/SG8B7UwrUfMK9CKUCfVm
 ---
 
 # Dynamic and static provisioning

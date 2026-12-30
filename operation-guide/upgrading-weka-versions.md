@@ -33,11 +33,11 @@ For lifecycle details, see [Release support and commitments](../support/release-
 
 Upgrading the cluster software does not upgrade the following components. Plan an upgrade for each component that you deploy.
 
-| Component | Upgrade instructions |
-| --- | --- |
-| Local WEKA Home | [Local WEKA Home on Kubernetes](../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-v4.x-on-k8s/README.md#upgrade-local-weka-home)<br>[Local WEKA Home on K3s](../monitor-the-weka-cluster/the-wekaio-support-cloud/local-weka-home-deployment/README.md#upgrade-the-local-weka-home) |
-| WEKA CSI Plugin, standalone deployment | [Upgrade the WEKA CSI Plugin](../appendices/standalone-csi-plugin-deprecated/deployment.md#upgrade-from-weka-csi-plugin-weka-2.0-forward) |
-| WEKA Operator | [WEKA Operator upgrade and migration](../kubernetes/weka-operator-deployments/weka-operator-upgrade-and-migration.md). For clusters that the Operator manages, upgrade the cluster and clients as described in that topic. |
+| Component                              | Upgrade instructions                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Local WEKA Home                        | <p><a href="../monitor-the-weka-cluster/the-wekaio-support-cloud/deploy-local-weka-home-v4.x-on-k8s/#upgrade-local-weka-home">Local WEKA Home on Kubernetes</a><br><a href="../monitor-the-weka-cluster/the-wekaio-support-cloud/local-weka-home-deployment/#upgrade-the-local-weka-home">Local WEKA Home on K3s</a></p> |
+| WEKA CSI Plugin, standalone deployment | [Upgrade the WEKA CSI Plugin](../appendices/standalone-csi-plugin-deprecated/deployment.md#upgrade-from-weka-csi-plugin-weka-2.0-forward)                                                                                                                                                                                |
+| WEKA Operator                          | [WEKA Operator upgrade and migration](../kubernetes/weka-operator-deployments/weka-operator-upgrade-and-migration.md). For clusters that the Operator manages, upgrade the cluster and clients as described in that topic.                                                                                               |
 
 ## Version compatibility guidelines
 
@@ -114,25 +114,24 @@ Complete these checks before running the starting the upgrade workflow.
     systemctl mask rpc-statd.service rpc-statd-notify.service
     ```
 4. **Schedule S3 cluster creation.** Create an S3 cluster only after the upgrade completes and all containers are running.
-5.  **For clusters deployed with Data Catalog, clean up the data catalog index.**
+5. **Prepare the data catalog.** If your cluster has a catalog cluster from the previous catalog version, complete the tasks in [Prepare the data catalog for the upgrade](upgrading-weka-versions.md#prepare-the-data-catalog-for-the-upgrade) before you start the upgrade workflow.
 
-    <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p>The target version includes a performance-optimized data catalog index. The existing index is incompatible and must be removed to free the space.</p></div>
+### Prepare the data catalog for the upgrade
 
-    1.  Disable the catalog indexing.
+A precheck blocks the upgrade if a catalog cluster from the previous catalog version exists. The new catalog version uses a performance-optimized index that is incompatible with the existing one. Before you start the upgrade, remove the previous catalog cluster and the catalog metadata of the indexed filesystems.
 
-        ```bash
-        weka catalog config update --index-enabled false
-        ```
-    2.  Remove the catalog cluster.
+Removing the catalog metadata deletes the index data of the filesystems. After you rebuild the catalog, it indexes the filesystems from the beginning.
 
-        ```bash
-        weka catalog cluster remove --force
-        ```
-    3.  Delete the index filesystem.
+**Procedure**
 
-        ```bash
-        weka fs remove .indexfs
-        ```
+1. Disable indexing on each filesystem that has indexing enabled: `weka fs update <fs-name> --index-enabled false`
+2. Disable catalog indexing on the cluster: `weka catalog config update --index-enabled false`
+3. Remove the catalog metadata: `weka catalog metadata delete-all`
+4. Wait until the removal finishes, then verify that no filesystem shows Yes in the HAS METADATA column. The list can be empty: `weka catalog fs status`
+5. Remove the catalog cluster: `weka catalog cluster remove`
+6. (Optional) Delete the index filesystem: `weka fs remove <index-fs-name>`
+
+After the upgrade, create the index filesystem if you deleted it, create the catalog cluster, and enable indexing on the filesystems. For details, see [Configure data catalog](../weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md).
 
 ## Upgrade workflow
 
@@ -527,7 +526,7 @@ The command lists the process IDs and files that are memory-mapped from WEKA fil
 
 **Procedure**
 
-1.  On the client, stop the applications that use memory-mapped files on the WEKA filesystem.
+1. On the client, stop the applications that use memory-mapped files on the WEKA filesystem.
 2.  Unmount all WEKA filesystems mounted on the client.
 
     ```bash
@@ -553,7 +552,7 @@ Verify the upgraded cluster and restore Data Catalog services when required.
     ```bash
     weka status
     ```
-2. For clusters deployed with Data Catalog, create the catalog cluster and index filesystem. Follow [Deploy the catalog services](../weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md#deploy-the-catalog-services).
+2. If you removed the catalog cluster before the upgrade, create the index filesystem if you deleted it, create the catalog cluster, and then enable indexing on each filesystem. Follow [Deploy the catalog services](../weka-filesystems-and-object-stores/data-catalog/configure-data-catalog.md#deploy-the-catalog-services).
 
 After the cluster runs stably on the new version, you can free disk space by removing older versions. See [#remove-older-weka-versions-optional](upgrading-weka-versions.md#remove-older-weka-versions-optional "mention").
 

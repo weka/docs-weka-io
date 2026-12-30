@@ -26,9 +26,260 @@ weka [--color color] [--help] [--build] [--version] [--legal] [--opt-in]
 | `--legal`         | Prints software license information and exits                                    |
 | `--opt-in`        | Opt in to the new CLI experience                                                 |
 
+#### weka active-support
+
+Commands that let Weka Home act on this cluster's behalf for support purposes
+
+```sh
+weka active-support [--color color]
+                    [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+##### weka active-support status
+
+Display the Active Support master switch, every capability's state and who set it, and Weka Home connectivity
+
+```sh
+weka active-support status [--color color]
+                           [--HOST HOST]
+                           [--PORT PORT]
+                           [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                           [--TIMEOUT TIMEOUT]
+                           [--profile profile]
+                           [--help]
+                           [--json]
+                           [--raw-units]
+                           [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+##### weka active-support enable
+
+Let Weka Home exercise the capabilities that are enabled individually; per-capability toggles keep their own values
+
+```sh
+weka active-support enable [--color color]
+                           [--HOST HOST]
+                           [--PORT PORT]
+                           [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                           [--TIMEOUT TIMEOUT]
+                           [--profile profile]
+                           [--help]
+                           [--json]
+                           [--raw-units]
+                           [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+##### weka active-support disable
+
+Block every remotely initiated action regardless of the per-capability toggles, which keep their values; running uploads are aborted
+
+```sh
+weka active-support disable [--color color]
+                            [--HOST HOST]
+                            [--PORT PORT]
+                            [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                            [--TIMEOUT TIMEOUT]
+                            [--profile profile]
+                            [--help]
+                            [--json]
+                            [--raw-units]
+                            [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+##### weka active-support traces
+
+Traces commands
+
+```sh
+weka active-support traces [--color color]
+                           [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+**weka active-support traces status**
+
+Display the traces toggle, guardrails, the active Weka Home freeze, and any in-flight upload requests
+
+```sh
+weka active-support traces status [--color color]
+                                  [--HOST HOST]
+                                  [--PORT PORT]
+                                  [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                  [--TIMEOUT TIMEOUT]
+                                  [--profile profile]
+                                  [--help]
+                                  [--json]
+                                  [--raw-units]
+                                  [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+**weka active-support traces enable**
+
+Allow Weka Home to request trace freezes and uploads while Active Support is enabled
+
+```sh
+weka active-support traces enable [--color color]
+                                  [--HOST HOST]
+                                  [--PORT PORT]
+                                  [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                  [--TIMEOUT TIMEOUT]
+                                  [--profile profile]
+                                  [--help]
+                                  [--json]
+                                  [--raw-units]
+                                  [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+**weka active-support traces disable**
+
+Stop Weka Home from requesting trace freezes and uploads; unfinished uploads are aborted and the secondary S3 target Weka Home set is cleared. A freeze Weka Home already holds stays until it withdraws it or it is reset with 'weka debug traces freeze reset'
+
+```sh
+weka active-support traces disable [--color color]
+                                   [--HOST HOST]
+                                   [--PORT PORT]
+                                   [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                   [--TIMEOUT TIMEOUT]
+                                   [--profile profile]
+                                   [--help]
+                                   [--json]
+                                   [--raw-units]
+                                   [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-J`, `--json`            | Format output as JSON                                                                                                             |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+**weka active-support traces set**
+
+Set limits on Weka Home's trace freezes and uploads
+
+```sh
+weka active-support traces set [--max-freeze-duration max-freeze-duration]
+                               [--color color]
+                               [--HOST HOST]
+                               [--PORT PORT]
+                               [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                               [--TIMEOUT TIMEOUT]
+                               [--profile profile]
+                               [--help]
+                               [--json]
+                               [--raw-units]
+                               [--UTC]
+
+```
+
+| Parameter                 | Description                                                                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--max-freeze-duration`   | Longest freeze window Weka Home may request, between 1 and 72 hours; applies to new freezes only. (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                         |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                         |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                         |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                               |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                   |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                 |
+| `-h`, `--help`            | Show help message                                                                                                                                        |
+| `-J`, `--json`            | Format output as JSON                                                                                                                                    |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB.                        |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                                                    |
+
+***
+
 ### weka agent
 
-Commands that control the weka agent (outside the weka containers)
+
 
 ```sh
 weka agent [--color color] [--help]
@@ -146,7 +397,7 @@ weka agent uninstall [--color color] [--force] [--ignore-wekafs-mounts] [--keep-
 
 #### weka agent update-containers
 
-Update the currently available containers and version specs to the current agent version. This command does not update weka, only the container's representation on the local machine.
+Update the available containers and version specs to the current agent version. This command does not update weka, only the container's representation on the local machine.
 
 ```sh
 weka agent update-containers [--color color] [--help]
@@ -314,7 +565,7 @@ weka alerts mute add <alert-type>
 
 **weka alerts mute list**
 
-List all currently muted alert types with their mute configurations
+List all muted alert types with their mute configurations
 
 ```sh
 weka alerts mute list [--color color]
@@ -1181,23 +1432,25 @@ weka catalog cluster update [--color color]
                             [--profile profile]
                             [--add-containers add-containers]...
                             [--remove-containers remove-containers]...
+                            [--memory memory]
                             [--help]
                             [--json]
 
 ```
 
-| Parameter                 | Description                                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
-| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
-| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
-| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
-| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
-| `--profile`               | Name of the connection and authentication profile to use                                                   |
-| `--add-containers`...     | Add specific dataservice containers to the catalog cluster (may be repeated or comma-separated)            |
-| `--remove-containers`...  | Remove specific dataservice containers from the catalog cluster (may be repeated or comma-separated)       |
-| `-h`, `--help`            | Show help message                                                                                          |
-| `-J`, `--json`            | Format output as JSON                                                                                      |
+| Parameter                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                                                                                                                                                                                                                                                                   |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                                                                                                                                                                                                                                                                                   |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                                                                                                                                                                                                                                                                                   |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                                                                                                                                                                                                                                                                         |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                                                                                                                                                                                                                                                                             |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                                                                                                                                                                                                                                                                                           |
+| `--add-containers`...     | Not supported: the catalog runs on every DataService container, so a container list is refused                                                                                                                                                                                                                                                                                                                                     |
+| `--remove-containers`...  | Not supported: the catalog runs on every DataService container, so a container list is refused                                                                                                                                                                                                                                                                                                                                     |
+| `-h`, `--help`            | Show help message                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `-J`, `--json`            | Format output as JSON                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `--memory`                | Memory each catalog container's DataService process holds for the catalog, opened when its DataService processes restart (the hosts one after the other, each once its ingests finish): at least 4GiB, at most 64GiB (e.g. 8GiB; GB is decimal). An admin operation: run it with indexing off and no ingest running, and before a grow check that each catalog container's own memory limit, where it has one, covers the new size |
 
 #### weka catalog config
 
@@ -1255,23 +1508,35 @@ weka catalog config update [--color color]
                            [--index-interval index-interval]
                            [--retention-period retention-period]
                            [--max-ingest-tasks max-ingest-tasks]
+                           [--keep-hourly keep-hourly]
+                           [--keep-daily keep-daily]
+                           [--keep-weekly keep-weekly]
+                           [--keep-monthly keep-monthly]
+                           [--query-job-max-result-size query-job-max-result-size]
+                           [--query-job-results-capacity query-job-results-capacity]
                            [--help]
 
 ```
 
-| Parameter                 | Description                                                                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                     |
-| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                     |
-| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                     |
-| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                           |
-| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                               |
-| `--profile`               | Name of the connection and authentication profile to use                                                                                                             |
-| `--index-enabled`         | Enable or disable catalog indexing (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                   |
-| `--index-interval`        | Index task execution interval. Default: 1 day. Supports time units: s (seconds), m (minutes), h (hours) (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)       |
-| `--retention-period`      | Retention period for index snapshots. Default: 30 days. Supports time units: m (minutes), h (hours), d (days) (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
-| `--max-ingest-tasks`      | Maximum number of ingest tasks that can run in parallel (default: 2)                                                                                                 |
-| `-h`, `--help`            | Show help message                                                                                                                                                    |
+| Parameter                      | Description                                                                                                                                                                                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                                                                                                |
+| `-H`, `--HOST`                 | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                                                                                                                |
+| `-P`, `--PORT`                 | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                                                                                                                |
+| `-C`, `--CONNECT-TIMEOUT`      | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                                                                                                      |
+| `-T`, `--TIMEOUT`              | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                                                                                                          |
+| `--profile`                    | Name of the connection and authentication profile to use                                                                                                                                                                                                        |
+| `--index-enabled`              | Enable or disable catalog indexing (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                                                                              |
+| `--index-interval`             | Spacing of each filesystem's ingests: from 1 hour to 7 days. Default: 1 day. Supports time units: m (minutes), h (hours), d (days), w (weeks)                                                                                                                   |
+| `--retention-period`           | Retention period for index snapshots. Default: 30 days. Supports time units: m (minutes), h (hours), d (days) (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                                            |
+| `--max-ingest-tasks`           | The most ingest tasks at once; one runs for each 4 GiB of catalog memory, up to this (default: 0, no limit)                                                                                                                                                     |
+| `-h`, `--help`                 | Show help message                                                                                                                                                                                                                                               |
+| `--keep-hourly`                | Hours, the newest, whose last access point is kept (default: 6)                                                                                                                                                                                                 |
+| `--keep-daily`                 | Days, the newest, whose last access point is kept (default: 6)                                                                                                                                                                                                  |
+| `--keep-weekly`                | Weeks, the newest, whose last access point is kept (default: 2)                                                                                                                                                                                                 |
+| `--keep-monthly`               | Months, the newest, whose last access point is kept (default: 6)                                                                                                                                                                                                |
+| `--query-job-max-result-size`  | Applies to diffs only: the size a diff's result is split at; its last page's cookie continues from there. A query's result has no size limit. 0 sets the default (Range: 1MiB-1TiB, Default: 1GiB)                                                              |
+| `--query-job-results-capacity` | Optional upper limit on the space all finished query job results take; the oldest are deleted past it. GUI view results are not counted. Unset (or 0) means no limit, and no share of the index filesystem limits it either (Range: 1GiB-20TiB, Default: unset) |
 
 #### weka catalog fs
 
@@ -3110,6 +3375,100 @@ weka cluster drive scan [--color color]
 | `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
 | `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
 
+#### weka cluster driver-target-version
+
+Commands that manage the wekafs driver target version of the clients
+
+```sh
+weka cluster driver-target-version [--color color]
+                                   [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+**weka cluster driver-target-version show**
+
+Show the release whose wekafs driver the clients of this cluster declare they run.
+
+```sh
+weka cluster driver-target-version show [--color color]
+                                        [--HOST HOST]
+                                        [--PORT PORT]
+                                        [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                        [--TIMEOUT TIMEOUT]
+                                        [--profile profile]
+                                        [--help]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+
+**weka cluster driver-target-version set**
+
+Declare the release whose wekafs driver the clients of this cluster run (stateless client).
+
+```sh
+weka cluster driver-target-version set <version-name>
+                                       [--color color]
+                                       [--HOST HOST]
+                                       [--PORT PORT]
+                                       [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                       [--TIMEOUT TIMEOUT]
+                                       [--profile profile]
+                                       [--help]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `version-name`\*          | The release whose driver to use                                                                            |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+
+**weka cluster driver-target-version reset**
+
+Clear the cluster's driver target version value
+
+```sh
+weka cluster driver-target-version reset [--color color]
+                                         [--HOST HOST]
+                                         [--PORT PORT]
+                                         [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                         [--TIMEOUT TIMEOUT]
+                                         [--profile profile]
+                                         [--help]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+
+***
+
 #### weka cluster failure-domain
 
 List the Weka cluster failure domains
@@ -3825,7 +4184,7 @@ weka cluster stop-io [--color color]
 
 #### weka cluster task
 
-List the currently running background tasks and their status
+List the running background tasks and their status
 
 ```sh
 weka cluster task [--color color]
@@ -3872,7 +4231,7 @@ weka cluster task [--color color]
 
 **weka cluster task abort**
 
-Abort a currently running background task
+Abort a running background task
 
 ```sh
 weka cluster task abort <task-id>
@@ -4000,7 +4359,7 @@ weka cluster task limits set [--cpu-limit cpu-limit]
 
 **weka cluster task pause**
 
-Pause a currently running background task
+Pause a running background task
 
 ```sh
 weka cluster task pause <task-id>
@@ -4027,7 +4386,7 @@ weka cluster task pause <task-id>
 
 **weka cluster task resume**
 
-Resume a currently paused background task
+Resume a paused background task
 
 ```sh
 weka cluster task resume <task-id>
@@ -4054,7 +4413,7 @@ weka cluster task resume <task-id>
 
 **weka cluster task throttle**
 
-Slow down the rate of progress of a currently running background task
+Slow down the rate of progress of a running background task
 
 ```sh
 weka cluster task throttle <task-id>
@@ -4890,6 +5249,10 @@ weka fs add <name>
             [--kms-namespace kms-namespace]
             [--kms-role-id kms-role-id]
             [--kms-secret-id kms-secret-id]
+            [--kms-role-arn kms-role-arn]
+            [--kms-external-id kms-external-id]
+            [--kms-access-key-id kms-access-key-id]
+            [--kms-secret-access-key kms-secret-access-key]
             [--index-enabled index-enabled]
             [--max-throughput max-throughput]
             [--max-iops max-iops]
@@ -4920,10 +5283,10 @@ weka fs add <name>
 | `--thin-provision-min-ssd` | Thin provisioned minimum SSD capacity (format: capacity in decimal or binary units: 1B, 1KB, 1MB, 1GB, 1TB, 1PB, 1EB, 1KiB, 1MiB, 1GiB, 1TiB, 1PiB, 1EiB)                                                                                                                 |
 | `--thin-provision-max-ssd` | Thin provisioned maximum SSD capacity (format: capacity in decimal or binary units: 1B, 1KB, 1MB, 1GB, 1TB, 1PB, 1EB, 1KiB, 1MiB, 1GiB, 1TiB, 1PiB, 1EiB)                                                                                                                 |
 | `--audit-enabled`          | Enable audit logging for this filesystem. Takes effect only if audit is enabled cluster-wide (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                              |
-| `--kms-key-identifier`     | Customize KMS key identifier for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                     |
-| `--kms-namespace`          | Customize KMS namespace for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
-| `--kms-role-id`            | Customize KMS role-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                            |
-| `--kms-secret-id`          | Customize KMS secret-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
+| `--kms-key-identifier`     | Customize KMS key identifier for this filesystem. Only for HashiCorp Vault and AWS KMS                                                                                                                                                                                    |
+| `--kms-namespace`          | Customize KMS namespace for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
+| `--kms-role-id`            | Customize KMS role-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                       |
+| `--kms-secret-id`          | Customize KMS secret-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
 | `--index-enabled`          | Enable catalog indexing for this filesystem (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                                                                               |
 | `--max-throughput`         | Limit throughput per second (format: capacity in decimal or binary units: 1B, 1KB, 1MB, 1GB, 1TB, 1PB, 1EB, 1KiB, 1MiB, 1GiB, 1TiB, 1PiB, 1EiB)                                                                                                                           |
 | `--max-iops`               | Limit IOs/s                                                                                                                                                                                                                                                               |
@@ -4941,10 +5304,69 @@ weka fs add <name>
 | `-J`, `--json`             | Format output as JSON                                                                                                                                                                                                                                                     |
 | `-R`, `--raw-units`        | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB.                                                                                                                                         |
 | `-U`, `--UTC`              | Print times in UTC. When not set, times are converted to the local time of this host.                                                                                                                                                                                     |
+| `--kms-role-arn`           | Customize the ARN of the AWS role to assume for this filesystem. Only for AWS KMS                                                                                                                                                                                         |
+| `--kms-external-id`        | Customize the external ID for assuming the AWS role of this filesystem. Only for AWS KMS                                                                                                                                                                                  |
+| `--kms-access-key-id`      | Customize the AWS access key ID for this filesystem. Only for AWS KMS                                                                                                                                                                                                     |
+| `--kms-secret-access-key`  | Customize the AWS secret access key for this filesystem (required with --kms-access-key-id). Only for AWS KMS                                                                                                                                                             |
+
+#### weka fs kms-switch-config
+
+Rewrap the KMS encryption key of a filesystem with the main or the migration KMS. KMS parameters given for the filesystem replace its own, or are merged into them with --keep-fs-kms-params. Without any, the key and credentials of the KMS itself are used
+
+```sh
+weka fs kms-switch-config <name>
+                          [--kms-config kms-config]
+                          [--kms-key-identifier kms-key-identifier]
+                          [--kms-namespace kms-namespace]
+                          [--kms-role-id kms-role-id]
+                          [--kms-secret-id kms-secret-id]
+                          [--kms-role-arn kms-role-arn]
+                          [--kms-external-id kms-external-id]
+                          [--kms-access-key-id kms-access-key-id]
+                          [--kms-secret-access-key kms-secret-access-key]
+                          [--color color]
+                          [--HOST HOST]
+                          [--PORT PORT]
+                          [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                          [--TIMEOUT TIMEOUT]
+                          [--profile profile]
+                          [--keep-fs-kms-params]
+                          [--allow-downgrade]
+                          [--help]
+                          [--force]
+
+```
+
+| Parameter                 | Description                                                                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`\*                  | Filesystem name                                                                                                                                 |
+| `--kms-config`            | KMS to move the filesystem to: main or migration (format: 'main' or 'migration')                                                                |
+| `--kms-key-identifier`    | Customize KMS key identifier for this filesystem. Only for HashiCorp Vault and AWS KMS                                                          |
+| `--kms-namespace`         | Customize KMS namespace for this filesystem. Only for HashiCorp Vault                                                                           |
+| `--kms-role-id`           | Customize KMS role-id for this filesystem. Only for HashiCorp Vault                                                                             |
+| `--kms-secret-id`         | Customize KMS secret-id for this filesystem. Only for HashiCorp Vault                                                                           |
+| `--kms-role-arn`          | Customize the ARN of the AWS role to assume for this filesystem. Only for AWS KMS                                                               |
+| `--kms-external-id`       | Customize the external ID for assuming the AWS role of this filesystem. Only for AWS KMS                                                        |
+| `--kms-access-key-id`     | Customize the AWS access key ID for this filesystem. Only for AWS KMS                                                                           |
+| `--kms-secret-access-key` | Customize the AWS secret access key for this filesystem (required with --kms-access-key-id). Only for AWS KMS                                   |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                      |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                          |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                        |
+| `--keep-fs-kms-params`    | Merge the KMS parameters given into the filesystem's own, instead of replacing them                                                             |
+| `--allow-downgrade`       | Allow moving to a main KMS that uses local encryption instead of a KMS                                                                          |
+| `-h`, `--help`            | Show help message                                                                                                                               |
+| `-f`, `--force`           | Force this action without further confirmation. If the main KMS uses local encryption, the filesystem key will no longer be protected by a KMS. |
+
+***
 
 #### weka fs remove
 
 Delete a filesystem
+
+
 
 ```sh
 weka fs remove <name>
@@ -4993,6 +5415,10 @@ weka fs download <name>
                  [--kms-namespace kms-namespace]
                  [--kms-role-id kms-role-id]
                  [--kms-secret-id kms-secret-id]
+                 [--kms-role-arn kms-role-arn]
+                 [--kms-external-id kms-external-id]
+                 [--kms-access-key-id kms-access-key-id]
+                 [--kms-secret-access-key kms-secret-access-key]
                  [--color color]
                  [--HOST HOST]
                  [--PORT PORT]
@@ -5020,10 +5446,10 @@ weka fs download <name>
 | `--additional-obs-bucket`    | Additional Object Store bucket                                                                                                                                                                                                                                            |
 | `--snapshot-name`            | Downloaded snapshot name (default: uploaded name)                                                                                                                                                                                                                         |
 | `--access-point`             | Downloaded snapshot access point (default: uploaded access-point)                                                                                                                                                                                                         |
-| `--kms-key-identifier`       | Customize KMS key name for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                           |
-| `--kms-namespace`            | Customize KMS namespace for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
-| `--kms-role-id`              | Customize KMS role-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                            |
-| `--kms-secret-id`            | Customize KMS secret-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
+| `--kms-key-identifier`       | Customize KMS key identifier for this filesystem. Only for HashiCorp Vault and AWS KMS                                                                                                                                                                                    |
+| `--kms-namespace`            | Customize KMS namespace for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
+| `--kms-role-id`              | Customize KMS role-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                       |
+| `--kms-secret-id`            | Customize KMS secret-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
 | `--color`                    | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                                                                                                          |
 | `-H`, `--HOST`               | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                                                                                                                          |
 | `-P`, `--PORT`               | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                                                                                                                          |
@@ -5035,6 +5461,10 @@ weka fs download <name>
 | `-J`, `--json`               | Format output as JSON                                                                                                                                                                                                                                                     |
 | `-R`, `--raw-units`          | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB.                                                                                                                                         |
 | `-U`, `--UTC`                | Print times in UTC. When not set, times are converted to the local time of this host.                                                                                                                                                                                     |
+| `--kms-role-arn`             | Customize the ARN of the AWS role to assume for this filesystem. Only for AWS KMS.                                                                                                                                                                                        |
+| `--kms-external-id`          | Customize the external ID for assuming the AWS role of this filesystem. Only for AWS KMS.                                                                                                                                                                                 |
+| `--kms-access-key-id`        | Customize the AWS access key ID for this filesystem. Only for AWS KMS.                                                                                                                                                                                                    |
+| `--kms-secret-access-key`    | Customize the AWS secret access key for this filesystem (required with --kms-access-key-id). Only for AWS KMS.                                                                                                                                                            |
 
 #### weka fs group
 
@@ -6932,7 +7362,7 @@ weka fs tier obs update <name>
 
 **weka fs tier ops**
 
-List all the operations currently running on an object store from all the hosts in the cluster
+List all the operations running on an object store from all the hosts in the cluster
 
 ```sh
 weka fs tier ops [name]
@@ -7403,6 +7833,10 @@ weka fs update <name>
                [--kms-namespace kms-namespace]
                [--kms-role-id kms-role-id]
                [--kms-secret-id kms-secret-id]
+               [--kms-role-arn kms-role-arn]
+               [--kms-external-id kms-external-id]
+               [--kms-access-key-id kms-access-key-id]
+               [--kms-secret-access-key kms-secret-access-key]
                [--index-enabled index-enabled]
                [--max-throughput max-throughput]
                [--max-iops max-iops]
@@ -7428,10 +7862,10 @@ weka fs update <name>
 | `--audit-enabled`                  | Enable audit logging for this filesystem. Takes effect only if audit is enabled cluster-wide (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                              |
 | `--data-reduction`                 | Enable data reduction (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                                                                                                     |
 | `--auth-required`                  | Require the mounting user to be authenticated for mounting this filesystem. This flag is only effective in the root tenant, users in non-root tenants must be authenticated to perform a mount operation. (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n') |
-| `--kms-key-identifier`             | Customize KMS key identifier for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                     |
-| `--kms-namespace`                  | Customize KMS namespace for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
-| `--kms-role-id`                    | Customize KMS role-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                            |
-| `--kms-secret-id`                  | Customize KMS secret-id for this filesystem (currently only for HashiCorp Vault)                                                                                                                                                                                          |
+| `--kms-key-identifier`             | Customize KMS key identifier for this filesystem. Only for HashiCorp Vault and AWS KMS                                                                                                                                                                                    |
+| `--kms-namespace`                  | Customize KMS namespace for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
+| `--kms-role-id`                    | Customize KMS role-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                       |
+| `--kms-secret-id`                  | Customize KMS secret-id for this filesystem. Only for HashiCorp Vault                                                                                                                                                                                                     |
 | `--index-enabled`                  | Enable catalog indexing for this filesystem (format: 'yes', 'no', 'true', 'false', 'on', 'off', 'y' or 'n')                                                                                                                                                               |
 | `--max-throughput`                 | Limit throughput per second (format: capacity in decimal or binary units: 1B, 1KB, 1MB, 1GB, 1TB, 1PB, 1EB, 1KiB, 1MiB, 1GiB, 1TiB, 1PiB, 1EiB)                                                                                                                           |
 | `--max-iops`                       | Limit IOs/s                                                                                                                                                                                                                                                               |
@@ -7443,6 +7877,10 @@ weka fs update <name>
 | `--profile`                        | Name of the connection and authentication profile to use                                                                                                                                                                                                                  |
 | `--use-cluster-kms-key-identifier` | Use cluster KMS configuration for this filesystem, removes the custom KMS configuration for this filesystem                                                                                                                                                               |
 | `-h`, `--help`                     | Show help message                                                                                                                                                                                                                                                         |
+| `--kms-role-arn`                   | Customize the ARN of the AWS role to assume for this filesystem. Only for AWS KMS.                                                                                                                                                                                        |
+| `--kms-external-id`                | Customize the external ID for assuming the AWS role of this filesystem. Only for AWS KMS.                                                                                                                                                                                 |
+| `--kms-access-key-id`              | Customize the AWS access key ID for this filesystem. Only for AWS KMS.                                                                                                                                                                                                    |
+| `--kms-secret-access-key`          | Customize the AWS secret access key for this filesystem (required with --kms-access-key-id). Only for AWS KMS.                                                                                                                                                            |
 
 ### weka interface-group
 
@@ -7536,7 +7974,7 @@ weka interface-group add <name>
 
 #### weka interface-group assignment
 
-List the currently assigned interface for each floating-IP address in the given interface-group. If is not supplied, assignments for all floating-IP addresses will be listed
+List the assigned interface for each floating-IP address in the given interface-group. If is not supplied, assignments for all floating-IP addresses will be listed
 
 ```sh
 weka interface-group assignment [--name name]
@@ -7969,6 +8407,70 @@ weka local events [--path path]
 | `-U`, `--UTC`       | Print times in UTC. When not set, times are converted to the local time of this host.                                                                                                   |
 | `--no-header`       | Don't show column headers when printing the output                                                                                                                                      |
 | `-v`, `--verbose`   | Show all columns in output                                                                                                                                                              |
+
+#### weka local hardware
+
+Display and manage the hardware component inventory of the local server
+
+```sh
+weka local hardware [--color color]
+                    [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+**weka local hardware list**
+
+List the hardware components of the local server as reported by the hardware monitor, healthy ones included
+
+```sh
+weka local hardware list [--color color]
+                         [--help]
+                         [--raw-units]
+                         [--UTC]
+
+```
+
+| Parameter           | Description                                                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`           | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-h`, `--help`      | Show help message                                                                                                                 |
+| `-R`, `--raw-units` | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`       | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
+**weka local hardware forget**
+
+Stop expecting a hardware component of the local server, for example after it was removed on purpose. A component that is still present is learned again
+
+```sh
+weka local hardware forget <type>
+                           <label>
+                           [--color color]
+                           [--help]
+
+```
+
+| Parameter      | Description                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `type`\*       | Component type, as shown by the list command, such as drive or power\_supply                           |
+| `label`\*      | Label of the component, such as PSU2. For a component with no label, its serial number or component ID |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                       |
+| `-h`, `--help` | Show help message                                                                                      |
+
+**weka local hardware rebaseline**
+
+Discard the set of hardware components the local server is expected to have, and learn the components that are present now
+
+```sh
+weka local hardware rebaseline
+
+```
+
+***
 
 #### weka local install-agent
 
@@ -8821,7 +9323,7 @@ weka local setup ssdproxy [--name name]
 | `--max-drives`                     | Set max drives supported in proxy up to 40                                                                                                                                                                                        |
 | `--expected-max-drive-size`        | Set max drive size for proxy chunkdb memory sizing; ignored when --memory is set (format: capacity in decimal or binary units: 1B, 1KB, 1MB, 1GB, 1TB, 1PB, 1EB, 1KiB, 1MiB, 1GiB, 1TiB, 1PiB, 1EiB)                              |
 | `--expected-max-vid-num-per-drive` | Set max number of VIDs per drive for proxy DPDK memory sizing (default: proxy decides)                                                                                                                                            |
-| `--base-port`                      | The first port that will be used by the SSD Proxy container (currently uses 2 ports: base\_port and base\_port+50 for tracing)                                                                                                    |
+| `--base-port`                      | The first port that will be used by the SSD Proxy container (uses 2 ports: base\_port and base\_port+50 for tracing)                                                                                                              |
 | `--color`                          | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                                                                  |
 | `--disable`                        | Should the container be created as disabled                                                                                                                                                                                       |
 | `--no-start`                       | Do not start the container after its creation                                                                                                                                                                                     |
@@ -9524,7 +10026,7 @@ weka nfs interface-group add <name>
 
 **weka nfs interface-group assignment**
 
-List the currently assigned interface for each floating-IP address in the given interface-group. If is not supplied, assignments for all floating-IP addresses will be listed
+List the assigned interface for each floating-IP address in the given interface-group. If is not supplied, assignments for all floating-IP addresses will be listed
 
 ```sh
 weka nfs interface-group assignment [--name name]
@@ -13801,7 +14303,7 @@ weka security gui-idle-timeout show [--color color]
 
 #### weka security kms
 
-List the currently configured key management service settings
+List the configured key management service settings
 
 ```sh
 weka security kms [--color color]
@@ -13810,21 +14312,25 @@ weka security kms [--color color]
                   [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
                   [--TIMEOUT TIMEOUT]
                   [--profile profile]
+                  [--tenant tenant]
+                  [--kms-config kms-config]
                   [--help]
                   [--json]
 
 ```
 
-| Parameter                 | Description                                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
-| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
-| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
-| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
-| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
-| `--profile`               | Name of the connection and authentication profile to use                                                   |
-| `-h`, `--help`            | Show help message                                                                                          |
-| `-J`, `--json`            | Format output as JSON                                                                                      |
+| Parameter                 | Description                                                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                                |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                                |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                      |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                          |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                                        |
+| `-h`, `--help`            | Show help message                                                                                                                                                               |
+| `-J`, `--json`            | Format output as JSON                                                                                                                                                           |
+| `--tenant`                | Tenant name or ID (default: current user's tenant)                                                                                                                              |
+| `--kms-config`            | Which KMS to show: main, or migration while a KMS migration is under way (default: main) (format: 'main' or 'migration'). With this option, `--tenant` takes only a numeric ID. |
 
 **weka security kms rewrap**
 
@@ -13838,6 +14344,7 @@ weka security kms rewrap [--new-key-uid new-key-uid]
                          [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
                          [--TIMEOUT TIMEOUT]
                          [--profile profile]
+                         [--tenant tenant]
                          [--all]
                          [--convert-to-cluster-key-on-fs]
                          [--help]
@@ -13854,6 +14361,7 @@ weka security kms rewrap [--new-key-uid new-key-uid]
 | `-C`, `--CONNECT-TIMEOUT`        | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
 | `-T`, `--TIMEOUT`                | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
 | `--profile`                      | Name of the connection and authentication profile to use                                                   |
+| `--tenant`                       | Tenant name or ID (default: current user's tenant)                                                         |
 | `--all`                          | rewrap all the filesystem keys                                                                             |
 | `--convert-to-cluster-key-on-fs` | Convert all encrypted filesystems to use cluster key                                                       |
 | `-h`, `--help`                   | Show help message                                                                                          |
@@ -13870,21 +14378,25 @@ weka security kms scope [--color color]
                         [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
                         [--TIMEOUT TIMEOUT]
                         [--profile profile]
+                        [--kms-config kms-config]
+                        [--tenant tenant]
                         [--help]
                         [--json]
 
 ```
 
-| Parameter                 | Description                                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
-| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
-| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
-| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
-| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
-| `--profile`               | Name of the connection and authentication profile to use                                                   |
-| `-h`, `--help`            | Show help message                                                                                          |
-| `-J`, `--json`            | Format output as JSON                                                                                      |
+| Parameter                 | Description                                                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                                |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                                |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                      |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                          |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                                        |
+| `--tenant`                | Tenant name or ID (default: current user's tenant)                                                                                                                              |
+| `--kms-config`            | Which KMS to show: main, or migration while a KMS migration is under way (default: main) (format: 'main' or 'migration'). With this option, `--tenant` takes only a numeric ID. |
+| `-h`, `--help`            | Show help message                                                                                                                                                               |
+| `-J`, `--json`            | Format output as JSON                                                                                                                                                           |
 
 **weka security kms set**
 
@@ -13900,6 +14412,253 @@ weka security kms set [--color color] [--help]
 | `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
 | `-h`, `--help` | Show help message                                                                |
 
+**weka security kms set aws-kms**
+
+Configure the active KMS to use AWS KMS
+
+```sh
+weka security kms set aws-kms <key-id>
+                              [--region region]
+                              [--endpoint endpoint]
+                              [--access-key-id access-key-id]
+                              [--secret-access-key secret-access-key]
+                              [--role-arn role-arn]
+                              [--external-id external-id]
+                              [--tenant tenant]
+                              [--network-space-id network-space-id]
+                              [--color color]
+                              [--HOST HOST]
+                              [--PORT PORT]
+                              [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                              [--TIMEOUT TIMEOUT]
+                              [--profile profile]
+                              [--help]
+                              [--convert-to-cluster-key-on-fs]
+
+```
+
+| Parameter                        | Description                                                                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key-id`\*                       | AWS KMS key ID, key ARN, or alias to secure the filesystems                                                                                                         |
+| `--region`                       | AWS region of the key                                                                                                                                               |
+| `--endpoint`                     | Custom AWS KMS endpoint URL                                                                                                                                         |
+| `--access-key-id`                | AWS access key ID to access the KMS. Without it, the default AWS credential chain of the cluster servers is used; a tenant other than the root tenant must give one |
+| `--secret-access-key`            | AWS secret access key to access the KMS (required with --access-key-id)                                                                                             |
+| `--role-arn`                     | ARN of an AWS role to assume to access the KMS                                                                                                                      |
+| `--external-id`                  | External ID for assuming the role given by --role-arn                                                                                                               |
+| `--tenant`                       | Tenant ID (default: current user's tenant)                                                                                                                          |
+| `--network-space-id`             | Weka Network Space ID in which the KMS connector runs (MT 2.0; default: host network namespace)                                                                     |
+| `--color`                        | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                    |
+| `-H`, `--HOST`                   | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                    |
+| `-P`, `--PORT`                   | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                    |
+| `-C`, `--CONNECT-TIMEOUT`        | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                          |
+| `-T`, `--TIMEOUT`                | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                              |
+| `--profile`                      | Name of the connection and authentication profile to use                                                                                                            |
+| `-h`, `--help`                   | Show help message                                                                                                                                                   |
+| `--convert-to-cluster-key-on-fs` | Convert all encrypted filesystems to use cluster key                                                                                                                |
+
+**weka security kms set-migration-config**
+
+Configure the key management service that filesystems migrate to. Allowed only while no filesystem uses the migration KMS.
+
+```sh
+weka security kms set-migration-config [--color color]
+                                       [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+**weka security kms set-migration-config vault**
+
+Configure the migration key management service to use an external HashiCorp Vault
+
+```sh
+weka security kms set-migration-config vault <address>
+                                             <key-name>
+                                             [--namespace namespace]
+                                             [--transit-path transit-path]
+                                             [--auth-path auth-path]
+                                             [--token token]
+                                             [--role-id role-id]
+                                             [--secret-id secret-id]
+                                             [--kubernetes-role kubernetes-role]
+                                             [--tenant tenant]
+                                             [--network-space-id network-space-id]
+                                             [--color color]
+                                             [--HOST HOST]
+                                             [--PORT PORT]
+                                             [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                             [--TIMEOUT TIMEOUT]
+                                             [--profile profile]
+                                             [--help]
+
+```
+
+| Parameter                 | Description                                                                                                                  |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `address`\*               | Server address, usually a hostname:port or a URL                                                                             |
+| `key-name`\*              | Key name to secure the filesystem keys with                                                                                  |
+| `--namespace`             | Namespace (Vault, optional)                                                                                                  |
+| `--transit-path`          | Use a custom transit path                                                                                                    |
+| `--auth-path`             | Use a custom auth path                                                                                                       |
+| `--token`                 | auth: API token to access the KMS                                                                                            |
+| `--role-id`               | auth: AppRole role ID to access the KMS                                                                                      |
+| `--secret-id`             | auth: AppRole secret ID to access the KMS                                                                                    |
+| `--kubernetes-role`       | auth: Kubernetes role                                                                                                        |
+| `--tenant`                | Tenant ID (default: current user's tenant)                                                                                   |
+| `--network-space-id`      | Weka Network Space ID in which the KMS connector runs (default: the one of the previous migration KMS, else of the main KMS) |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                             |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                             |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                             |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                   |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                       |
+| `--profile`               | Name of the connection and authentication profile to use                                                                     |
+| `-h`, `--help`            | Show help message                                                                                                            |
+
+**weka security kms set-migration-config kmip**
+
+Configure the migration key management service to use an external KMIP service
+
+```sh
+weka security kms set-migration-config kmip <address>
+                                            <key-identifier>
+                                            [--client-cert client-cert]
+                                            [--client-key client-key]
+                                            [--ca-cert ca-cert]
+                                            [--tenant tenant]
+                                            [--network-space-id network-space-id]
+                                            [--color color]
+                                            [--HOST HOST]
+                                            [--PORT PORT]
+                                            [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                            [--TIMEOUT TIMEOUT]
+                                            [--profile profile]
+                                            [--help]
+
+```
+
+| Parameter                 | Description                                                                                                                  |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `address`\*               | Server address, usually a hostname:port or a URL                                                                             |
+| `key-identifier`\*        | Key uid to secure the filesystem keys with                                                                                   |
+| `--client-cert`           | Path to the client certificate PEM file                                                                                      |
+| `--client-key`            | Path to the client key PEM file                                                                                              |
+| `--ca-cert`               | Path to the CA certificate PEM file                                                                                          |
+| `--tenant`                | Tenant ID (default: current user's tenant)                                                                                   |
+| `--network-space-id`      | Weka Network Space ID in which the KMS connector runs (default: the one of the previous migration KMS, else of the main KMS) |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                             |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                             |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                             |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                   |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                       |
+| `--profile`               | Name of the connection and authentication profile to use                                                                     |
+| `-h`, `--help`            | Show help message                                                                                                            |
+
+**weka security kms set-migration-config aws-kms**
+
+Configure the migration key management service to use AWS KMS
+
+```sh
+weka security kms set-migration-config aws-kms <key-id>
+                                               [--region region]
+                                               [--endpoint endpoint]
+                                               [--access-key-id access-key-id]
+                                               [--secret-access-key secret-access-key]
+                                               [--role-arn role-arn]
+                                               [--external-id external-id]
+                                               [--tenant tenant]
+                                               [--network-space-id network-space-id]
+                                               [--color color]
+                                               [--HOST HOST]
+                                               [--PORT PORT]
+                                               [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                               [--TIMEOUT TIMEOUT]
+                                               [--profile profile]
+                                               [--help]
+
+```
+
+| Parameter                 | Description                                                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key-id`\*                | AWS KMS key ID, key ARN, or alias to secure the filesystems                                                                                                         |
+| `--region`                | AWS region of the key                                                                                                                                               |
+| `--endpoint`              | Custom AWS KMS endpoint URL                                                                                                                                         |
+| `--access-key-id`         | AWS access key ID to access the KMS. Without it, the default AWS credential chain of the cluster servers is used; a tenant other than the root tenant must give one |
+| `--secret-access-key`     | AWS secret access key to access the KMS (required with --access-key-id)                                                                                             |
+| `--role-arn`              | ARN of an AWS role to assume to access the KMS                                                                                                                      |
+| `--external-id`           | External ID for assuming the role given by --role-arn                                                                                                               |
+| `--tenant`                | Tenant ID (default: current user's tenant)                                                                                                                          |
+| `--network-space-id`      | Weka Network Space ID in which the KMS connector runs (default: the one of the previous migration KMS, else of the main KMS)                                        |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                    |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                    |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                    |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                          |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                              |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                            |
+| `-h`, `--help`            | Show help message                                                                                                                                                   |
+
+**weka security kms finish-migration**
+
+Finish the KMS migration: the migration KMS becomes the main KMS. Fails unless every encrypted filesystem already uses the migration KMS.
+
+```sh
+weka security kms finish-migration [--tenant tenant] [--color color]
+                                   [--HOST HOST]
+                                   [--PORT PORT]
+                                   [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                   [--TIMEOUT TIMEOUT]
+                                   [--profile profile]
+                                   [--help]
+                                   [--force]
+
+```
+
+| Parameter                 | Description                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--tenant`                | Tenant ID (default: current user's tenant)                                                                                                                                 |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                 |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                                                                     |
+| `--profile`               | Name of the connection and authentication profile to use                                                                                                                   |
+| `-h`, `--help`            | Show help message                                                                                                                                                          |
+| `-f`, `--force`           | Force this action without further confirmation. The migration KMS will become the main KMS, and the current main KMS configuration will be removed. This cannot be undone. |
+
+**weka security kms abort-migration**
+
+Abort the KMS migration: the migration KMS is dropped and the main KMS stays. Fails unless every encrypted filesystem already uses the main KMS.
+
+```sh
+weka security kms abort-migration [--tenant tenant] [--color color]
+                                  [--HOST HOST]
+                                  [--PORT PORT]
+                                  [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                  [--TIMEOUT TIMEOUT]
+                                  [--profile profile]
+                                  [--help]
+                                  [--force]
+
+```
+
+| Parameter                 | Description                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `--tenant`                | Tenant ID (default: current user's tenant)                                                                               |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                         |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                         |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                         |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)               |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                   |
+| `--profile`               | Name of the connection and authentication profile to use                                                                 |
+| `-h`, `--help`            | Show help message                                                                                                        |
+| `-f`, `--force`           | Force this action without further confirmation. The migration KMS configuration will be removed, and the main KMS stays. |
+
+***
+
 **weka security kms set kmip**
 
 Configure the active KMS to use KMIP
@@ -13910,6 +14669,7 @@ weka security kms set kmip <address>
                            [--client-cert client-cert]
                            [--client-key client-key]
                            [--ca-cert ca-cert]
+                           [--tenant tenant]
                            [--network-space-id network-space-id]
                            [--color color]
                            [--HOST HOST]
@@ -13929,6 +14689,7 @@ weka security kms set kmip <address>
 | `--client-cert`                  | Path to the client certificate PEM file                                                                    |
 | `--client-key`                   | Path to the client key PEM file                                                                            |
 | `--ca-cert`                      | Path to the CA certificate PEM file                                                                        |
+| `--tenant`                       | Tenant name or ID (default: cluster-wide configuration)                                                    |
 | `--network-space-id`             | Weka Network Space ID in which the KMS connector runs (MT 2.0; default: host network namespace)            |
 | `--color`                        | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
 | `-H`, `--HOST`                   | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
@@ -13953,6 +14714,7 @@ weka security kms set vault <address>
                             [--role-id role-id]
                             [--secret-id secret-id]
                             [--kubernetes-role kubernetes-role]
+                            [--tenant tenant]
                             [--network-space-id network-space-id]
                             [--color color]
                             [--HOST HOST]
@@ -13976,6 +14738,7 @@ weka security kms set vault <address>
 | `--role-id`                      | auth: AppRole role ID to access the KMS                                                                    |
 | `--secret-id`                    | auth: AppRole secret ID to access the KMS                                                                  |
 | `--kubernetes-role`              | auth: Kubernetes role                                                                                      |
+| `--tenant`                       | Tenant name or ID (default: current user's tenant)                                                         |
 | `--network-space-id`             | Weka Network Space ID in which the KMS connector runs (MT 2.0; default: host network namespace)            |
 | `--color`                        | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
 | `-H`, `--HOST`                   | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
@@ -13986,12 +14749,12 @@ weka security kms set vault <address>
 | `-h`, `--help`                   | Show help message                                                                                          |
 | `--convert-to-cluster-key-on-fs` | Convert all encrypted filesystems to use cluster key                                                       |
 
-**weka security kms reset**
+**weka security kms unset**
 
 Remove external KMS configurations. This will fail if there are any encrypted filesystems that rely on the KMS.
 
 ```sh
-weka security kms reset [--color color]
+weka security kms unset [--color color]
                         [--HOST HOST]
                         [--PORT PORT]
                         [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
@@ -13999,6 +14762,7 @@ weka security kms reset [--color color]
                         [--profile profile]
                         [--allow-downgrade]
                         [--force]
+                        [--tenant tenant]
                         [--help]
 
 ```
@@ -14013,6 +14777,7 @@ weka security kms reset [--color color]
 | `--profile`               | Name of the connection and authentication profile to use                                                   |
 | `--allow-downgrade`       | Allows downgrading existing encrypted filesystems to local encryption instead of a KMS                     |
 | `-f`, `--force`           | Force removal of tenant KMS, switching encrypted filesystems to use the cluster-wide KMS                   |
+| `--tenant`                | Tenant name or ID (default: current user's tenant)                                                         |
 | `-h`, `--help`            | Show help message                                                                                          |
 
 #### weka security lockout-config
@@ -16107,6 +16872,48 @@ weka stats realtime [--color color]
 | `--no-header`             | Don't show column headers when printing the output                                                                                                                                                                                        |
 | `-v`, `--verbose`         | Show all columns in output                                                                                                                                                                                                                |
 
+**weka stats realtime top**
+
+Show the top containers (or servers, with --per-server) by realtime load, separately for backends and clients. The ranking is done on the cluster; idle containers/servers are omitted from the lists, while the totals (--show-total) include all of them.
+
+```sh
+weka stats realtime top [<count>]...
+                        [--sort-by sort-by]
+                        [--color color]
+                        [--HOST HOST]
+                        [--PORT PORT]
+                        [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                        [--TIMEOUT TIMEOUT]
+                        [--profile profile]
+                        [--backends]
+                        [--clients]
+                        [--per-server]
+                        [--show-total]
+                        [--perf]
+                        [--help]
+                        [--raw-units]
+                        [--UTC]
+```
+
+| Parameter                 | Description                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `count`...                | Number of top entries to show in each list (1-100, default 10)                                                                    |
+| `--sort-by`               | Rank by: iops, throughput or latency (default: iops) (format: 'iops', 'throughput' or 'latency')                                  |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                  |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                                                  |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                                                  |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                        |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)                            |
+| `--profile`               | Name of the connection and authentication profile to use                                                                          |
+| `--backends`              | Show only backends                                                                                                                |
+| `--clients`               | Show only clients                                                                                                                 |
+| `--per-server`            | Aggregate all the containers of each server into a single entry                                                                   |
+| `--show-total`            | Show the totals of each printed list (including idle containers/servers)                                                          |
+| `--perf`                  | Also show a performance report of the request (timings and sizes)                                                                 |
+| `-h`, `--help`            | Show help message                                                                                                                 |
+| `-R`, `--raw-units`       | Print values in raw units (bytes, seconds, etc.). When not set, sizes are printed in human-readable format, e.g 1KiB 234MiB 2GiB. |
+| `-U`, `--UTC`             | Print times in UTC. When not set, times are converted to the local time of this host.                                             |
+
 #### weka stats retention
 
 Configure retention for statistics
@@ -17376,6 +18183,102 @@ weka tenant security policy set <tenant>
 | `-h`, `--help`            | Show help message                                                                                          |
 | `-J`, `--json`            | Format output as JSON                                                                                      |
 
+**weka tenant security privacy**
+
+Controls whether this tenant is private. A private tenant's filesystems, buckets, users and settings are hidden from cluster administrators, who can neither assume the tenant nor manage its contents with --tenant. The tenant's capacity quota, QoS and network spaces stay manageable by the cluster administrator.
+
+```sh
+weka tenant security privacy [--color color]
+                             [--help]
+
+```
+
+| Parameter      | Description                                                                      |
+| -------------- | -------------------------------------------------------------------------------- |
+| `--color`      | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled') |
+| `-h`, `--help` | Show help message                                                                |
+
+**weka tenant security privacy enable**
+
+Hide this tenant's contents from cluster administrators. Any session a cluster administrator has assumed into this tenant ends at its next request. Run by the tenant's own administrator.
+
+```sh
+weka tenant security privacy enable [--color color]
+                                    [--HOST HOST]
+                                    [--PORT PORT]
+                                    [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                    [--TIMEOUT TIMEOUT]
+                                    [--profile profile]
+                                    [--help]
+                                    [--json]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+| `-J`, `--json`            | Format output as JSON                                                                                      |
+
+**weka tenant security privacy disable**
+
+Let cluster administrators assume this tenant and manage its contents again. Only the tenant's own administrator can run this; a cluster administrator cannot turn privacy off.
+
+```sh
+weka tenant security privacy disable [--color color]
+                                     [--HOST HOST]
+                                     [--PORT PORT]
+                                     [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                     [--TIMEOUT TIMEOUT]
+                                     [--profile profile]
+                                     [--help]
+                                     [--json]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+| `-J`, `--json`            | Format output as JSON                                                                                      |
+
+**weka tenant security privacy show**
+
+Show whether the caller's tenant is private
+
+```sh
+weka tenant security privacy show [--color color]
+                                  [--HOST HOST]
+                                  [--PORT PORT]
+                                  [--CONNECT-TIMEOUT CONNECT-TIMEOUT]
+                                  [--TIMEOUT TIMEOUT]
+                                  [--profile profile]
+                                  [--help]
+
+```
+
+| Parameter                 | Description                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--color`                 | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                           |
+| `-H`, `--HOST`            | Specify the host. Alternatively, use the WEKA\_HOST env variable                                           |
+| `-P`, `--PORT`            | Specify the port. Alternatively, use the WEKA\_PORT env variable                                           |
+| `-C`, `--CONNECT-TIMEOUT` | Timeout for connecting to cluster, default: 10 secs (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited) |
+| `-T`, `--TIMEOUT`         | Timeout to wait for response, default: 1 minute (format: 3s, 2h, 4m, 1d, 1d5h, 1w, infinite/unlimited)     |
+| `--profile`               | Name of the connection and authentication profile to use                                                   |
+| `-h`, `--help`            | Show help message                                                                                          |
+
+***
+
 **weka tenant security revoke-tokens**
 
 Revokes all API tokens issued for this tenant
@@ -18174,7 +19077,7 @@ weka user logout [--color color]
 
 #### weka user passwd
 
-Set a user's password. If the currently logged-in user is an admin, it can change the password for all other users in the tenant.
+Set a user's password. If the logged-in user is an admin, it can change the password for all other users in the tenant.
 
 ```sh
 weka user passwd [--username username]
@@ -18266,7 +19169,7 @@ weka user update <username>
 
 #### weka user whoami
 
-Get information about currently logged-in user
+Get information about the logged-in user
 
 ```sh
 weka user whoami [--color color]
@@ -18350,7 +19253,7 @@ weka version get <version>
 | `version`\*          | Version to download                                                                                                                                                                                                                                                                                |
 | `--color`            | Specify whether to use color in output (format: 'auto', 'disabled' or 'enabled')                                                                                                                                                                                                                   |
 | `--from`...          | Download from this distribution server (can be given multiple times). Otherwise distribution servers are taken from the $WEKA\_DIST\_SERVERS environment variable, the /etc/wekaio/dist-servers file, or /etc/wekaio/service.conf in that order of precedence (may be repeated or comma-separated) |
-| `--set-current`      | Set the downloaded version as the current version. Will fail if any containers are currently running.                                                                                                                                                                                              |
+| `--set-current`      | Set the downloaded version as the current version. Will fail if any containers are running.                                                                                                                                                                                                        |
 | `--no-progress-bar`  | Don't render download progress bar                                                                                                                                                                                                                                                                 |
 | `--set-dist-servers` | Override the default distribution servers upon successful download                                                                                                                                                                                                                                 |
 | `--client-only`      | Only download components required for client                                                                                                                                                                                                                                                       |

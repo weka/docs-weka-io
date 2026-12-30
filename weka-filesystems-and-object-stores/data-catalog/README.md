@@ -11,9 +11,19 @@ description: >-
 
 The data catalog offers advanced indexing and querying capabilities for filesystem data through a user-friendly graphical dashboard and REST APIs. It provides an indexed perspective on the filesystem, enabling macro-level insights into storage capacity usage and facilitating detailed data exploration.
 
-The data catalog uses a distributed query engine for metadata storage. The engine is embedded directly into catalog services, runs in Data Service containers, and stores filesystem metadata in a dedicated index filesystem.
+The data catalog uses a distributed query engine for metadata storage. The engine is embedded directly into catalog services, runs on every data service container, and stores filesystem metadata in a dedicated index filesystem. The data catalog is also supported on Kubernetes deployments.
+
+Queries that run longer than a few seconds continue as background jobs that you can monitor, view, download, or stop.
+
+If you upgrade from a previous catalog version, you must first remove the previous catalog cluster. After the upgrade, create the index filesystem if you deleted it, create the catalog cluster, and enable indexing on the filesystems.
 
 IT administrators leverage the data catalog to manage, monitor, and query large filesystems metadata at scale without depending on external systems.
+
+**Related topics**
+
+[manage-background-jobs.md](manage-background-jobs.md "mention")
+
+[upgrading-weka-versions.md](../../operation-guide/upgrading-weka-versions.md "mention")
 
 ### Key benefits
 
@@ -27,7 +37,7 @@ IT administrators leverage the data catalog to manage, monitor, and query large 
     * **Growth analysis:** Identify directories growing by more than 50GB in the past 24 hours.
     * **Capacity forecasting:** Determine which filesystems will reach 90% capacity within the next 14 days.
     * **Cold data identification:** Find all files and directories untouched by any user in the last 90 days.
-    * **Export query results:** Download results in JSON format for sharing and analyzing data with other tools.
+    * **Export query results:** Download results in CSV format for sharing and analyzing data with other tools.
 * **Data forecast:** The data ingestion in the file system, alongside data patterns from the catalog, provides projections for future growth. It offers a visual graphical representation of forecasted numbers.
 * **Comparative analysis:** Compare data between two points in time using Comparison Insights. Review a delta summary of added, modified, and deleted files and directories, then identify which directories drove the change.
 
@@ -53,7 +63,7 @@ The chart provides top-level snapshots of the filesystem. It includes the follow
 * **Inner circle distinctions:** Differentiates directory levels at a glance with clear visual boundaries.
 * **Other directories (...):** A non-interactive segment represented by an ellipsis **(...)**, grouping smaller directories to enhance UI clarity. Hovering over this section reveals a tooltip summarizing the cumulative folder info: total size, percentage, and capacity of this segment.
 
-<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog_sunburst_example.png" alt=""><figcaption><p>Sunburst chart example</p></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../../.gitbook/assets/catalog-fs-analytics-capacity.png" alt=""><figcaption><p>Sunburst chart example</p></figcaption></figure></div>
 
 ### Use case: Optimizing filesystem capacity
 
@@ -73,6 +83,6 @@ Predefined templates in the data catalog allow you to categorize files by access
 * **Migrate to cost-effective storage:** Move stale data to S3 or low-cost HDD clusters.
 * **Optimize premium resources:** Reserve SSD-based cluster capacity for high-priority, frequently accessed data.
 
-{% embed url="https://youtu.be/6E49xsY0uOw" fullWidth="true" %}
-Demo: WEKA Data Catalog
+{% embed url="https://youtu.be/mMtz5THOdOY" %}
+Video: WEKA Data Catalog
 {% endembed %}

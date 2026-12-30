@@ -1,5 +1,8 @@
 ---
 description: Configure Kubernetes storage classes for the WEKA CSI Plugin.
+metaLinks:
+  alternates:
+    - /broken/spaces/0yXyIrnroN3zIG3qa4W3/pages/ZsGWM6EEoOE7EUJSXJSo
 ---
 
 # Storage class configurations
