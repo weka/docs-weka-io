@@ -165,7 +165,7 @@ Plan the number of physical cores dedicated to the WEKA software according to th
 
 * Dedicate at least one physical core to the operating system; the rest can be allocated to the WEKA software.
   * Generally, it is recommended to allocate as many cores as possible to the WEKA system.
-  * A backend server can have as many cores as possible. However, a container within a backend server can have a maximum of 19 physical cores.
+  * A backend server can have as many cores as possible. However, a container within a backend server can have a maximum of 49 physical cores. In an upgraded cluster, you can assign more than 19 cores to a container only after all containers, including clients, are upgraded.
   * Leave enough cores for the container serving the protocol if it runs on the same server.
 * Allocate enough cores to support performance targets.
   * Generally, use 1 drive process per SSD for up to 6 SSDs and 1 drive process per 2 SSDs for more, with a ratio of 2 compute processes per drive process.

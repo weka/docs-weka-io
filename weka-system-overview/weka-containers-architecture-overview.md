@@ -41,7 +41,7 @@ Each server implements a multi-container backend architecture where containers a
   * Supports up to 512 cores per server
   * Multiple containers per process type
   * Flexible core allocation across containers
-  * Up to 19 cores per container
+  * Up to 49 cores per container
 * **Improved maintenance operations:**
   * Selective process management
   * Ability to maintain drive processes while stopping compute and frontend processes
@@ -50,7 +50,7 @@ Each server implements a multi-container backend architecture where containers a
 
 ### **Process limits**
 
-* Total processes per cluster: 65,534 (includes all process types: management, drive, compute, and frontend).
+* Total processes per cluster: 409,600 (includes all process types: management, drive, compute, and frontend).
 * Maximum management processes: 32,767.
 * Maximum drive processes: 62,244.
 
@@ -59,7 +59,7 @@ Each server implements a multi-container backend architecture where containers a
 Each server has resource limits that affect how many containers it can run and how cores are allocated:
 
 * Maximum cores per server: 512
-* Maximum cores per container: 19
+* Maximum cores per container: 49
 * Maximum containers of any type per server: 128
   * Within this total, the maximum frontend containers per server is 7.
 
