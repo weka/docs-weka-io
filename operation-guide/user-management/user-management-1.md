@@ -214,10 +214,6 @@ This command requires the `tenant.assume` action. You must be a local user in th
 
 While you act in a tenant, these operations are refused: changing object stores and filesystem groups, all snapshot policy commands, changing passwords, changing tenant privacy, and assuming another tenant.
 
-{% hint style="danger" %}
-INTERNAL (for engineering, remove before publishing): is assume tenant in the 6.1.0 GA scope, and does the GUI support it? (Ben)
-{% endhint %}
-
 ### Delete a local user
 
 Deletes a local user from the cluster.

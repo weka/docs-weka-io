@@ -141,7 +141,7 @@ Each server uses two network interfaces for redundancy and bandwidth enhancement
     * NIC must be set to `HW_LAG` (IEEE 802.3ad) with `queue_affinity` enabled and hashing disabled.
     * At least two WEKA processes must use DPDK.
     * Switch must support IEEE 802.3ad in active/active mode.
-* **Ports of two different NICs:** LACP or a static bond works like HA with two interfaces, with one bond IP address. Both interfaces carry traffic, and the cluster keeps working if one link or NIC fails.
+* **Ports of two different NICs:** LACP or a static bond works like HA with two interfaces, with one bond IP address. Both interfaces carry traffic, and the cluster keeps working if one link or NIC fails. LACP carries RDMA traffic only between two ports of the same NIC. For RDMA across two NICs, use HA with two interfaces instead of a bond.
 
 **Failover and load balancing**
 

@@ -58,16 +58,6 @@ Use a custom role when none of the predefined roles fits the job:
 
 A storage operator needs to view filesystems and manage quotas, but must not create users or change the cluster configuration. Create a custom role with the actions `filesystem.view` and `quota.manage`, and assign it to the operator.
 
-{% hint style="danger" %}
-INTERNAL (for engineering, remove before publishing):
-
-(1) Confirm that tenant.assume is the only cross-tenant permission.
-
-(2) Is custom roles also available in the GUI?
-
-(3) Is the cluster limit of 2,570 the number to publish?
-{% endhint %}
-
 **Related topics**
 
 [manage-custom-roles-using-the-cli.md](manage-custom-roles-using-the-cli.md "mention")
