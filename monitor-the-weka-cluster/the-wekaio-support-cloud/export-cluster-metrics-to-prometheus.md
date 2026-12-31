@@ -37,7 +37,7 @@ Each cluster has one active token. The token authenticates all four scrape endpo
 
 **Procedure**
 
-1. In LWH, open the cluster and select the **Prometheus Exporter** tab.
+1. In LWH, open the cluster, select **Admin**, and then select the **Prometheus Exporter** tab.
 
 <div data-with-frame="true"><figure><img src="../../.gitbook/assets/LWH_prometheus_exporter.png" alt=""><figcaption></figcaption></figure></div>
 
