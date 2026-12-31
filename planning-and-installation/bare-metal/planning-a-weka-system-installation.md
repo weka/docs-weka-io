@@ -71,7 +71,7 @@ A system with 16 servers with the following details:
 * Total net capacity: 675,208.9 GiB
 * NFS/SMB services
 * RDMA
-* Average file size: 1 MB (potentially up to 755 million files for all servers; \~47 million files per server)
+* Average file size: 1 MB (potentially up to 755 million files for all servers, \~47 million files per server)
 
 Calculations:
 
@@ -108,10 +108,10 @@ The minimum memory requirement for a WEKA client is 5 GiB. This minimum supports
 
 For a typical client deployment, the total memory requirement is the sum of the following:
 
-<table><thead><tr><th width="284">Purpose</th><th>Per-client memory</th></tr></thead><tbody><tr><td>Base</td><td>3 GiB</td></tr><tr><td>Frontend (FE) processes</td><td>2.5 GiB × number of FE processes</td></tr><tr><td>HugePages (configured)</td><td>Container HugePages</td></tr><tr><td>HugePages (default)</td><td>1.4 GiB × number of FE processes</td></tr><tr><td>OS and kernel cache</td><td>See note below</td></tr></tbody></table>
+<table><thead><tr><th width="284">Purpose</th><th>Per-client memory</th></tr></thead><tbody><tr><td>Base</td><td>3 GiB</td></tr><tr><td>Frontend (FE) processes</td><td>2.5 GiB × number of FE processes</td></tr><tr><td>HugePages (configured)</td><td>Container HugePages</td></tr><tr><td>HugePages (default)</td><td>1.4 GiB × number of FE processes</td></tr><tr><td>OS and kernel cache</td><td>See the note on kernel cache and RAM headroom.</td></tr></tbody></table>
 
 {% hint style="info" %}
-The WEKA client uses the Linux kernel page cache to accelerate read and write operations. The kernel cache grows to fill available memory, so leaving additional RAM beyond the WEKA process requirements improves I/O performance. The recommended headroom matches the working set size of your workload, though this varies by application. Leave as much free RAM as the system allows.
+**Kernel cache and RAM headroom:** The WEKA client uses the Linux kernel page cache to accelerate read and write operations. The kernel cache grows to fill available memory, so leaving additional RAM beyond the WEKA process requirements improves I/O performance. The recommended headroom matches the working set size of your workload, though this varies by application. Leave as much free RAM as the system allows.
 {% endhint %}
 
 **Example 1: Client with default HugePages**
@@ -170,7 +170,7 @@ Plan the number of physical cores dedicated to the WEKA software according to th
 * Allocate enough cores to support performance targets.
   * Generally, use 1 drive process per SSD for up to 6 SSDs and 1 drive process per 2 SSDs for more, with a ratio of 2 compute processes per drive process.
   * For finer tuning, contact the [Customer Success Team](../../support/getting-support-for-your-weka-system.md#contact-customer-success-team).
-* Allocate enough memory to match core allocation, as discussed above.
+* Allocate enough memory to match core allocation, as described in Memory resource planning.
 * Running other applications on the same server (converged WEKA system deployment) is supported. For details, contact the [Customer Success Team](../../support/getting-support-for-your-weka-system.md#contact-customer-success-team).
 
 ### Additional protocols CPU usage
@@ -201,7 +201,7 @@ A network port can be dedicated exclusively to the WEKA system or shared between
 
 ### Clients
 
-Clients can be configured with networking as described above to achieve the highest performance and lowest latency; however, this setup requires compatible hardware and dedicated CPU core resources. If compatible hardware is not available or a dedicated CPU core cannot be allocated to the WEKA system, client networking can instead be configured to use the kernel’s UDP service. This configuration results in reduced performance and increased latency.
+Clients can be configured with networking as described in Backend servers to achieve the highest performance and lowest latency; however, this setup requires compatible hardware and dedicated CPU core resources. If compatible hardware is not available or a dedicated CPU core cannot be allocated to the WEKA system, client networking can instead be configured to use the kernel’s UDP service. This configuration results in reduced performance and increased latency.
 
 ## What to do next?
 
