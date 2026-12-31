@@ -113,7 +113,7 @@ To remove a tenant, open the **Name Spaces** table on the interface group's deta
 The **Tenant** column on that table shows which tenant each namespace serves.
 
 {% hint style="info" %}
-Add the interface group's IP ranges first, then assign the tenant. In this order the group activates and serves the tenant's floating IPs immediately. A group that receives a tenant while it has no IP ranges stays inactive, and it must be recreated to accept them.
+A tenant's floating IPs come from its network space. An interface group's IP ranges serve only the root organization. Before you assign a tenant, add a port to the group and confirm that the group is active.
 {% endhint %}
 
 #### CLI alternative
