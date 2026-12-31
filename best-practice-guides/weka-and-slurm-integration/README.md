@@ -375,12 +375,14 @@ mount -t wekafs -o core=47,net=ib0 backend-host-0/fs1 /mnt/weka
 
 In this example, the NIC used for DPDK is `ib0`, the WEKA backend host can be acceesed at `backend-host-0`, the filesystem name is `fs1`, and the mount location on the compute node is `/mnt/weka`.
 
-By default, WEKA resets cpusets, which can interfere with configurations enforced by Slurm. To prevent this, set the `isolate_cpusets=false` option in `/etc/wekaio/service.conf` and restart the weka-agent node as follows:
+On hosts that use cgroups v1, WEKA resets cpusets by default, which can interfere with configurations enforced by Slurm. To prevent this, set the `isolate_cpusets=false` option in `/etc/wekaio/service.conf` and restart the weka-agent node as follows:
 
 ```
 sudo sed -i 's/isolate_cpusets=true/isolate_cpusets=false/g' /etc/wekaio/service.conf
 sudo systemctl restart weka-agent
 ```
+
+The `isolate_cpusets` option has no effect on hosts that use cgroups v2.
 
 For more information, see [#cgroups-configuration](../../planning-and-installation/system-installation-on-bare-metal-servers/add-clients.md#cgroups-configuration "mention")
 
