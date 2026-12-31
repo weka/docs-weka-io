@@ -10,10 +10,10 @@ Follow these steps to ensure WEKA and Slurm coexist by managing CPUsets and NUMA
 
 ### 1. Disable WEKA CPUset isolation
 
-Ensure WEKA's default CPUset isolation is disabled to avoid conflicts with Slurm's resource management.
+On cgroups v1, ensure WEKA's default CPUset isolation is disabled to avoid conflicts with Slurm's resource management.
 
 {% hint style="warning" %}
-**For Cgroups v2 + Slurm GRES:** Simply setting this to `false` may not be enough if Slurm is using automated GRES discovery. Ensure Slurm's `TaskPlugin` is configured to respect the manual `CPUSpecList` defined in [#id-5.-configure-slurm-to-exclude-wekas-cores](avoid-conflicting-cpu-allocations.md#id-5.-configure-slurm-to-exclude-wekas-cores "mention").
+**For cgroups v2:** The `isolate_cpusets` parameter applies only to cgroups v1 and has no effect on cgroups v2. Instead, ensure Slurm excludes WEKA's cores. If Slurm uses automated GRES discovery, ensure Slurm's `TaskPlugin` is configured to respect the manual `CPUSpecList` defined in [#id-5.-configure-slurm-to-exclude-wekas-cores](avoid-conflicting-cpu-allocations.md#id-5.-configure-slurm-to-exclude-wekas-cores "mention").
 {% endhint %}
 
 ```bash
@@ -224,7 +224,7 @@ NUMA node1 CPU(s):   1,3,5,7,9,11,...53,55,57,59,61,63
 
 **Resolve index mismatches**
 
-1. **Re-verify Step 1:** Ensure `isolate_cpuset=false` is set and the agent is restarted.
+1. **Re-verify Step 1:** On cgroups v1, ensure `isolate_cpusets=false` is set and the agent is restarted.
 2. **Map Indexes:** Use `hwloc-ls` to map Logical (L#) to Physical (P#).
 
 ```bash
