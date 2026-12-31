@@ -180,7 +180,7 @@ For custom kernel certification, contact the [Customer Success Team](../support/
 
 Adhere to the following considerations when choosing the adapters:
 
-* [**LACP**](#user-content-fn-4)[^4]**:** LACP is supported when bonding ports from dual-port Mellanox NICs into a single Mellanox device but is not compatible when using Virtual Functions (VFs). On CX-5, CX-5 EX, CX-5 BF, CX-6, and CX-6 LX adapters, LACP provides link failover only; throughput is that of a single link.
+* [**LACP**](#user-content-fn-4)[^4]**:** LACP is supported when bonding the ports of a dual-port Mellanox NIC, or ports on two different Mellanox NICs. A bond across two NICs works like an HA dual-NIC configuration and uses the bond's IP address. LACP carries RDMA traffic only between two ports of the same NIC. For RDMA across two NICs, use HA with two interfaces instead of a bond. LACP is not compatible with Virtual Functions (VFs). On CX-5, CX-5 EX, CX-5 BF, CX-6, and CX-6 LX adapters, an LACP bond on a single NIC provides link failover only; throughput is that of a single link.
 * [**MTU**](#user-content-fn-5)[^5]\
   It is recommended to set the MTU to at least 4k on the NICs of WEKA cluster servers and the connected switches.
 * [**Jumbo Frames**](#user-content-fn-6)[^6]\
