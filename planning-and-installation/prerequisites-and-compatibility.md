@@ -172,7 +172,7 @@ WEKA supports a fixed number of the most recent versions of each distribution. W
 
 Adhere to the following considerations when choosing the adapters:
 
-* [**LACP**](#user-content-fn-4)[^4]**:** LACP is supported when bonding the ports of a dual-port Mellanox NIC, or ports on two different Mellanox NICs. A bond across two NICs works like an HA dual-NIC configuration and uses the bond's IP address. LACP is not compatible with Virtual Functions (VFs). On CX-5, CX-5 EX, CX-5 BF, CX-6, and CX-6 LX adapters, an LACP bond on a single NIC provides link failover only; throughput is that of a single link.
+* [**LACP**](#user-content-fn-4)[^4]**:** LACP is supported when bonding the ports of a dual-port Mellanox NIC, or ports on two different Mellanox NICs. A bond across two NICs works like an HA dual-NIC configuration and uses the bond's IP address. LACP carries RDMA traffic only between two ports of the same NIC. For RDMA across two NICs, use HA with two interfaces instead of a bond. LACP is not compatible with Virtual Functions (VFs). On CX-5, CX-5 EX, CX-5 BF, CX-6, and CX-6 LX adapters, an LACP bond on a single NIC provides link failover only; throughput is that of a single link.
 * [**MTU**](#user-content-fn-5)[^5]\
   It is recommended to set the MTU to at least 4k on the NICs of the cluster servers and the connected switches.
 * [**Jumbo Frames**](#user-content-fn-6)[^6]\
